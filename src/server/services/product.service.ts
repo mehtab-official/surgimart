@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma'
 import { Prisma } from '@prisma/client'
-import { FALLBACK_PRODUCTS } from '@/lib/products'
+import { FALLBACK_PRODUCTS, type DbProductRaw } from '@/lib/products'
 
 export interface ListProductsAdminParams {
   query?: string
@@ -11,11 +11,11 @@ export interface ListProductsAdminParams {
 
 // In-memory runtime cache for products added or updated during development
 const globalForProducts = globalThis as unknown as {
-  runtimeProductStore?: Map<string, any>
+  runtimeProductStore?: Map<string, DbProductRaw>
 }
 
 const runtimeProductStore =
-  globalForProducts.runtimeProductStore ?? new Map<string, any>()
+  globalForProducts.runtimeProductStore ?? new Map<string, DbProductRaw>()
 
 if (!globalForProducts.runtimeProductStore) {
   // Initialize runtime cache with fallback products once
@@ -69,7 +69,7 @@ export class ProductService {
       all = all.filter(p => p.name.toLowerCase().includes(query.toLowerCase()) || p.sku?.toLowerCase().includes(query.toLowerCase()))
     }
     if (category) {
-      all = all.filter(p => p.category.toLowerCase() === category.toLowerCase())
+      all = all.filter(p => (p.category ?? '').toLowerCase() === category.toLowerCase())
     }
     const total = all.length
     const products = all.slice(skip, skip + limit)
@@ -103,9 +103,25 @@ export class ProductService {
       return created
     } catch (err) {
       console.warn('Prisma DB error in createProduct, saving to runtime store:', err)
-      const mockProduct = {
+      const mockProduct: DbProductRaw = {
         id: `prod-${Date.now()}`,
-        ...data,
+        name: typeof data.name === 'string' ? data.name : '',
+        slug: typeof data.slug === 'string' ? data.slug : '',
+        description: typeof data.description === 'string' ? data.description : null,
+        price: typeof data.price === 'number' ? data.price : 0,
+        comparePrice: typeof data.comparePrice === 'number' ? data.comparePrice : null,
+        images: Array.isArray(data.images) ? data.images as string[] : [],
+        category: typeof data.category === 'string' ? data.category : null,
+        subCategory: typeof data.subCategory === 'string' ? data.subCategory : null,
+        inStock: typeof data.inStock === 'boolean' ? data.inStock : true,
+        stockCount: typeof data.stockCount === 'number' ? data.stockCount : undefined,
+        sku: typeof data.sku === 'string' ? data.sku : null,
+        rating: typeof data.rating === 'number' ? data.rating : undefined,
+        reviewCount: typeof data.reviewCount === 'number' ? data.reviewCount : undefined,
+        isFeatured: typeof data.isFeatured === 'boolean' ? data.isFeatured : null,
+        isPublished: typeof data.isPublished === 'boolean' ? data.isPublished : null,
+        moq: typeof data.moq === 'number' ? data.moq : null,
+        badge: typeof data.badge === 'string' ? data.badge : null,
         createdAt: new Date(),
         updatedAt: new Date(),
       }
@@ -125,10 +141,26 @@ export class ProductService {
     } catch (err) {
       console.warn('Prisma DB error in updateProduct, updating runtime store:', err)
       const existing = await this.getProductById(id)
-      const updated = {
-        ...(existing || {}),
-        ...data,
+      const updated: DbProductRaw = {
+        ...(existing ?? {}),
         id,
+        name: typeof data.name === 'string' ? data.name : (existing?.name ?? ''),
+        slug: typeof data.slug === 'string' ? data.slug : (existing?.slug ?? ''),
+        description: typeof data.description === 'string' ? data.description : (existing?.description ?? null),
+        price: typeof data.price === 'number' ? data.price : (existing?.price ?? 0),
+        comparePrice: typeof data.comparePrice === 'number' ? data.comparePrice : (existing?.comparePrice ?? null),
+        images: Array.isArray(data.images) ? data.images as string[] : (existing?.images ?? []),
+        category: typeof data.category === 'string' ? data.category : (existing?.category ?? null),
+        subCategory: typeof data.subCategory === 'string' ? data.subCategory : (existing?.subCategory ?? null),
+        inStock: typeof data.inStock === 'boolean' ? data.inStock : (existing?.inStock ?? true),
+        stockCount: typeof data.stockCount === 'number' ? data.stockCount : (existing?.stockCount ?? undefined),
+        sku: typeof data.sku === 'string' ? data.sku : (existing?.sku ?? null),
+        rating: typeof data.rating === 'number' ? data.rating : (existing?.rating ?? undefined),
+        reviewCount: typeof data.reviewCount === 'number' ? data.reviewCount : (existing?.reviewCount ?? undefined),
+        isFeatured: typeof data.isFeatured === 'boolean' ? data.isFeatured : (existing?.isFeatured ?? null),
+        isPublished: typeof data.isPublished === 'boolean' ? data.isPublished : (existing?.isPublished ?? null),
+        moq: typeof data.moq === 'number' ? data.moq : (existing?.moq ?? null),
+        badge: typeof data.badge === 'string' ? data.badge : (existing?.badge ?? null),
         updatedAt: new Date(),
       }
       runtimeProductStore.set(id, updated)
@@ -155,13 +187,13 @@ export class ProductService {
       })
       if (list && list.length > 0) return list
     } catch (err) {
-      console.warn('Prisma DB error in getProductsByIds:', err)
+      console.error('Prisma DB error in getProductsByIds:', err)
     }
     return Array.from(runtimeProductStore.values()).filter(p => ids.includes(p.id))
   }
 }
 
-export function getRuntimeProducts(): any[] {
+export function getRuntimeProducts(): DbProductRaw[] {
   return Array.from(runtimeProductStore.values())
 }
 

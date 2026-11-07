@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { 
@@ -5,19 +6,16 @@ import {
   Award, 
   Clock, 
   Building2, 
-  Sparkles, 
   CheckCircle2, 
   Factory, 
   Globe2, 
-  ArrowRight, 
   Leaf, 
-  Users2, 
   Target,
   FileText
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'About Us — 15 Years of Experience | SubMedOrtho',
+  title: 'About Us — 15 Years of Experience',
   description: 'SubMedOrtho specializes in surgical and orthopedic instrument manufacturing in Sialkot, Pakistan. 15+ years of craftsmanship, ISO standards, and reliable global export.',
 }
 
@@ -29,8 +27,7 @@ export default function AboutPage() {
       <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
         {/* Background Image & Adaptive Gradient Overlays */}
         <div className='absolute inset-0 z-0'>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img 
+          <Image fill sizes='100vw' priority 
             src='/images/image5.jpg' 
             alt='SubMedOrtho Traditional Sialkot Surgical Craftsmanship' 
             className='w-full h-full object-cover object-center opacity-30 filter brightness-90'
@@ -111,8 +108,7 @@ export default function AboutPage() {
             <div className='lg:col-span-5'>
               <div className='relative rounded-3xl bg-slate-900 p-8 text-white shadow-2xl overflow-hidden'>
                 <div className='absolute inset-0 z-0 opacity-25'>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image fill sizes='100vw'
                     src='/images/custom-surgical-kit.jpg'
                     alt='SubMedOrtho Precision Surgical Tool Manufacturing Sialkot'
                     className='w-full h-full object-cover filter brightness-90'
@@ -317,8 +313,7 @@ export default function AboutPage() {
 
                 {/* Visual Image Banner */}
                 <div className='rounded-2xl overflow-hidden mb-6 h-40 border border-slate-200/80 relative group'>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image fill sizes='100vw'
                     src='/images/surgical-instruments-blue.jpg'
                     alt='SubMedOrtho Advanced Precision Surgical Sets'
                     className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95'

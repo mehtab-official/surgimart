@@ -10,6 +10,8 @@ export async function POST(req: NextRequest) {
     const secret = body.secret ?? ''
     const expected = process.env.REVALIDATE_SECRET ?? ''
     if (
+      !expected ||
+      typeof secret !== 'string' ||
       secret.length !== expected.length ||
       !timingSafeEqual(Buffer.from(secret), Buffer.from(expected))
     ) {

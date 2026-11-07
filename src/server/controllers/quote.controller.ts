@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { quoteService } from '@/server/services/quote.service'
-import { requireAdmin, requireCsrf, checkRateLimit } from '@/server/middlewares'
+import { requireAdmin, requireCsrf, checkRateLimit, getClientIp } from '@/server/middlewares'
 
 const QuoteSchema = z.object({
   // Accept productId/productName OR fallback from items/subject
@@ -29,6 +29,8 @@ export class QuoteController {
       }
 
       const raw = parsed.data
+      const ipRl = await checkRateLimit(`quote_ip:${getClientIp(req)}`, 10, 3600)
+      if ('response' in ipRl) return ipRl.response
       const rl = await checkRateLimit(
         `quote_rate:${raw.email}`,
         10,

@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma'
 import { resend } from '@/lib/resend'
+import type { WholesaleApplication } from '@prisma/client'
 
 export interface CreateWholesaleInput {
   firstName: string
@@ -15,11 +16,11 @@ export interface CreateWholesaleInput {
 
 // In-memory runtime cache for wholesale applications when database is unreachable
 const globalForWholesale = globalThis as unknown as {
-  runtimeWholesaleStore?: Map<string, any>
+  runtimeWholesaleStore?: Map<string, WholesaleApplication>
 }
 
 const runtimeWholesaleStore =
-  globalForWholesale.runtimeWholesaleStore ?? new Map<string, any>()
+  globalForWholesale.runtimeWholesaleStore ?? new Map<string, WholesaleApplication>()
 
 if (!globalForWholesale.runtimeWholesaleStore) {
   globalForWholesale.runtimeWholesaleStore = runtimeWholesaleStore
@@ -27,7 +28,7 @@ if (!globalForWholesale.runtimeWholesaleStore) {
 
 export class WholesaleService {
   async createApplication(data: CreateWholesaleInput) {
-    let application: any = null
+    let application: WholesaleApplication | null = null
 
     try {
       application = await prisma.wholesaleApplication.create({
@@ -35,10 +36,13 @@ export class WholesaleService {
       })
       runtimeWholesaleStore.set(application.id, application)
     } catch (err) {
-      console.warn('[WholesaleService] Database write error, saving to memory store:', err)
+      console.error('[WholesaleService] Database write error, saving to memory store:', err)
       application = {
         id: `wholesale-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
         ...data,
+        phone: data.phone || null,
+        message: data.message || null,
+        categories: data.categories,
         status: 'pending',
         createdAt: new Date(),
       }

@@ -1,11 +1,12 @@
 'use client'
+import Image from 'next/image'
 
 import { useState } from 'react'
 import Link from 'next/link'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, MessageSquare, Building2, Globe2, Instagram } from 'lucide-react'
+import { MapPin, Phone, Mail, Send, CheckCircle2, MessageSquare, Instagram } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 const contactSchema = z.object({
@@ -62,8 +63,7 @@ export default function ContactPage() {
       <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
         {/* Background Image & Adaptive Gradient Overlays - Darkened Text Zone */}
         <div className='absolute inset-0 z-0'>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img 
+          <Image fill sizes='100vw' priority 
             src='/images/image1.png' 
             alt='SubMedOrtho Precision Surgical Instrument Contacts' 
             className='w-full h-full object-cover object-right-top sm:object-center opacity-65 filter brightness-105 contrast-110'

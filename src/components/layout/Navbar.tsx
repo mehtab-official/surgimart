@@ -1,4 +1,5 @@
 'use client'
+import Image from 'next/image'
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
@@ -19,18 +20,15 @@ import {
   HelpCircle, 
   Calendar, 
   BookOpen, 
-  Truck, 
   Send,
   User,
   LogOut,
   LayoutDashboard,
-  ShoppingCart,
   Download,
   Instagram
 } from 'lucide-react'
 import { useSession, signOut } from 'next-auth/react'
 import { SearchAutocomplete } from '@/components/search/SearchAutocomplete'
-import { useCartStore, useCurrencyStore } from '@/store'
 import { useHasMounted } from '@/hooks/useHasMounted'
 
 export function Navbar() {
@@ -48,9 +46,6 @@ export function Navbar() {
   const userMenuRef = useRef<HTMLDivElement>(null)
 
   const hasMounted = useHasMounted()
-  const cartCount = useCartStore(s => s.items.reduce((n, i) => n + i.qty, 0))
-  const openCart = useCartStore(s => s.openCart)
-  const { currency, setCurrency } = useCurrencyStore()
   const { data: session, status } = useSession()
   const isLoading = status === 'loading'
 
@@ -62,6 +57,15 @@ export function Navbar() {
   const isInsightsActive = ['/catalogue', '/events', '/blog', '/faq'].some(p => pathname?.startsWith(p))
   const isContactActive = pathname?.startsWith('/contact')
   const isQuoteActive = pathname?.startsWith('/quote')
+
+  // Close menus on route change
+  useEffect(() => {
+    setMobileOpen(false)
+    setCompanyOpen(false)
+    setProductsOpen(false)
+    setInsightsOpen(false)
+    setUserMenuOpen(false)
+  }, [pathname])
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20)
@@ -94,33 +98,32 @@ export function Navbar() {
 
       {/* ── MAIN HEADER (Logo, Primary Nav, Search, RFQ Action) ── */}
       <div className='bg-white border-b border-slate-200'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3 lg:gap-6'>
+        <div className='max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3 lg:gap-4'>
           
           {/* Logo */}
-          <Link href='/' data-testid='nav-logo' className='shrink-0 flex items-center gap-2.5 group'>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img 
+          <Link href='/' data-testid='nav-logo' className='shrink-0 flex items-center gap-2 group'>
+            <Image width={96} height={96} 
               src='/uploads/products/logo69.png' 
               alt='SubMedOrtho' 
-              className='h-12 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105 drop-shadow-sm' 
+              className='h-9 sm:h-12 md:h-14 w-auto object-contain transition-transform group-hover:scale-105 drop-shadow-sm shrink-0' 
             />
             <div>
-              <span className='block text-xl sm:text-2xl font-black tracking-tight text-slate-900 leading-none'>
+              <span className='block text-base sm:text-xl md:text-2xl font-black tracking-tight text-slate-900 leading-none whitespace-nowrap'>
                 SubMed<span className='text-blue-600'>Ortho</span>
               </span>
-              <span className='block text-[10px] font-bold tracking-wider text-slate-500 uppercase mt-1'>
+              <span className='hidden 2xl:block text-[10px] font-bold tracking-wider text-slate-500 uppercase mt-0.5 whitespace-nowrap'>
                 Surgical & Orthopedic Export
               </span>
             </div>
           </Link>
 
           {/* ── DESKTOP NAVIGATION ── */}
-          <nav className='hidden lg:flex items-center justify-center gap-0.5 xl:gap-1.5 flex-1'>
+          <nav className='hidden lg:flex items-center justify-center gap-0.5 xl:gap-1.5 flex-1 whitespace-nowrap'>
             
             {/* Home */}
             <Link 
               href='/' 
-              className={`text-[14px] xl:text-[15px] tracking-tight px-3 xl:px-4 py-2 rounded-xl transition-all relative ${
+              className={`text-[14px] xl:text-[15px] tracking-tight px-2.5 xl:px-4 py-2 rounded-xl transition-all relative ${
                 isHomeActive 
                   ? 'text-blue-700 bg-blue-50/90 font-extrabold shadow-sm border border-blue-200/80 ring-1 ring-blue-500/20' 
                   : 'text-slate-800 hover:text-blue-700 hover:bg-slate-100/80 font-bold'
@@ -141,7 +144,7 @@ export function Navbar() {
             >
               <button
                 onClick={() => setCompanyOpen(v => !v)}
-                className={`flex items-center gap-1 text-[14px] xl:text-[15px] tracking-tight px-3 xl:px-4 py-2 rounded-xl transition-all relative ${
+                className={`flex items-center gap-1 text-[14px] xl:text-[15px] tracking-tight px-2.5 xl:px-4 py-2 rounded-xl transition-all relative ${
                   isCompanyActive 
                     ? 'text-blue-700 bg-blue-50/90 font-extrabold shadow-sm border border-blue-200/80 ring-1 ring-blue-500/20' 
                     : 'text-slate-800 hover:text-blue-700 hover:bg-slate-100/80 font-bold'
@@ -218,7 +221,7 @@ export function Navbar() {
             >
               <button
                 onClick={() => setProductsOpen(v => !v)}
-                className={`flex items-center gap-1 text-[14px] xl:text-[15px] tracking-tight px-3 xl:px-4 py-2 rounded-xl transition-all relative ${
+                className={`flex items-center gap-1 text-[14px] xl:text-[15px] tracking-tight px-2.5 xl:px-4 py-2 rounded-xl transition-all relative ${
                   isProductsActive 
                     ? 'text-blue-700 bg-blue-50/90 font-extrabold shadow-sm border border-blue-200/80 ring-1 ring-blue-500/20' 
                     : 'text-slate-800 hover:text-blue-700 hover:bg-slate-100/80 font-bold'
@@ -238,7 +241,7 @@ export function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.15 }}
-                    className='absolute top-full -left-20 mt-1 w-[620px] bg-white rounded-2xl shadow-2xl border border-slate-100 p-5 z-50'
+                    className='absolute top-full -left-20 mt-1 w-[620px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-slate-100 p-5 z-50'
                   >
                     <div className='grid grid-cols-2 gap-4'>
                       <div className='space-y-1.5'>
@@ -327,7 +330,7 @@ export function Navbar() {
             {/* Supply Chain */}
             <Link 
               href='/supply-chain' 
-              className={`text-[14px] xl:text-[15px] tracking-tight px-3 xl:px-4 py-2 rounded-xl transition-all relative ${
+              className={`text-[14px] xl:text-[15px] tracking-tight px-2.5 xl:px-4 py-2 rounded-xl transition-all relative ${
                 isSupplyChainActive 
                   ? 'text-blue-700 bg-blue-50/90 font-extrabold shadow-sm border border-blue-200/80 ring-1 ring-blue-500/20' 
                   : 'text-slate-800 hover:text-blue-700 hover:bg-slate-100/80 font-bold'
@@ -348,7 +351,7 @@ export function Navbar() {
             >
               <button
                 onClick={() => setInsightsOpen(v => !v)}
-                className={`flex items-center gap-1 text-[14px] xl:text-[15px] tracking-tight px-3 xl:px-4 py-2 rounded-xl transition-all relative ${
+                className={`flex items-center gap-1 text-[14px] xl:text-[15px] tracking-tight px-2.5 xl:px-4 py-2 rounded-xl transition-all relative ${
                   isInsightsActive 
                     ? 'text-blue-700 bg-blue-50/90 font-extrabold shadow-sm border border-blue-200/80 ring-1 ring-blue-500/20' 
                     : 'text-slate-800 hover:text-blue-700 hover:bg-slate-100/80 font-bold'
@@ -433,7 +436,7 @@ export function Navbar() {
             {/* Contact Us */}
             <Link 
               href='/contact' 
-              className={`text-[14px] xl:text-[15px] tracking-tight px-3 xl:px-4 py-2 rounded-xl transition-all relative ${
+              className={`text-[14px] xl:text-[15px] tracking-tight px-2.5 xl:px-4 py-2 rounded-xl transition-all relative ${
                 isContactActive 
                   ? 'text-blue-700 bg-blue-50/90 font-extrabold shadow-sm border border-blue-200/80 ring-1 ring-blue-500/20' 
                   : 'text-slate-800 hover:text-blue-700 hover:bg-slate-100/80 font-bold'
@@ -447,7 +450,7 @@ export function Navbar() {
           </nav>
 
           {/* ── RIGHT ACTION AREA (Search Modal, Admin/Sign In, Request Quote CTA) ── */}
-          <div className='flex items-center gap-2.5 sm:gap-3'>
+          <div className='flex items-center gap-1.5 sm:gap-2.5 md:gap-3 shrink-0'>
             
             {/* Search Trigger Button */}
             <button
@@ -461,7 +464,7 @@ export function Navbar() {
             {/* Direct RFQ Inquire Quick Link */}
             <Link 
               href='/quote'
-              className={`p-2.5 rounded-full transition-colors ${
+              className={`hidden min-[400px]:inline-flex sm:hidden p-2.5 rounded-full transition-colors ${
                 isQuoteActive 
                   ? 'text-blue-600 bg-blue-50 ring-2 ring-blue-600/30' 
                   : 'text-slate-600 hover:text-blue-600 hover:bg-slate-100'
@@ -542,7 +545,7 @@ export function Navbar() {
                   className='flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl border border-slate-200/80 transition-colors shadow-sm'
                 >
                   <User size={14} className='text-blue-600' />
-                  <span>Sign In</span>
+                  <span className='hidden xl:inline'>Sign In</span>
                 </Link>
               )
             )}
@@ -550,14 +553,14 @@ export function Navbar() {
             {/* Primary Request a Quote Button */}
             <Link 
               href='/quote'
-              className={`hidden sm:inline-flex items-center gap-2 text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition-all ${
+              className={`hidden sm:inline-flex items-center gap-2 text-xs font-bold px-3 xl:px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition-all ${
                 isQuoteActive 
                   ? 'bg-blue-700 text-white ring-2 ring-blue-400 ring-offset-2' 
                   : 'bg-blue-600 hover:bg-blue-700 text-white'
               }`}
             >
               <Send size={13} />
-              <span>Request a Quote</span>
+              <span className='hidden xl:inline'>Request a Quote</span>
             </Link>
 
             {/* Mobile Hamburger */}
@@ -591,6 +594,7 @@ export function Navbar() {
                 <button 
                   onClick={() => setSearchModalOpen(false)}
                   className='p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg'
+                  aria-label='Close search'
                 >
                   <X size={18} />
                 </button>

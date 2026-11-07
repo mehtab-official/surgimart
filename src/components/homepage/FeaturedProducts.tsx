@@ -1,9 +1,10 @@
 'use client'
+import Image from 'next/image'
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Play, Sparkles, Send, ShieldCheck, ArrowRight, Video, ChevronLeft, ChevronRight, Pause } from 'lucide-react'
+import { Play, Sparkles, Send, ArrowRight, Video, ChevronLeft, ChevronRight, Pause } from 'lucide-react'
 
 import { DEFAULT_FEATURED_PRODUCTS, type FeaturedProductItem } from '@/types'
 
@@ -35,7 +36,7 @@ export function FeaturedProducts() {
         if (data.items && Array.isArray(data.items) && data.items.length > 0) {
           setProducts(data.items)
         }
-      } catch (e) {
+      } catch (_e) {
         // Fallback to defaults
       }
     }
@@ -59,6 +60,16 @@ export function FeaturedProducts() {
     setBgSlideIndex(prev => (prev - 1 + BACKGROUND_SLIDES.length) % BACKGROUND_SLIDES.length)
   }
 
+  // Close video modal on Escape key
+  useEffect(() => {
+    if (activeVideoIndex === null) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveVideoIndex(null)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [activeVideoIndex])
+
   return (
     <section className='relative py-24 border-b border-slate-800/80 overflow-hidden bg-slate-950 text-white'>
       
@@ -73,8 +84,7 @@ export function FeaturedProducts() {
             transition={{ duration: 1.2, ease: 'easeOut' }}
             className='absolute inset-0 w-full h-full'
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img 
+            <Image fill sizes='100vw' 
               src={BACKGROUND_SLIDES[bgSlideIndex].image}
               alt={BACKGROUND_SLIDES[bgSlideIndex].title}
               className='w-full h-full object-cover object-center filter brightness-[0.32] contrast-125 saturate-110'
@@ -108,8 +118,22 @@ export function FeaturedProducts() {
           <div className='flex flex-wrap items-center gap-3 self-start md:self-auto'>
             {/* Background Slideshow Controls */}
             <div className='flex items-center gap-1.5 bg-slate-900/80 border border-slate-700/80 rounded-xl px-2.5 py-1.5 backdrop-blur-md shadow-lg'>
-              <span className='text-[11px] font-bold text-slate-300 mr-1.5 hidden sm:inline'>
-                Background: {bgSlideIndex + 1}/{BACKGROUND_SLIDES.length}
+              {/* Dot pip indicators */}
+              <div className='flex items-center gap-1 mr-1' aria-label={`Background theme ${bgSlideIndex + 1} of ${BACKGROUND_SLIDES.length}`}>
+                {BACKGROUND_SLIDES.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setBgSlideIndex(i)}
+                    aria-label={`Go to background theme ${i + 1}`}
+                    aria-current={i === bgSlideIndex ? 'true' : undefined}
+                    className={`rounded-full transition-all duration-300 ${i === bgSlideIndex ? 'w-5 h-2 bg-blue-400' : 'w-2 h-2 bg-slate-600 hover:bg-slate-400'}`}
+                  />
+                ))}
+              </div>
+
+              {/* "X of Y" label */}
+              <span className='text-[11px] font-bold text-slate-300 mr-1'>
+                {bgSlideIndex + 1}<span className='text-slate-500'>/{BACKGROUND_SLIDES.length}</span>
               </span>
 
               <button
@@ -161,8 +185,7 @@ export function FeaturedProducts() {
                 
                 {/* Video / Showcase Header Container with Real High-Definition Background */}
                 <div className='relative h-52 bg-slate-950 p-4 flex flex-col justify-between overflow-hidden'>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
+                  <Image fill sizes='100vw' 
                     src={prod.image} 
                     alt={prod.title} 
                     className='absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700'
@@ -239,8 +262,20 @@ export function FeaturedProducts() {
 
         {/* Video Demonstration Modal */}
         {activeVideoIndex !== null && products[activeVideoIndex] && (
-          <div className='fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4'>
-            <div className='bg-slate-900 rounded-3xl p-6 max-w-2xl w-full border border-slate-800 text-white text-center space-y-4 shadow-2xl overflow-hidden'>
+          <div 
+            role='dialog'
+            aria-modal='true'
+            aria-labelledby='video-demo-title'
+            className='fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4'
+          >
+            {/* Click backdrop to close */}
+            <button
+              type='button'
+              aria-label='Close video modal'
+              className='fixed inset-0 w-full h-full cursor-default bg-transparent border-0'
+              onClick={() => setActiveVideoIndex(null)}
+            />
+            <div className='relative z-10 bg-slate-900 rounded-3xl p-6 max-w-2xl w-full border border-slate-800 text-white text-center space-y-4 shadow-2xl overflow-hidden'>
               <div className='w-14 h-14 mx-auto rounded-2xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400'>
                 <Video size={26} />
               </div>
@@ -248,7 +283,7 @@ export function FeaturedProducts() {
                 <span className='text-[11px] font-bold text-blue-400 uppercase tracking-wider'>
                   {products[activeVideoIndex].category}
                 </span>
-                <h3 className='text-xl sm:text-2xl font-black text-white mt-1'>
+                <h3 id='video-demo-title' className='text-xl sm:text-2xl font-black text-white mt-1'>
                   {products[activeVideoIndex].title}
                 </h3>
               </div>

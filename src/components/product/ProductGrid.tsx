@@ -1,6 +1,7 @@
 'use client'
 import { useMemo } from 'react'
 import { useCurrencyStore } from '@/store'
+import { useHasMounted } from '@/hooks/useHasMounted'
 import { ProductCard } from './ProductCard'
 import { ProductCardSkeleton } from '@/components/ui/Skeleton'
 import type { Product } from '@/types'
@@ -17,12 +18,13 @@ const GRID_COLS = {
 } as const
 
 export function ProductGrid({ products, columns = 4, loading }: Props) {
-    const convert = useCurrencyStore(s => s.convert)
+  const hasMounted = useHasMounted()
+  const convert = useCurrencyStore(s => s.convert)
 
-  const converted = useMemo(() =>
-    products.map(p => ({ ...p, convertedPrice: convert(p.price) })),
-    [products, convert]
-  )
+  const converted = useMemo(() => {
+    if (!hasMounted) return products
+    return products.map(p => ({ ...p, convertedPrice: convert(p.price) }))
+  }, [products, convert, hasMounted])
 
   const colClass = GRID_COLS[columns]
 

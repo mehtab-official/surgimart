@@ -4,8 +4,6 @@ import {
   Package, 
   MessageSquare, 
   FolderDown, 
-  CheckCircle2, 
-  Clock, 
   ExternalLink,
   Layers,
   ArrowUpRight,
@@ -13,13 +11,15 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { FALLBACK_PRODUCTS } from '@/lib/products'
+import type { QuoteRequest } from '@prisma/client'
+import type { Product } from '@/types'
 
 export default async function AdminDashboard() {
   let productCount = FALLBACK_PRODUCTS.length
   let quoteCount = 0
   let pendingQuotes = 0
-  let recentQuotes: any[] = []
-  let featuredProducts: any[] = FALLBACK_PRODUCTS.slice(0, 4)
+  let recentQuotes: QuoteRequest[] = []
+  const featuredProducts: Product[] = FALLBACK_PRODUCTS.slice(0, 4)
 
   try {
     const [pCount, qCount, pQuotes, quotes] = await Promise.all([
@@ -37,7 +37,7 @@ export default async function AdminDashboard() {
     pendingQuotes = pQuotes
     recentQuotes = quotes
   } catch (err) {
-    console.warn('Database query failed in AdminDashboard, using fallback statistics:', err)
+    console.error('Database query failed in AdminDashboard, using fallback statistics:', err)
   }
 
   const stats = [

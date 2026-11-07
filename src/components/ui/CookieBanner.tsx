@@ -16,23 +16,22 @@ export function CookieBanner() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div initial={{ y: 100, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 100, opacity: 0 }}
-          className='fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:max-w-sm
-          bg-white border border-slate-200 rounded-2xl p-5 shadow-2xl z-50'>
-          <p className='text-sm text-slate-700 mb-4'>
-            We use cookies to improve your experience.
-            <a href='/privacy' className='text-blue-600 underline ml-1'>Learn more</a>
-          </p>
-          <div className='flex gap-3'>
-            <button onClick={accept}
-              className='flex-1 bg-blue-600 text-white text-sm font-medium py-2 rounded-lg'>
-              Accept
-            </button>
-            <button onClick={decline}
-              className='flex-1 border border-slate-300 text-sm py-2 rounded-lg'>
-              Decline
-            </button>
+        <motion.div initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
+          exit={{ y: 60, opacity: 0 }} role='dialog' aria-label='Cookie notice'
+          className='fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-2.5 shadow-[0_-4px_16px_rgba(15,23,42,0.08)]'>
+          <div className='max-w-7xl mx-auto flex items-center justify-between gap-3'>
+            <p className='text-xs text-slate-600'>
+              We use cookies to improve your experience.
+              <a href='/privacy' className='text-blue-700 underline ml-1'>Learn more</a>
+            </p>
+            <div className='flex gap-2 shrink-0'>
+              <button onClick={decline} className='border border-slate-300 text-slate-700 text-xs font-medium px-3 py-1.5 rounded-md'>
+                Decline
+              </button>
+              <button onClick={accept} className='bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-md'>
+                Accept
+              </button>
+            </div>
           </div>
         </motion.div>
       )}

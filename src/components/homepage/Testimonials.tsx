@@ -1,6 +1,6 @@
 'use client'
 
-import { Star, ShieldCheck, Stethoscope, Quote, Building2 } from 'lucide-react'
+import { Star, Stethoscope, Quote, Building2 } from 'lucide-react'
 
 const REVIEWS = [
   {

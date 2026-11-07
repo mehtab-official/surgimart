@@ -47,14 +47,15 @@ export class OrderController {
       }
 
       const result = await orderService.createOrder(parsed.data)
-      if ((result as any).isExisting) {
+      if (result.isExisting) {
         return NextResponse.json({ orderNumber: result.orderNumber }, { status: 200 })
       }
 
       return NextResponse.json(result, { status: 201 })
-    } catch (error: any) {
-      if (error?.statusCode) {
-        return NextResponse.json({ error: error.message }, { status: error.statusCode })
+    } catch (error: unknown) {
+      if (error && typeof error === 'object' && 'statusCode' in error && typeof error.statusCode === 'number') {
+        const msg = 'message' in error && typeof error.message === 'string' ? error.message : 'Bad request'
+        return NextResponse.json({ error: msg }, { status: error.statusCode })
       }
       if (error instanceof Error && error.message.includes('Insufficient stock')) {
         return NextResponse.json({ error: error.message }, { status: 409 })

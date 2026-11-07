@@ -1,15 +1,10 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { 
   Phone, 
   Mail, 
   MapPin, 
-  FileText, 
-  ShieldCheck, 
-  Send, 
-  Download, 
-  Globe2, 
-  Clock, 
-  CheckCircle2,
+  Download,
   Instagram 
 } from 'lucide-react'
 
@@ -32,7 +27,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className='flex flex-wrap items-center justify-center gap-3 shrink-0'>
+          <div className='flex flex-wrap items-center justify-center gap-3 lg:shrink-0'>
             <Link
               href='/quote'
               className='bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-3 px-6 rounded-xl shadow-lg transition-all'
@@ -72,13 +67,12 @@ export function Footer() {
 
       {/* ── MAIN SITEMAP & EXPORT COLUMNS ── */}
       <div className='max-w-7xl mx-auto px-4 sm:px-6 py-16'>
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10'>
+        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10'>
           
           {/* Col 1: Brand & Bio */}
           <div className='lg:col-span-2 space-y-4'>
             <Link href='/' className='flex items-center gap-3 group'>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img 
+              <Image width={96} height={96} 
                 src='/uploads/products/logo69.png' 
                 alt='SubMedOrtho' 
                 className='h-12 w-auto object-contain' 
@@ -141,7 +135,7 @@ export function Footer() {
 
           {/* Col 2: Products */}
           <div className='space-y-3'>
-            <h4 className='text-white font-bold text-sm tracking-tight uppercase text-[11px] text-blue-400'>
+            <h4 className='font-bold uppercase tracking-wider text-xs text-blue-400'>
               Product Showcase
             </h4>
             <ul className='space-y-2 text-slate-400'>
@@ -158,12 +152,12 @@ export function Footer() {
 
           {/* Col 3: Company */}
           <div className='space-y-3'>
-            <h4 className='text-white font-bold text-sm tracking-tight uppercase text-[11px] text-blue-400'>
+            <h4 className='font-bold uppercase tracking-wider text-xs text-blue-400'>
               Company & Heritage
             </h4>
             <ul className='space-y-2 text-slate-400'>
               <li><Link href='/about' className='hover:text-white transition-colors'>About SubMedOrtho</Link></li>
-              <li><Link href='/about' className='hover:text-white transition-colors'>15 Years Experience</Link></li>
+              <li><Link href='/about#heritage' className='hover:text-white transition-colors'>15+ Years Heritage</Link></li>
               <li><Link href='/career' className='hover:text-white transition-colors'>Career & Craftsmanship</Link></li>
               <li><Link href='/certificates' className='hover:text-white transition-colors'>ISO 13485:2016 Certification</Link></li>
               <li><Link href='/supply-chain' className='hover:text-white transition-colors'>Supply Chain & SCCI</Link></li>
@@ -173,7 +167,7 @@ export function Footer() {
 
           {/* Col 4: Insights & Legal */}
           <div className='space-y-3'>
-            <h4 className='text-white font-bold text-sm tracking-tight uppercase text-[11px] text-blue-400'>
+            <h4 className='font-bold uppercase tracking-wider text-xs text-blue-400'>
               Insights & Support
             </h4>
             <ul className='space-y-2 text-slate-400'>

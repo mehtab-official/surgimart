@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma'
+import { } from '@/lib/prisma'
 export const dynamic = 'force-dynamic'
 import Link from 'next/link'
 import { Search, Eye, Clock, CheckCircle2, XCircle } from 'lucide-react'
@@ -12,7 +12,7 @@ export default async function AdminWholesalePage({
   const query = sp.q || ''
   const page = parseInt(sp.page || '1')
   const limit = 10
-  const skip = (page - 1) * limit
+  const _skip = (page - 1) * limit
 
   const { wholesaleService } = await import('@/server/services/wholesale.service')
   const { apps } = await wholesaleService.listApplications(query, page, limit)

@@ -1,7 +1,8 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Calendar, Clock, User, ArrowLeft, Tag, Share2, ShieldCheck, CheckCircle2, FileText, Send } from 'lucide-react'
+import { Calendar, Clock, User, ArrowLeft, Tag, ShieldCheck, Send } from 'lucide-react'
 import { BLOG_POSTS_DATA } from '@/shared/data/blogs'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -78,8 +79,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           {/* Article Visual Showcase */}
           {post.image && (
             <div className='relative h-64 sm:h-80 w-full rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 mb-8 shadow-md group'>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image fill sizes='100vw'
                 src={post.image}
                 alt={post.title}
                 className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-100'

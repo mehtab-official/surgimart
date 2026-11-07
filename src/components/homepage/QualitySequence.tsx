@@ -1,6 +1,7 @@
 'use client'
+import Image from 'next/image'
 
-import { Cpu, ShieldCheck, Sparkles, Wrench, Waves, ArrowRight, CheckCircle2 } from 'lucide-react'
+import { Cpu, ShieldCheck, Sparkles, Wrench, Waves, CheckCircle2 } from 'lucide-react'
 
 const QUALITY_STEPS = [
   {
@@ -88,8 +89,7 @@ export function QualitySequence() {
                 <div>
                   {/* Step Image Container */}
                   <div className='relative h-44 w-full overflow-hidden bg-slate-950'>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img 
+                    <Image fill sizes='100vw' 
                       src={item.image} 
                       alt={item.title}
                       className='w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 brightness-95 group-hover:brightness-105'

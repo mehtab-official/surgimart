@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { 
@@ -6,21 +7,17 @@ import {
   Factory, 
   Globe2, 
   CheckCircle2, 
-  FileText, 
-  Send, 
   Sparkles, 
   Cpu, 
   Waves, 
   Hammer, 
   Package, 
   Plane, 
-  Ship, 
-  Award, 
-  Building2 
+  Ship 
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Global Supply Chain & Manufacturing Process | SubMedOrtho',
+  title: 'Global Supply Chain & Manufacturing Process',
   description: 'Learn about SubMedOrtho’s end-to-end supply chain — from metallurgical raw material sourcing in Sialkot to precision CNC forging, ASTM passivation, and worldwide air/sea export logistics.',
   keywords: [
     'surgical instrument supply chain',
@@ -99,8 +96,7 @@ export default function SupplyChainPage() {
       <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
         {/* Background Image & Adaptive Gradient Overlays */}
         <div className='absolute inset-0 z-0'>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img 
+          <Image fill sizes='100vw' priority 
             src='/images/surgical-instruments-blue.jpg' 
             alt='SubMedOrtho Precision Surgical Instruments & Global Supply Chain' 
             className='w-full h-full object-cover object-center opacity-45 filter brightness-105 contrast-110'
@@ -196,7 +192,7 @@ export default function SupplyChainPage() {
           </div>
 
           <div className='space-y-8'>
-            {SUPPLY_CHAIN_STAGES.map((stage, idx) => {
+            {SUPPLY_CHAIN_STAGES.map((stage, _idx) => {
               const Icon = stage.icon
               return (
                 <div 
@@ -271,8 +267,7 @@ export default function SupplyChainPage() {
           <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
             <div className='group relative rounded-3xl overflow-hidden bg-slate-800 border border-slate-700 shadow-xl'>
               <div className='h-60 overflow-hidden relative'>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image fill sizes='100vw'
                   src='/images/custom-surgical-kit.jpg'
                   alt='SubMedOrtho Autoclave Surgical Kit Tray'
                   className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
@@ -290,8 +285,7 @@ export default function SupplyChainPage() {
 
             <div className='group relative rounded-3xl overflow-hidden bg-slate-800 border border-slate-700 shadow-xl'>
               <div className='h-60 overflow-hidden relative'>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image fill sizes='100vw'
                   src='/images/implants-trauma-plates.jpg'
                   alt='SubMedOrtho Titanium Locking Compression Trauma Plates'
                   className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
@@ -309,8 +303,7 @@ export default function SupplyChainPage() {
 
             <div className='group relative rounded-3xl overflow-hidden bg-slate-800 border border-slate-700 shadow-xl'>
               <div className='h-60 overflow-hidden relative'>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image fill sizes='100vw'
                   src='/images/implants-joint-replacement.jpg'
                   alt='SubMedOrtho Precision Joint Replacement Prosthesis'
                   className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'

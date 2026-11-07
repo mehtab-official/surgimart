@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { 
   Film, 
@@ -8,15 +8,10 @@ import {
   Trash2, 
   Plus, 
   Save, 
-  CheckCircle2, 
-  AlertCircle, 
-  Play, 
   Video, 
   Image as ImageIcon, 
   ArrowLeft,
-  RefreshCw,
-  Eye,
-  Sliders
+  RefreshCw
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import type { ShowcaseItem } from '@/types'
@@ -27,7 +22,6 @@ export default function AdminShowcasePage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [uploadingId, setUploadingId] = useState<string | null>(null)
-  const [previewItem, setPreviewItem] = useState<ShowcaseItem | null>(null)
 
   // Fetch current showcase items
   useEffect(() => {
@@ -38,7 +32,7 @@ export default function AdminShowcasePage() {
         if (data.items) {
           setItems(data.items)
         }
-      } catch (err) {
+      } catch (_err) {
         toast.error('Failed to load showcase items')
       } finally {
         setLoading(false)
@@ -136,8 +130,9 @@ export default function AdminShowcasePage() {
       if (!res.ok) throw new Error(data.error || 'Failed to save')
 
       toast.success('Showcase & video updates published to the live website!', { id: toastId })
-    } catch (err: any) {
-      toast.error(err.message || 'Error saving showcase', { id: toastId })
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Error saving showcase'
+      toast.error(msg, { id: toastId })
     } finally {
       setSaving(false)
     }
@@ -200,7 +195,7 @@ export default function AdminShowcasePage() {
         {items.map((item, index) => {
           const isUploadingVideo = uploadingId === `${item.id}-video`
           const isUploadingImage = uploadingId === `${item.id}-image`
-          const hasVideo = Boolean(item.videoUrl)
+          const _hasVideo = Boolean(item.videoUrl)
 
           return (
             <div 

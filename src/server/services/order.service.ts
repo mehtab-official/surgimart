@@ -1,8 +1,18 @@
 import { prisma } from '@/lib/prisma'
+import { Prisma } from '@prisma/client'
 import { resend } from '@/lib/resend'
 import { generateOrderNumber } from '@/lib/utils'
 import { stripe } from '@/lib/stripe'
 import crypto from 'crypto'
+
+export class HttpError extends Error {
+  statusCode: number
+  constructor(message: string, statusCode: number) {
+    super(message)
+    this.name = 'HttpError'
+    this.statusCode = statusCode
+  }
+}
 
 export interface CartItemInput {
   id: string
@@ -29,13 +39,17 @@ export interface CreateOrderParams {
   paymentIntentId?: string
 }
 
+export interface CreateOrderResult {
+  orderNumber: string
+  status: string
+  isExisting?: boolean
+}
+
 export class OrderService {
-  async createOrder({ cartItems, shippingData, paymentMethod, paymentIntentId }: CreateOrderParams) {
+  async createOrder({ cartItems, shippingData, paymentMethod, paymentIntentId }: CreateOrderParams): Promise<CreateOrderResult> {
     // 1. Validate paymentIntentId format if provided
     if (paymentIntentId && !paymentIntentId.startsWith('pi_')) {
-      const err = new Error('Invalid paymentIntentId format')
-      ;(err as any).statusCode = 400
-      throw err
+      throw new HttpError('Invalid paymentIntentId format', 400)
     }
 
     // 2. Server-side price recalculation & stock validation
@@ -47,19 +61,13 @@ export class OrderService {
     for (const item of cartItems) {
       const product = priceMap[item.id]
       if (!product) {
-        const err = new Error('Product not found')
-        ;(err as any).statusCode = 400
-        throw err
+        throw new HttpError('Product not found', 400)
       }
       if (!product.inStock) {
-        const err = new Error(`${product.name} is out of stock`)
-        ;(err as any).statusCode = 400
-        throw err
+        throw new HttpError(`${product.name} is out of stock`, 400)
       }
       if (product.stockCount < item.qty) {
-        const err = new Error(`Insufficient stock: only ${product.stockCount} of "${product.name}" remaining`)
-        ;(err as any).statusCode = 409
-        throw err
+        throw new HttpError(`Insufficient stock: only ${product.stockCount} of "${product.name}" remaining`, 409)
       }
       serverTotal += product.price * item.qty
     }
@@ -85,14 +93,10 @@ export class OrderService {
     if (paymentIntentId) {
       const pi = await stripe.paymentIntents.retrieve(paymentIntentId)
       if (!pi || pi.status !== 'succeeded') {
-        const err = new Error('Payment not confirmed')
-        ;(err as any).statusCode = 400
-        throw err
+        throw new HttpError('Payment not confirmed', 400)
       }
       if (pi.amount !== Math.round(serverTotal * 100)) {
-        const err = new Error('Payment amount mismatch')
-        ;(err as any).statusCode = 400
-        throw err
+        throw new HttpError('Payment amount mismatch', 400)
       }
       orderStatus = 'confirmed'
     } else if (paymentMethod) {
@@ -103,7 +107,7 @@ export class OrderService {
     const orderNumber = generateOrderNumber()
 
     // 5. Atomic stock decrement + order creation
-    await prisma.$transaction(async (tx: any) => {
+    await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       for (const item of cartItems) {
         if (typeof tx.product.updateMany === 'function') {
           const updated = await tx.product.updateMany({
@@ -115,13 +119,10 @@ export class OrderService {
               where: { id: item.id },
               select: { name: true, stockCount: true },
             })
-            const err = new Error(
-              current
-                ? `Insufficient stock: only ${current.stockCount} of "${current.name}" remaining`
-                : `Product ${item.id} not found`
-            )
-            ;(err as any).statusCode = 409
-            throw err
+            const message = current
+              ? `Insufficient stock: only ${current.stockCount} of "${current.name}" remaining`
+              : `Product ${item.id} not found`
+            throw new HttpError(message, 409)
           }
         } else if (typeof tx.product.update === 'function') {
           await tx.product.update({

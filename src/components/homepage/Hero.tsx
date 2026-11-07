@@ -1,4 +1,5 @@
 'use client'
+import Image from 'next/image'
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
@@ -7,12 +8,9 @@ import {
   ShieldCheck, 
   ArrowRight, 
   Download, 
-  Sparkles, 
   Send, 
   Award, 
-  Globe2, 
-  CheckCircle2, 
-  FileText,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Maximize2,
@@ -20,9 +18,7 @@ import {
   Play,
   Pause,
   Layers,
-  Info,
-  Video,
-  Film
+  Video
 } from 'lucide-react'
 import { DEFAULT_SHOWCASE_SLIDES, type ShowcaseItem } from '@/types'
 
@@ -43,7 +39,7 @@ export function Hero() {
         if (data.items && Array.isArray(data.items) && data.items.length > 0) {
           setSlides(data.items)
         }
-      } catch (e) {
+      } catch (_e) {
         // Fallback to default slides
       }
     }
@@ -52,21 +48,35 @@ export function Hero() {
 
   // Slideshow Autoplay timer (pauses if active slide is a playing video or if modal is open)
   useEffect(() => {
-    const isVideoSlide = slides[currentSlide]?.mediaType === 'video' && Boolean(slides[currentSlide]?.videoUrl)
-    
-    if (!isPlaying || selectedSlide !== null || isVideoSlide) {
+    if (!isPlaying || selectedSlide !== null) {
       if (autoPlayRef.current) clearInterval(autoPlayRef.current)
       return
     }
 
     autoPlayRef.current = setInterval(() => {
-      setCurrentSlide(prev => (prev + 1) % slides.length)
+      setCurrentSlide(prev => {
+        const currentItem = slides[prev]
+        if (currentItem?.mediaType === 'video' && Boolean(currentItem?.videoUrl)) {
+          return prev
+        }
+        return (prev + 1) % slides.length
+      })
     }, 4500)
 
     return () => {
       if (autoPlayRef.current) clearInterval(autoPlayRef.current)
     }
-  }, [isPlaying, selectedSlide, currentSlide, slides])
+  }, [isPlaying, selectedSlide, slides])
+
+  // Close modal on Escape key
+  useEffect(() => {
+    if (!selectedSlide) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedSlide(null)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [selectedSlide])
 
   const nextSlide = () => {
     setCurrentSlide(prev => (prev + 1) % slides.length)
@@ -79,12 +89,8 @@ export function Hero() {
   const active = slides[currentSlide] || DEFAULT_SHOWCASE_SLIDES[0]
 
   return (
-    <section className='relative bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white overflow-hidden py-16 sm:py-24 lg:py-28'>
+    <section className='relative bg-gradient-to-br from-navy via-navy to-navy-800 text-white overflow-hidden py-16 sm:py-24 lg:py-28'>
       
-      {/* Background medical grid decorative pattern */}
-      <div className='absolute inset-0 bg-[radial-gradient(#3b82f6_1.2px,transparent_1.2px)] [background-size:32px_32px] opacity-20 pointer-events-none' />
-      <div className='absolute -right-40 -top-40 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-3xl pointer-events-none' />
-      <div className='absolute left-1/3 -bottom-40 w-[500px] h-[500px] bg-indigo-500/15 rounded-full blur-3xl pointer-events-none' />
 
       <div className='max-w-7xl mx-auto px-4 sm:px-6 relative z-10'>
         <div className='grid grid-cols-1 lg:grid-cols-12 gap-12 items-center'>
@@ -98,15 +104,15 @@ export function Hero() {
           >
             
             {/* Top Badge */}
-            <div className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider border border-blue-400/30'>
-              <Award size={13} className='text-blue-400' />
+            <div className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 text-accent-light text-xs font-semibold uppercase tracking-wider border border-white/15'>
+              <Award size={13} className='text-accent-light' />
               <span>15+ Years of Precision Manufacturing • Sialkot Export Hub</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className='text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight text-white leading-[1.1]'>
-              Precision Engineered <br />
-              <span className='bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300 bg-clip-text text-transparent'>
+            <h1 className='text-3xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-[1.1]'>
+              Precision Engineered <br className='hidden sm:inline' />
+              <span className='text-accent-light'>
                 Surgical & Orthopedic
               </span> <br />
               Instruments
@@ -120,15 +126,15 @@ export function Hero() {
             {/* Key Quality Pillars */}
             <div className='grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-semibold text-slate-200'>
               <div className='flex items-center justify-center lg:justify-start gap-2 bg-white/5 border border-white/10 px-3 py-2 rounded-xl'>
-                <CheckCircle2 size={14} className='text-blue-400 shrink-0' />
+                <CheckCircle2 size={14} className='text-accent-light shrink-0' />
                 <span>ISO 9001:2015 & 13485:2016</span>
               </div>
               <div className='flex items-center justify-center lg:justify-start gap-2 bg-white/5 border border-white/10 px-3 py-2 rounded-xl'>
-                <CheckCircle2 size={14} className='text-blue-400 shrink-0' />
+                <CheckCircle2 size={14} className='text-accent-light shrink-0' />
                 <span>AISI 410/420 German Grade</span>
               </div>
               <div className='flex items-center justify-center lg:justify-start gap-2 bg-white/5 border border-white/10 px-3 py-2 rounded-xl'>
-                <CheckCircle2 size={14} className='text-blue-400 shrink-0' />
+                <CheckCircle2 size={14} className='text-accent-light shrink-0' />
                 <span>Worldwide Export Logistics</span>
               </div>
             </div>
@@ -139,7 +145,7 @@ export function Hero() {
               {/* Request a Quote Button */}
               <Link 
                 href='/quote'
-                className='inline-flex items-center gap-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-blue-600/30 hover:shadow-xl transition-all'
+                className='inline-flex items-center gap-2.5 bg-accent hover:bg-accent-dark text-white font-semibold text-sm px-6 py-3.5 rounded-lg shadow-sm hover:shadow-md transition-all'
               >
                 <Send size={15} />
                 <span>Request a Quote (RFQ)</span>
@@ -222,7 +228,7 @@ export function Hero() {
               {/* Main Feature Slideshow Container with Smooth Aspect Ratio & Dynamic Content Presentation */}
               <div 
                 onClick={() => setSelectedSlide(active)}
-                className='relative mt-3 h-72 sm:h-80 w-full rounded-2xl overflow-hidden border border-slate-700/60 cursor-pointer group/main transition-all duration-300 hover:border-blue-500/50 hover:shadow-lg hover:shadow-blue-500/10'
+                className='relative mt-3 h-72 sm:h-80 max-h-[70vh] w-full rounded-2xl overflow-hidden border border-slate-700/60 cursor-pointer group/main transition-all duration-300 hover:border-blue-500/50 hover:shadow-lg hover:shadow-blue-500/10'
                 title='Click to view full image and specifications'
               >
                 <AnimatePresence mode='wait'>
@@ -247,8 +253,7 @@ export function Hero() {
                         className='w-full h-full object-cover object-center'
                       />
                     ) : (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img 
+                      <Image fill sizes='100vw' priority 
                         src={active.image} 
                         alt={active.title} 
                         className='w-full h-full object-cover object-center transition-transform duration-700 group-hover/main:scale-105'
@@ -324,8 +329,7 @@ export function Hero() {
                           : 'border-slate-800 opacity-70 hover:opacity-100 hover:border-slate-600'
                       }`}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img 
+                      <Image fill sizes='120px' 
                         src={slide.image} 
                         alt={slide.title} 
                         className='w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-300' 
@@ -378,10 +382,17 @@ export function Hero() {
       {/* ── DYNAMIC MODAL: PRESENT IMAGE IN PROPER ASPECT RATIO WITH FULL INFO & SPECS ── */}
       <AnimatePresence>
         {selectedSlide && (
-          <div className='fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md overflow-y-auto'>
+          <div 
+            role='dialog'
+            aria-modal='true'
+            aria-labelledby='showcase-modal-title'
+            className='fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md overflow-y-auto'
+          >
             {/* Click backdrop to close */}
-            <div 
-              className='fixed inset-0' 
+            <button 
+              type='button'
+              aria-label='Close modal'
+              className='fixed inset-0 w-full h-full cursor-default bg-transparent border-0' 
               onClick={() => setSelectedSlide(null)} 
             />
 
@@ -402,7 +413,7 @@ export function Hero() {
                     <span className='text-xs font-bold uppercase tracking-wider text-blue-400'>
                       {selectedSlide.category}
                     </span>
-                    <h3 className='text-lg sm:text-xl font-black text-white'>
+                    <h3 id='showcase-modal-title' className='text-lg sm:text-xl font-black text-white'>
                       {selectedSlide.title}
                     </h3>
                   </div>
@@ -433,8 +444,7 @@ export function Hero() {
                         className='w-full h-full object-contain p-1'
                       />
                     ) : (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img 
+                      <Image fill sizes='100vw' 
                         src={selectedSlide.image} 
                         alt={selectedSlide.title} 
                         className='w-full h-full object-contain p-2 hover:scale-105 transition-transform duration-500'

@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma'
 import { resend } from '@/lib/resend'
+import type { QuoteRequest } from '@prisma/client'
 
 export interface CreateQuoteInput {
   productId: string
@@ -14,11 +15,11 @@ export interface CreateQuoteInput {
 
 // In-memory runtime cache for quotes when database is unreachable
 const globalForQuotes = globalThis as unknown as {
-  runtimeQuoteStore?: Map<string, any>
+  runtimeQuoteStore?: Map<string, QuoteRequest>
 }
 
 const runtimeQuoteStore =
-  globalForQuotes.runtimeQuoteStore ?? new Map<string, any>()
+  globalForQuotes.runtimeQuoteStore ?? new Map<string, QuoteRequest>()
 
 if (!globalForQuotes.runtimeQuoteStore) {
   globalForQuotes.runtimeQuoteStore = runtimeQuoteStore
@@ -26,7 +27,7 @@ if (!globalForQuotes.runtimeQuoteStore) {
 
 export class QuoteService {
   async createQuote(data: CreateQuoteInput) {
-    let quote: any = null
+    let quote: QuoteRequest | null = null
 
     try {
       quote = await prisma.quoteRequest.create({
@@ -34,10 +35,12 @@ export class QuoteService {
       })
       runtimeQuoteStore.set(quote.id, quote)
     } catch (err) {
-      console.warn('[QuoteService] Database write error, saving to memory store:', err)
+      console.error('[QuoteService] Database write error, saving to memory store:', err)
       quote = {
         id: `quote-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
         ...data,
+        organization: data.organization || null,
+        message: data.message || null,
         status: 'pending',
         createdAt: new Date(),
       }

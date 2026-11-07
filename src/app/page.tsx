@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Hero } from '@/components/homepage/Hero'
 import { FeaturedProducts } from '@/components/homepage/FeaturedProducts'
 import { QualitySequence } from '@/components/homepage/QualitySequence'
@@ -6,7 +7,13 @@ import { Testimonials } from '@/components/homepage/Testimonials'
 import { NewsletterSection } from '@/components/homepage/NewsletterSection'
 import { CategoriesGrid } from '@/components/homepage/CategoriesGrid'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 60
+
+export const metadata: Metadata = {
+  title: { absolute: 'SubMedOrtho — ISO 13485 Surgical & Orthopedic Instruments Manufacturer, Sialkot' },
+  description: 'Manufacturer and exporter of surgical, orthopedic, ENT and dental instruments. ISO 13485 & CE certified. OEM, wholesale and custom orders shipped worldwide.',
+  alternates: { canonical: '/' },
+}
 
 export default function HomePage() {
   return (

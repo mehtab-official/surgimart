@@ -2,7 +2,6 @@
 import type { AlgoliaResult } from '@/types'
 
 export async function searchProducts(query: string, limit = 6): Promise<AlgoliaResult[]> {
-  console.log('[DEBUG] searchProducts action called:', { query, E2E_MOCK: process.env.E2E_MOCK })
   if (process.env.E2E_MOCK === 'true') {
     return [
       {

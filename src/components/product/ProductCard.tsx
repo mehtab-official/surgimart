@@ -3,10 +3,9 @@
 import { memo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Heart, GitCompare, FileText, Send, Phone, ShieldCheck } from 'lucide-react'
-import { useWishlistStore, useCompareStore } from '@/store'
+import { Heart, FileText } from 'lucide-react'
+import { useWishlistStore } from '@/store'
 import { StarRating } from '@/components/ui/StarRating'
-import toast from 'react-hot-toast'
 import type { Product } from '@/types'
 import { isVideoUrl } from '@/lib/media'
 
@@ -19,15 +18,8 @@ const BADGE_STYLES: Record<string, string> = {
 
 export const ProductCard = memo(function ProductCard({ product }: { product: Product }) {
   const { toggleItem, isInWishlist } = useWishlistStore()
-  const { addItem: addCompare, items: compareItems } = useCompareStore()
 
   const inWishlist = isInWishlist(product.id)
-
-  function handleCompare() {
-    if (compareItems.length >= 3) { toast.error('Max 3 products to compare'); return }
-    addCompare(product)
-    toast.success('Added to comparison')
-  }
 
   return (
     <div data-testid='product-card' className='group relative bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between'>
@@ -45,7 +37,7 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
           data-testid='wishlist-btn'
           aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
           aria-pressed={inWishlist}
-          className='absolute top-3 right-3 z-10 p-2 bg-white/90 backdrop-blur-sm rounded-full shadow opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white'
+          className='absolute top-3 right-3 z-10 p-2 bg-white/90 backdrop-blur-sm rounded-full shadow opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white'
         >
           <Heart size={15} fill={inWishlist ? '#ef4444' : 'none'} color={inWishlist ? '#ef4444' : '#94a3b8'} />
         </button>
@@ -97,11 +89,13 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
           {/* Showcase Status / Rate Notice */}
           <div className='pt-1'>
             <div className='flex items-center gap-1.5 text-xs text-slate-700 font-semibold'>
-              <span className='w-2 h-2 rounded-full bg-emerald-500'></span>
-              <span>Direct Export & Wholesale Inquiry</span>
+              <span className={`w-2 h-2 rounded-full ${product.inStock ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+              <span>{product.inStock ? 'Direct Export & Wholesale Inquiry' : 'Made to Order / Bulk Inquiry'}</span>
             </div>
             <p className='text-[11px] text-slate-500 mt-0.5'>
-              Contact for bulk hospital rates & OEM specs
+              {product.inStock 
+                ? 'Contact for bulk hospital rates & OEM specs' 
+                : 'Custom batch manufacturing on request'}
             </p>
           </div>
 

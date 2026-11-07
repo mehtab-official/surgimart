@@ -1,9 +1,10 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Award, ShieldCheck, CheckCircle2, FileCheck, Building2, Download, ArrowRight } from 'lucide-react'
+import { Award, ShieldCheck, CheckCircle2, FileCheck, Building2, ArrowRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Global Recognition & ISO Certifications | SubMedOrtho',
+  title: 'Global Recognition & ISO Certifications',
   description: 'SubMedOrtho aligns its manufacturing with ISO 9001:2015 and ISO 13485:2016 international standards for quality management in surgical medical devices.',
 }
 
@@ -46,8 +47,7 @@ export default function CertificatesPage() {
             {/* Document Authentic Certification Badges (image7.png) */}
             <div className='lg:col-span-5'>
               <div className='relative rounded-3xl overflow-hidden border border-slate-700/80 shadow-2xl group bg-white p-6'>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img 
+                <Image width={1636} height={358} sizes='(min-width:1024px) 40vw, 100vw'
                   src='/images/image7.png' 
                   alt='SubMedOrtho ISO 13485, ISO 9001, CE Certified' 
                   className='w-full h-auto object-contain group-hover:scale-105 transition-transform duration-500'

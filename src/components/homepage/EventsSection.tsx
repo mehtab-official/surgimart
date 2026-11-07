@@ -1,7 +1,8 @@
 'use client'
+import Image from 'next/image'
 
 import Link from 'next/link'
-import { Calendar, MapPin, Globe2, ArrowRight, ExternalLink, Sparkles } from 'lucide-react'
+import { Calendar, MapPin, ArrowRight } from 'lucide-react'
 
 const EVENTS = [
   {
@@ -76,8 +77,7 @@ export function EventsSection() {
                 {/* Event Image Banner */}
                 {event.image && (
                   <div className='relative h-44 w-full overflow-hidden bg-slate-900'>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img 
+                    <Image fill sizes='100vw' 
                       src={event.image} 
                       alt={`${event.name} Surgical Showcase`}
                       className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95'

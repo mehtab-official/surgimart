@@ -1,12 +1,10 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { 
   Briefcase, 
-  Sparkles, 
-  CheckCircle2, 
   Mail, 
   HelpCircle, 
-  Send, 
   GraduationCap, 
   Hammer, 
   TrendingUp, 
@@ -50,8 +48,7 @@ export default function CareerPage() {
       <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
         {/* Background Image & Adaptive Gradient Overlays */}
         <div className='absolute inset-0 z-0'>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img 
+          <Image fill sizes='100vw' priority 
             src='/images/image5.jpg' 
             alt='SubMedOrtho Precision Surgical Instrument Team' 
             className='w-full h-full object-cover object-center opacity-30 filter brightness-90'
@@ -141,8 +138,7 @@ export default function CareerPage() {
 
             <div className='lg:col-span-5 space-y-6'>
               <div className='rounded-3xl overflow-hidden border border-slate-200 shadow-md relative group'>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image width={1024} height={682} sizes='(min-width:1024px) 40vw, 100vw'
                   src='/images/custom-titanium-tools.jpg'
                   alt='SubMedOrtho Craftsmen Precision Titanium Surgical Instruments'
                   className='w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500'

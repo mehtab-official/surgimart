@@ -1,4 +1,5 @@
 'use client'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowRight, Sparkles } from 'lucide-react'
@@ -98,8 +99,7 @@ export function CategoriesGrid() {
             >
               {/* Authentic Precision Header Banner from image6.png */}
               <div className='relative w-full h-56 bg-slate-950 overflow-hidden'>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image fill sizes='100vw'
                   src={cat.image}
                   alt={cat.name}
                   className={`w-full h-full object-cover transition-all duration-700 filter brightness-105 contrast-105 ${
@@ -107,8 +107,7 @@ export function CategoriesGrid() {
                   }`}
                 />
                 {cat.secondaryImage && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <Image fill sizes='100vw'
                     src={cat.secondaryImage}
                     alt={`${cat.name} trauma plates & fixation`}
                     className='absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 filter brightness-105 contrast-105'

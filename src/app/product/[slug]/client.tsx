@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ZoomIn, FileText, Phone, Mail, MessageSquare, ShieldCheck, CheckCircle2, Award, Clock, Video } from 'lucide-react'
+import { ZoomIn, FileText, MessageSquare, ShieldCheck, Award, Video } from 'lucide-react'
 import { StarRating } from '@/components/ui/StarRating'
 import { ProductGrid } from '@/components/product/ProductGrid'
 import { ZoomModal } from '@/components/product/ZoomModal'
@@ -214,12 +214,12 @@ export function ProductDetailClient({ product, related }: Props) {
 
           {/* Bottom Tabs: Description & Specifications */}
           <div className='mt-16 pt-10 border-t border-slate-100'>
-            <div className='flex gap-8 border-b border-slate-200'>
+            <div className='flex gap-4 sm:gap-8 overflow-x-auto whitespace-nowrap border-b border-slate-200'>
               {(['desc', 'specs', 'reviews'] as const).map(t => (
                 <button 
                   key={t} 
                   onClick={() => setTab(t)}
-                  className={`pb-4 text-xs font-bold uppercase tracking-wider transition-all ${
+                  className={`pb-4 text-xs font-bold uppercase tracking-wider shrink-0 transition-all ${
                     tab === t 
                       ? 'text-blue-600 border-b-2 border-blue-600' 
                       : 'text-slate-500 hover:text-slate-900'

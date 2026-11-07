@@ -1,4 +1,5 @@
 'use client'
+import Image from 'next/image'
 
 import { useState } from 'react'
 import Link from 'next/link'
@@ -9,11 +10,6 @@ import {
   Send, 
   CheckCircle2, 
   FileText, 
-  Package, 
-  ShieldCheck, 
-  Sparkles, 
-  Building2, 
-  Globe2, 
   Phone, 
   Mail, 
   MapPin,
@@ -114,8 +110,7 @@ export default function QuotePage() {
       <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
         {/* Background Image & Adaptive Gradient Overlays - Darkened Text Zone */}
         <div className='absolute inset-0 z-0'>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img 
+          <Image fill sizes='100vw' priority 
             src='/images/image2.jpeg' 
             alt='SubMedOrtho Precision Laparoscopic & Surgical Instruments' 
             className='w-full h-full object-cover object-right sm:object-center opacity-65 filter brightness-105 contrast-110'

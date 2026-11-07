@@ -1,4 +1,5 @@
 'use client'
+import Image from 'next/image'
 
 import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
@@ -20,6 +21,17 @@ const CATEGORIES = [
 const SORT_OPTIONS = [
   { value: 'popular', label: 'Most Inquired / Popular' },
   { value: 'newest', label: 'Newest Showcase Additions' },
+]
+
+const BANNER_SLIDES = [
+  {
+    image: '/images/products-hero-1.jpg',
+    alt: 'Operating Room Precision Surgical Trays & Forceps'
+  },
+  {
+    image: '/images/products-hero-2.jpg',
+    alt: 'Titanium Orthopedic Trauma Plates & Fixation Screws'
+  }
 ]
 
 interface ShopClientProps {
@@ -78,8 +90,8 @@ export function ShopClient({ initialProducts, initialCategory = 'All', initialQu
       case 'price-desc': pList.sort((a, b) => (b.price || 0) - (a.price || 0)); break
       case 'popular': pList.sort((a, b) => (b.rating || 0) - (a.rating || 0)); break
       case 'newest': pList.sort((a, b) => {
-        const dateA = (a as any).createdAt ? new Date((a as any).createdAt).getTime() : 0
-        const dateB = (b as any).createdAt ? new Date((b as any).createdAt).getTime() : 0
+        const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0
+        const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0
         return dateB - dateA
       }); break
     }
@@ -88,16 +100,6 @@ export function ShopClient({ initialProducts, initialCategory = 'All', initialQu
 
   // Background slideshow for Shop Header Banner
   const [bannerSlide, setBannerSlide] = useState(0)
-  const BANNER_SLIDES = [
-    {
-      image: '/images/products-hero-1.jpg',
-      alt: 'Operating Room Precision Surgical Trays & Forceps'
-    },
-    {
-      image: '/images/products-hero-2.jpg',
-      alt: 'Titanium Orthopedic Trauma Plates & Fixation Screws'
-    }
-  ]
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -132,8 +134,7 @@ export function ShopClient({ initialProducts, initialCategory = 'All', initialQu
               transition={{ duration: 1.1, ease: 'easeOut' }}
               className='absolute inset-0 w-full h-full'
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img 
+              <Image fill sizes='100vw' 
                 src={BANNER_SLIDES[bannerSlide].image} 
                 alt={BANNER_SLIDES[bannerSlide].alt} 
                 className='w-full h-full object-cover object-center filter brightness-[0.45] contrast-125 saturate-110'
@@ -186,13 +187,13 @@ export function ShopClient({ initialProducts, initialCategory = 'All', initialQu
       
       {/* Category Pills & Filters */}
       <div className='flex flex-col lg:flex-row gap-4 mb-8 items-start lg:items-center justify-between'>
-        <div className='flex flex-wrap gap-2'>
+        <div className='flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto pb-2 sm:pb-0 w-full lg:w-auto'>
           {CATEGORIES.map(cat => (
             <button 
               key={cat.id} 
               onClick={() => setCategory(cat.id)}
               data-testid={`category-filter-${cat.id.toLowerCase()}`}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm ${
+              className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm ${
                 category === cat.id 
                   ? 'bg-blue-600 text-white shadow-blue-600/20' 
                   : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/80'
@@ -226,9 +227,9 @@ export function ShopClient({ initialProducts, initialCategory = 'All', initialQu
       {filtered.length > 0 ? (
         <ProductGrid products={filtered} columns={4} />
       ) : (
-        <div className='py-20 text-center bg-slate-900/40 rounded-3xl border border-dashed border-slate-800 p-8'>
-          <p className='text-base font-bold text-white mb-2'>No instruments found in this category</p>
-          <p className='text-xs text-slate-400 max-w-md mx-auto mb-6'>
+        <div className='py-20 text-center bg-slate-50 rounded-3xl border border-dashed border-slate-300 p-8'>
+          <p className='text-base font-bold text-slate-900 mb-2'>No instruments found in this category</p>
+          <p className='text-xs text-slate-500 max-w-md mx-auto mb-6'>
             There are currently no instruments matching the selected filter or search keyword.
           </p>
           <button

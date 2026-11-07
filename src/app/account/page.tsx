@@ -2,6 +2,7 @@ import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
+import type { Order } from '@prisma/client'
 
 export default async function AccountPage() {
   const session = await auth()
@@ -10,7 +11,7 @@ export default async function AccountPage() {
     redirect('/login')
   }
 
-  let orders: any[] = []
+  let orders: Order[] = []
   try {
     orders = await prisma.order.findMany({
       where: { shippingEmail: session.user.email || '' },
@@ -18,7 +19,7 @@ export default async function AccountPage() {
       take: 5
     })
   } catch (err) {
-    console.warn('Database query failed in AccountPage, defaulting to empty orders:', err)
+    console.error('Database query failed in AccountPage, defaulting to empty orders:', err)
   }
 
   return (

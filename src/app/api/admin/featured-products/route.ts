@@ -43,7 +43,7 @@ export async function GET() {
   try {
     const items = await getFeaturedProducts()
     return NextResponse.json({ items })
-  } catch (error) {
+  } catch (_error) {
     return NextResponse.json({ error: 'Failed to fetch featured products' }, { status: 500 })
   }
 }

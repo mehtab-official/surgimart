@@ -1,10 +1,11 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { BookOpen, Calendar, Clock, User, ArrowRight, Tag, Sparkles, CheckCircle2 } from 'lucide-react'
+import { BookOpen, Calendar, Clock, ArrowRight, Sparkles } from 'lucide-react'
 import { BLOG_POSTS_DATA } from '@/shared/data/blogs'
 
 export const metadata: Metadata = {
-  title: 'Surgical Insights & Manufacturing Technical Blog | SubMedOrtho',
+  title: 'Surgical Insights & Manufacturing Technical Blog',
   description: 'Technical guides, metallurgy analysis (AISI 410 vs 420), Sialkot surgical manufacturing, orthopedic locking plates, and sterilization protocols.',
   keywords: [
     'surgical instrument manufacturing',
@@ -27,8 +28,7 @@ export default function BlogPage() {
       <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
         {/* Background Image & Adaptive Gradient Overlays - Darkened Text Zone */}
         <div className='absolute inset-0 z-0'>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img 
+          <Image fill sizes='100vw' priority 
             src='/images/image3.jpeg' 
             alt='Distal Femoral Nail Instrument Set SubMedOrtho' 
             className='w-full h-full object-cover object-right sm:object-center opacity-65 filter brightness-105 contrast-110'
@@ -89,8 +89,7 @@ export default function BlogPage() {
 
           <div className='bg-gradient-to-br from-slate-900 to-slate-950 rounded-3xl p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden'>
             <div className='absolute inset-0 z-0 opacity-20 pointer-events-none'>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image fill sizes='100vw'
                 src={featuredPost.image || '/images/surgical-instruments-blue.jpg'}
                 alt='Featured Guide'
                 className='w-full h-full object-cover filter brightness-105 contrast-110'
@@ -174,8 +173,7 @@ export default function BlogPage() {
                   {/* Article Thumbnail */}
                   {post.image && (
                     <div className='relative h-44 w-full overflow-hidden bg-slate-900'>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <Image fill sizes='100vw'
                         src={post.image}
                         alt={post.title}
                         className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95'

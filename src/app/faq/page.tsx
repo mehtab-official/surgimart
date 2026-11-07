@@ -1,18 +1,17 @@
 'use client'
+import Image from 'next/image'
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
   ChevronDown, 
   HelpCircle, 
-  Package, 
   Truck, 
   ShieldCheck, 
   Calendar, 
   Phone, 
   Mail, 
-  MessageSquare,
-  FileText
+  type LucideIcon
 } from 'lucide-react'
 import Link from 'next/link'
 
@@ -24,7 +23,7 @@ interface FAQItem {
 interface FAQCategory {
   id: string
   title: string
-  icon: any
+  icon: LucideIcon
   description: string
   questions: FAQItem[]
 }
@@ -141,8 +140,7 @@ export default function FAQPage() {
       <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
         {/* Background Image & Adaptive Gradient Overlays - Darkened Text Zone */}
         <div className='absolute inset-0 z-0'>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img 
+          <Image fill sizes='100vw' priority 
             src='/images/image2.jpeg' 
             alt='SubMedOrtho Laparoscopic Instruments & Articulation' 
             className='w-full h-full object-cover object-right sm:object-center opacity-65 filter brightness-105 contrast-110'

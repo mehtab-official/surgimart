@@ -1,6 +1,4 @@
-import { prisma } from '@/lib/prisma'
 export const dynamic = 'force-dynamic'
-import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Calendar, User, Mail, Building, Globe, MessageSquare, Package, ArrowLeft } from 'lucide-react'
 import { QuoteStatusButton } from '@/components/admin/QuoteStatusButton'

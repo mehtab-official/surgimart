@@ -1,20 +1,16 @@
 'use client'
+import Image from 'next/image'
 
 import { useState, useMemo } from 'react'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { 
   Calendar, 
   MapPin, 
-  Building2, 
-  Sparkles, 
   ExternalLink, 
   Clock, 
-  CheckCircle2, 
   Globe2, 
   Filter,
-  ArrowLeft,
-  ChevronLeft
+  ArrowLeft
 } from 'lucide-react'
 import { BackButton } from '@/components/ui/BackButton'
 import type { MedicalExpo } from '@/shared/data/events'
@@ -101,8 +97,7 @@ export function EventsClient({ initialEvents }: Props) {
       <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
         {/* Background Image & Adaptive Gradient Overlays - Darkened Text Zone */}
         <div className='absolute inset-0 z-0'>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img 
+          <Image fill sizes='100vw' 
             src='/images/image3.jpeg' 
             alt='SubMedOrtho Precision Surgical Instrument Expo Display' 
             className='w-full h-full object-cover object-right sm:object-center opacity-65 filter brightness-105 contrast-110'
@@ -256,8 +251,7 @@ export function EventsClient({ initialEvents }: Props) {
                       {/* Event Visual Banner if present */}
                       {event.image && (
                         <div className='relative h-48 sm:h-56 w-full rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 mb-4 group'>
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img 
+                          <Image fill sizes='100vw' 
                             src={event.image} 
                             alt={`${event.shortName} Surgical Instruments Display`}
                             className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95'

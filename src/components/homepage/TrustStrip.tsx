@@ -10,7 +10,7 @@ const STATS = [
 export function TrustStrip() {
   return (
     <section data-testid='trust-strip' className='bg-blue-600 text-white py-6'>
-      <div className='max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6'>
+      <div className='max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6'>
         {STATS.map(stat => (
           <div key={stat.label} className='flex items-center gap-3'>
             <stat.icon size={28} className='text-blue-200' />

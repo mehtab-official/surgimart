@@ -247,7 +247,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
       if (mapped.length > 0) return mapped
     }
     return FALLBACK_PRODUCTS
-  } catch (error) {
+  } catch (_error) {
     return FALLBACK_PRODUCTS
   }
 }
@@ -278,15 +278,39 @@ export async function getAllProducts(options?: {
     ])
     if (dbProds && dbProds.length > 0) {
       const mapped = dbProds.map(mapDbProduct).filter((p): p is Product => p !== null)
-      if (mapped.length > 0) return { products: mapped, total: mapped.length }
+      if (mapped.length > 0) return { products: mapped, total: total || mapped.length }
     }
-    return filterFallback(options?.category)
-  } catch (error) {
-    return filterFallback(options?.category)
+    return await filterFallback(options?.category)
+  } catch (_error) {
+    return await filterFallback(options?.category)
   }
 }
 
-function mapDbProduct(p: any): Product | null {
+export interface DbProductRaw {
+  id: string
+  name: string
+  slug: string
+  description?: string | null
+  price: number
+  comparePrice?: number | null
+  images: string[]
+  category?: string | null
+  subCategory?: string | null
+  inStock?: boolean
+  stockCount?: number
+  stock?: number
+  sku?: string | null
+  rating?: number
+  reviewCount?: number
+  isFeatured?: boolean | null
+  isPublished?: boolean | null
+  moq?: number | null
+  badge?: string | null
+  createdAt?: Date | string | null
+  updatedAt?: Date | string | null
+}
+
+function mapDbProduct(p: DbProductRaw): Product | null {
   const stock = typeof p.stockCount === 'number' ? p.stockCount : (typeof p.stock === 'number' ? p.stock : 100)
   const mappedCategory = normalizeCategory(p.category || '') || (p.category ? p.category : 'General Surgery')
   return {
@@ -295,7 +319,7 @@ function mapDbProduct(p: any): Product | null {
     slug: p.slug,
     description: p.description,
     price: p.price,
-    oldPrice: p.comparePrice,
+    oldPrice: p.comparePrice ?? undefined,
     images: p.images && p.images.length > 0 ? p.images : ['/uploads/products/Forceps.png'],
     category: mappedCategory,
     inStock: stock > 0,
@@ -311,7 +335,9 @@ function mapDbProduct(p: any): Product | null {
       { key: 'Standard', value: 'ISO 9001:2015 & ISO 13485:2016' },
       { key: 'Origin', value: 'Sialkot, Pakistan' },
     ],
-    reviews: []
+    reviews: [],
+    createdAt: p.createdAt ? new Date(p.createdAt).toISOString() : undefined,
+    updatedAt: p.updatedAt ? new Date(p.updatedAt).toISOString() : undefined,
   }
 }
 
@@ -328,11 +354,11 @@ export function normalizeCategory(cat: string): string | null {
   return null
 }
 
-function filterFallback(category?: string): { products: Product[]; total: number } {
+async function filterFallback(category?: string): Promise<{ products: Product[]; total: number }> {
   // If runtime products exist from admin creations, include them
   let allList = FALLBACK_PRODUCTS
   try {
-    const { getRuntimeProducts } = require('@/server/services/product.service')
+    const { getRuntimeProducts } = await import('@/server/services/product.service')
     const runtimeList = getRuntimeProducts()
     if (runtimeList && runtimeList.length > 0) {
       const mapped = runtimeList.map(mapDbProduct).filter((p: Product | null): p is Product => p !== null)
@@ -362,7 +388,7 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
     const prod = await prisma.product.findUnique({ where: { slug } })
     if (prod) return mapDbProduct(prod)
     return FALLBACK_PRODUCTS.find(p => p.slug === slug) || null
-  } catch (error) {
+  } catch (_error) {
     return FALLBACK_PRODUCTS.find(p => p.slug === slug) || null
   }
 }
@@ -380,7 +406,7 @@ export async function getRelatedProducts(slug: string, category?: string): Promi
     })
     if (dbProds && dbProds.length > 0) return dbProds.map(mapDbProduct).filter((p): p is Product => p !== null)
     return FALLBACK_PRODUCTS.filter(p => p.slug !== slug).slice(0, 4)
-  } catch (error) {
+  } catch (_error) {
     return FALLBACK_PRODUCTS.filter(p => p.slug !== slug).slice(0, 4)
   }
 }

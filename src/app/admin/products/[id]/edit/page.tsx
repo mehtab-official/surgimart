@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { FALLBACK_PRODUCTS } from '@/lib/products'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
+import type { Product } from '@/types'
 
 export default async function EditProductPage({ 
   params 
@@ -12,13 +13,21 @@ export default async function EditProductPage({
   params: Promise<{ id: string }> 
 }) {
   const { id } = await params
-  let product: any = null
+  let product: Product | null = null
   try {
-    product = await prisma.product.findUnique({
+    const dbProduct = await prisma.product.findUnique({
       where: { id }
     })
+    if (dbProduct) {
+      product = {
+        ...dbProduct,
+        oldPrice: dbProduct.comparePrice ?? undefined,
+        createdAt: dbProduct.createdAt.toISOString(),
+        updatedAt: dbProduct.updatedAt.toISOString(),
+      }
+    }
   } catch (err) {
-    console.warn('Prisma DB query failed in EditProductPage:', err)
+    console.error('Prisma DB query failed in EditProductPage:', err)
   }
 
   if (!product) {

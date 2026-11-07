@@ -3,7 +3,7 @@ import { rateLimit } from '@/lib/rate-limit'
 
 export function getClientIp(req: NextRequest | Request): string {
   if ('headers' in req && req.headers && typeof req.headers.get === 'function') {
-    return req.headers.get('x-forwarded-for') ?? req.headers.get('x-real-ip') ?? 'unknown'
+    return req.headers.get('x-forwarded-for')?.split(',')[0].trim() || req.headers.get('x-real-ip') || 'unknown'
   }
   return 'unknown'
 }

@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma'
+import { } from '@/lib/prisma'
 export const dynamic = 'force-dynamic'
 import { notFound } from 'next/navigation'
 import { Calendar, User, Mail, Building, MessageSquare, Phone, Activity } from 'lucide-react'

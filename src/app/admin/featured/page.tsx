@@ -12,11 +12,7 @@ import {
   Video, 
   Image as ImageIcon, 
   ArrowLeft,
-  RefreshCw,
-  Eye,
-  CheckCircle2,
-  Send,
-  ExternalLink
+  RefreshCw
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import type { FeaturedProductItem } from '@/types'
@@ -39,7 +35,7 @@ export default function AdminFeaturedProductsPage() {
         if (data.items) {
           setItems(data.items)
         }
-      } catch (err) {
+      } catch (_err) {
         toast.error('Failed to load featured products')
       } finally {
         setLoading(false)
@@ -90,7 +86,7 @@ export default function AdminFeaturedProductsPage() {
   }
 
   // Update item field
-  function updateItem(id: string, field: keyof FeaturedProductItem, value: any) {
+  function updateItem<K extends keyof FeaturedProductItem>(id: string, field: K, value: FeaturedProductItem[K]) {
     setItems(prev => prev.map(item => item.id === id ? { ...item, [field]: value } : item))
   }
 
@@ -133,8 +129,9 @@ export default function AdminFeaturedProductsPage() {
       if (!res.ok) throw new Error(data.error || 'Failed to save')
 
       toast.success('Featured products & videos published to the live homepage!', { id: toastId })
-    } catch (err: any) {
-      toast.error(err.message || 'Error saving featured products', { id: toastId })
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Error saving featured products'
+      toast.error(msg, { id: toastId })
     } finally {
       setSaving(false)
     }

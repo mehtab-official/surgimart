@@ -53,6 +53,8 @@ export interface Product {
   reviewCount: number
   oldPrice?: number // For backward compatibility with UI
   convertedPrice?: number
+  createdAt?: string
+  updatedAt?: string
 }
 
 // ■■ Cart ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■

@@ -1,9 +1,10 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { FileText, Download, Eye, ArrowRight, ShieldCheck, CheckCircle2, Package, Sparkles, FolderArchive, ArrowDownToLine } from 'lucide-react'
+import { FileText, Download, Eye, ArrowRight, CheckCircle2, Sparkles, ArrowDownToLine } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Official Product Catalogues & PDF Downloads | SubMedOrtho',
+  title: 'Official Product Catalogues & PDF Downloads',
   description: 'Download the comprehensive SubMedOrtho surgical, orthopedic, ENT, implants, and general surgery export catalogues.',
 }
 
@@ -103,8 +104,7 @@ export default function CataloguePage() {
         <div className='rounded-3xl p-8 sm:p-12 text-white shadow-2xl mb-12 relative overflow-hidden border border-slate-800 bg-slate-950'>
           {/* Background image & gradient overlay - Darkened Text Zone */}
           <div className='absolute inset-0 z-0'>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img 
+            <Image fill sizes='100vw' priority 
               src='/images/image3.jpeg' 
               alt='SubMedOrtho Precision Instrument Sets' 
               className='w-full h-full object-cover object-right sm:object-center opacity-70 filter brightness-105 contrast-110'

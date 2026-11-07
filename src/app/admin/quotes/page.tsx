@@ -1,4 +1,3 @@
-import { prisma } from '@/lib/prisma'
 export const dynamic = 'force-dynamic'
 import Link from 'next/link'
 import { Search, Eye, Clock, CheckCircle2, MessageSquare, ArrowLeft } from 'lucide-react'
@@ -12,7 +11,6 @@ export default async function AdminQuotesPage({
   const query = sp.q || ''
   const page = parseInt(sp.page || '1')
   const limit = 10
-  const skip = (page - 1) * limit
 
   const { quoteService } = await import('@/server/services/quote.service')
   const { quotes, total } = await quoteService.listQuotes(query, page, limit)

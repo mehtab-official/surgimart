@@ -44,7 +44,7 @@ export function NewsletterSection() {
               <input 
                 value={email} 
                 onChange={e => setEmail(e.target.value)} 
-                type='text' 
+                type='email' 
                 required
                 data-testid={process.env.NEXT_PUBLIC_E2E_MOCK === 'true' ? 'newsletter-email' : 'newsletter-input'}
                 placeholder='Enter your email' 

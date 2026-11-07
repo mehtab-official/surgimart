@@ -12,8 +12,18 @@ export const ESSENTIAL_CATEGORIES = [
   { id: 'cat-7', name: 'Veterinary Surgical & Implants', slug: 'veterinary', description: 'Veterinary orthopedic bone plates, castrators, and trauma surgery kits.' },
 ]
 
+export interface RuntimeCategory {
+  id: string
+  name: string
+  slug: string
+  icon?: string | null
+  description?: string | null
+  createdAt: Date
+  updatedAt: Date
+}
+
 // In-memory store initialized with the fixed 7 essential categories
-const runtimeCategoryStore = new Map<string, any>()
+const runtimeCategoryStore = new Map<string, RuntimeCategory>()
 for (const cat of ESSENTIAL_CATEGORIES) {
   runtimeCategoryStore.set(cat.id, {
     ...cat,
@@ -40,7 +50,7 @@ export class CategoryService {
       })
       if (cat) return cat
     } catch (err) {
-      console.warn('DB error in CategoryService.getCategoryById, checking runtime store:', err)
+      console.error('DB error in CategoryService.getCategoryById, checking runtime store:', err)
     }
     return runtimeCategoryStore.get(id) || Array.from(runtimeCategoryStore.values()).find(c => c.id === id || c.slug === id) || null
   }
@@ -53,13 +63,13 @@ export class CategoryService {
       runtimeCategoryStore.set(created.id, created)
       return created
     } catch (err) {
-      console.warn('DB error in createCategory, saving to runtime store:', err)
-      const mockCategory = {
+      console.error('DB error in createCategory, saving to runtime store:', err)
+      const mockCategory: RuntimeCategory = {
         id: `cat-${Date.now()}`,
         name: data.name,
         slug: data.slug,
-        icon: data.icon || null,
-        description: data.description || null,
+        icon: typeof data.icon === 'string' ? data.icon : null,
+        description: typeof data.description === 'string' ? data.description : null,
         createdAt: new Date(),
         updatedAt: new Date(),
       }
@@ -77,12 +87,15 @@ export class CategoryService {
       runtimeCategoryStore.set(updated.id, updated)
       return updated
     } catch (err) {
-      console.warn('DB error in updateCategory, updating runtime store:', err)
+      console.error('DB error in updateCategory, updating runtime store:', err)
       const existing = await this.getCategoryById(id)
-      const updated = {
-        ...(existing || {}),
-        ...data,
+      const updated: RuntimeCategory = {
         id,
+        name: typeof data.name === 'string' ? data.name : (existing?.name ?? ''),
+        slug: typeof data.slug === 'string' ? data.slug : (existing?.slug ?? ''),
+        icon: typeof data.icon === 'string' ? data.icon : (existing?.icon ?? null),
+        description: typeof data.description === 'string' ? data.description : (existing?.description ?? null),
+        createdAt: existing?.createdAt ?? new Date(),
         updatedAt: new Date(),
       }
       runtimeCategoryStore.set(id, updated)
@@ -96,7 +109,7 @@ export class CategoryService {
         where: { id },
       })
     } catch (err) {
-      console.warn('DB error in deleteCategory:', err)
+      console.error('DB error in deleteCategory:', err)
     }
     runtimeCategoryStore.delete(id)
     return { id }

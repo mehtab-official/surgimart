@@ -1,11 +1,9 @@
-import { prisma } from '@/lib/prisma'
 export const dynamic = 'force-dynamic'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Plus, Search, Edit2, ExternalLink, Package, ArrowLeft, Video } from 'lucide-react'
 import { ProductTableActions } from '@/components/admin/ProductTableActions'
 import { ProductCategoryFilter } from '@/components/admin/ProductCategoryFilter'
-import { FALLBACK_PRODUCTS } from '@/lib/products'
 import { isVideoUrl } from '@/lib/media'
 
 export default async function AdminProductsPage({
@@ -18,7 +16,6 @@ export default async function AdminProductsPage({
   const category = sp.category || ''
   const page = parseInt(sp.page || '1')
   const limit = 10
-  const skip = (page - 1) * limit
 
   const { productService } = await import('@/server/services/product.service')
   const { products, total, pages: totalPages } = await productService.listAdminProducts({
