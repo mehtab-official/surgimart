@@ -94,14 +94,14 @@ export function Navbar() {
   }, [])
 
   return (
-    <header className={`sticky top-0 z-50 transition-all duration-200 ${scrolled ? 'shadow-md' : ''}`}>
+    <header className={`site-header sticky top-0 z-50 transition-all duration-200 ${scrolled ? 'shadow-md' : ''}`}>
 
       {/* ── MAIN HEADER (Logo, Primary Nav, Search, RFQ Action) ── */}
-      <div className='bg-white border-b border-slate-200'>
-        <div className='max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3 lg:gap-4'>
+      <div className='site-header-bar bg-white border-b border-slate-200'>
+        <div className='site-header-inner max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3 lg:gap-4'>
           
           {/* Logo */}
-          <Link href='/' data-testid='nav-logo' className='shrink-0 flex items-center gap-2 group'>
+          <Link href='/' data-testid='nav-logo' className='site-header-logo shrink-0 flex items-center gap-2 group'>
             <Image width={96} height={96} 
               src='/uploads/products/logo69.png' 
               alt='SubMedOrtho' 

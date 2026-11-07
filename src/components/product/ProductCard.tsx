@@ -8,6 +8,7 @@ import { useWishlistStore } from '@/store'
 import { StarRating } from '@/components/ui/StarRating'
 import type { Product } from '@/types'
 import { isVideoUrl } from '@/lib/media'
+import { useVariant } from '@/hooks/useVariant'
 
 const BADGE_STYLES: Record<string, string> = {
   NEW: 'bg-blue-600 text-white',
@@ -20,6 +21,39 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
   const { toggleItem, isInWishlist } = useWishlistStore()
 
   const inWishlist = isInWishlist(product.id)
+  const variant = useVariant('card')
+  const cover = product.images?.[0] || '/uploads/products/Forceps.png'
+  const quote = `/quote?product=${encodeURIComponent(product.name)}&sku=${encodeURIComponent(product.sku || '')}`
+
+  // Overlay: full-bleed image, text on gradient
+  if (variant === 'overlay') {
+    return (
+      <Link href={`/product/${product.slug}`} data-testid='product-card' className='group relative block h-72 rounded-2xl overflow-hidden bg-slate-100'>
+        {isVideoUrl(cover) ? <video src={cover} muted playsInline loop className='w-full h-full object-cover' /> : <Image src={cover} alt={product.name} fill className='object-cover group-hover:scale-105 transition-transform duration-500' />}
+        <div className='absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent' />
+        {product.badge && <span className={`absolute top-3 left-3 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${BADGE_STYLES[product.badge] || 'bg-blue-600 text-white'}`}>{product.badge}</span>}
+        <div className='absolute bottom-0 p-4 text-white'>
+          <p className='text-[10px] font-bold uppercase tracking-wider text-blue-300'>{product.category}</p>
+          <h3 className='text-sm font-bold line-clamp-2'>{product.name}</h3>
+          <span className='text-xs font-semibold text-blue-200 group-hover:underline'>View specs →</span>
+        </div>
+      </Link>
+    )
+  }
+
+  // Minimal: borderless, image tile + name + one link
+  if (variant === 'minimal') {
+    return (
+      <div data-testid='product-card' className='group'>
+        <Link href={`/product/${product.slug}`} className='relative block aspect-square bg-slate-50 rounded-xl overflow-hidden'>
+          {isVideoUrl(cover) ? <video src={cover} muted playsInline loop className='w-full h-full object-cover' /> : <Image src={cover} alt={product.name} fill className='object-contain p-6 group-hover:scale-105 transition-transform duration-300' />}
+        </Link>
+        <p className='mt-3 text-[11px] uppercase tracking-wider text-slate-500'>{product.category}</p>
+        <Link href={`/product/${product.slug}`}><h3 className='text-sm font-semibold text-slate-900 line-clamp-2 hover:text-blue-600'>{product.name}</h3></Link>
+        <Link href={quote} className='text-xs font-bold text-blue-600 hover:underline'>Inquire rates →</Link>
+      </div>
+    )
+  }
 
   return (
     <div data-testid='product-card' className='group relative bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between'>

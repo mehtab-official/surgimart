@@ -3,6 +3,9 @@ import { Plus_Jakarta_Sans, Lora } from 'next/font/google'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { Providers } from './providers'
+import { ScrollReveal } from '@/components/ui/ScrollReveal'
+import { ParallaxScroll } from '@/components/ui/ParallaxScroll'
+import { VariantSwitcher } from '@/components/ui/VariantSwitcher'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { SITE_URL, SITE_NAME } from '@/lib/site'
 import './globals.css'
@@ -22,7 +25,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='en' className={`${jakarta.variable} ${lora.variable}`}>
+    <html lang='en' suppressHydrationWarning className={`${jakarta.variable} ${lora.variable}`}>
+      <head>
+        {/* restore saved variant before paint (no flash) */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var d=document.documentElement;['theme','layout','hero','nav','card','gradient','motion','font','parallax'].forEach(function(k){var v=localStorage.getItem(k);if(v)d.dataset[k]=v})}catch(e){}` }} />
+      </head>
       <body className='font-jakarta antialiased min-h-screen flex flex-col overflow-x-hidden'>
         <JsonLd data={{
           '@context': 'https://schema.org',
@@ -39,6 +46,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           <main className='flex-1'>{children}</main>
           <Footer />
+          <ScrollReveal />
+          <ParallaxScroll />
+          {process.env.NEXT_PUBLIC_VARIANTS !== 'off' && <VariantSwitcher />}
         </Providers>
       </body>
     </html>

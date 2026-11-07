@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Hero } from '@/components/homepage/Hero'
+import { HeroSwitch } from '@/components/homepage/HeroVariants'
 import { FeaturedProducts } from '@/components/homepage/FeaturedProducts'
 import { QualitySequence } from '@/components/homepage/QualitySequence'
 import { EventsSection } from '@/components/homepage/EventsSection'
@@ -17,9 +17,9 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <>
+    <div className='home-sections'>
       {/* 1. Hero Section (Precision Surgical Instruments Banner & RFQ CTAs) */}
-      <Hero />
+      <HeroSwitch />
 
       {/* 2. Featured Hot Selling Products & 360 Video Boxes */}
       <FeaturedProducts />
@@ -38,6 +38,6 @@ export default function HomePage() {
 
       {/* 7. Newsletter & Export Updates */}
       <NewsletterSection />
-    </>
+    </div>
   )
 }

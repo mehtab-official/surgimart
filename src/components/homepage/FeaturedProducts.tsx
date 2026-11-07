@@ -179,7 +179,7 @@ export function FeaturedProducts() {
           {products.map((prod, idx) => (
             <div 
               key={prod.id} 
-              className='bg-slate-900/90 backdrop-blur-md rounded-3xl border border-slate-700/80 shadow-2xl hover:border-blue-500/50 hover:shadow-blue-500/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group'
+              className='fp-card bg-slate-900/90 backdrop-blur-md rounded-3xl border border-slate-700/80 shadow-2xl hover:border-blue-500/50 hover:shadow-blue-500/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group'
             >
               <div>
                 
