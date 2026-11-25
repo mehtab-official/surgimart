@@ -1,9 +1,11 @@
-import type { Product } from '@/types'
+import type { Product, ProductSpec } from '@/types'
+import { categoryLabel } from '@/lib/categories'
+import catalogueProducts from '@/data/catalogue-products.json'
 
 export type { Product }
 
 // B2B Export Showcase products across all main categories
-export const FALLBACK_PRODUCTS: Product[] = [
+const SHOWCASE_PRODUCTS: Product[] = [
   {
     id: 'prod-1',
     name: 'Surgical Hemostatic Kelly Forceps 14cm',
@@ -13,6 +15,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     price: 18.5,
     oldPrice: 24.0,
     images: ['/uploads/products/Forceps.png'],
+    model3d: '/models/surgical-kelly-forceps-14cm.glb', // ponytail: no .glb yet; viewer builds a procedural model (proceduralModels.ts)
     sku: 'SM-FC-140',
     inStock: true,
     stockCount: 500,
@@ -124,6 +127,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     price: 58.0,
     oldPrice: 72.0,
     images: ['/uploads/products/Forceps.png'],
+    model3d: '/models/weitlaner-retractor-3x4.glb', // ponytail: no .glb yet; viewer builds a procedural model (proceduralModels.ts)
     sku: 'SM-NS-WR01',
     inStock: true,
     stockCount: 200,
@@ -148,6 +152,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     price: 32.0,
     oldPrice: 42.0,
     images: ['/uploads/products/Forceps.png'],
+    model3d: '/models/mayo-hegar-needle-holder-tc.glb', // ponytail: no .glb yet; viewer builds a procedural model (proceduralModels.ts)
     sku: 'SM-GS-NH05',
     inStock: true,
     stockCount: 600,
@@ -231,8 +236,197 @@ export const FALLBACK_PRODUCTS: Product[] = [
       { key: 'Tungsten Carbide', value: 'Yes, 0.4mm Cross-Serrated' },
     ],
     reviews: []
+  },
+  {
+    id: 'prod-mayfield',
+    name: 'Mayfield Skull Clamp & Head Holder Set',
+    slug: 'mayfield-skull-clamp-head-holder',
+    details: "The clamp holds the skull with three pins: a paired-pin arm on one side and a single-pin arm opposite. The pin pressure is set by the gold-anodised knobs. A swivel ball joint and multi-axis locking let the surgeon rotate and tilt the head into position, then fix it rigidly for the length of the procedure. The base clamps onto the operating-table side rails with adjustable bracket arms. The gold knobs give a clear visual cue of the controls that must be tightened before the case begins. Supplied autoclavable; compatible with standard cranial and spinal positioning workflows.",
+    description: 'Three-pin radiolucent-compatible skull fixation system for cranial and spinal neurosurgery. Rigid pin fixation with multi-axis articulation lets the surgeon position the head precisely and lock it securely for long procedures.',
+    category: 'Neurosurgery Instruments',
+    price: 1450.0,
+    images: ['/uploads/products/mayfield-head-holder.jpg', '/uploads/products/mayfield-head-holder.mp4'],
+    model3d: '/models/mayfield-head-holder.glb', // ponytail: drop the AI-generated .glb here; viewer falls back to tilt-image until it exists
+    sku: 'SM-NS-MH01',
+    inStock: true,
+    stockCount: 20,
+    rating: 5.0,
+    reviewCount: 0,
+    isPublished: true,
+    isFeatured: true,
+    moq: 1,
+    specifications: [
+      { key: 'Material', value: 'Aircraft-grade aluminium & stainless steel' },
+      { key: 'Fixation', value: '3-pin skull clamp with swivel ball joint' },
+      { key: 'Adjustment', value: 'Multi-axis lock, gold-anodised control knobs' },
+      { key: 'Mounting', value: 'Side-rail table adaptor' },
+      { key: 'Sterilization', value: 'Autoclavable' },
+    ],
+    reviews: []
+  }
+,
+  {
+    id: 'prod-acl-pcl',
+    name: "ACL & PCL Reconstruction Instrument Set",
+    slug: 'acl-pcl-reconstruction-set',
+    details: "The set brings together everything needed for arthroscopic cruciate ligament reconstruction in one organised tray: calibrated tibial and femoral aimers with millimetre markings, graduated drills and reamers, depth gauges, a T-handle, and retractors. Colour-anodised aluminium handles are easy to identify and grip, even with wet gloves. Each instrument sits in its own silicone holder inside a perforated tray, so the whole kit can be steam-sterilised and set out without unpacking individual items.",
+    description: "Complete instrument set for arthroscopic anterior and posterior cruciate ligament reconstruction. Includes calibrated tibial and femoral guides, drill bits, reamers, depth gauges and aiming instruments with colour-anodised aluminium handles, supplied in a perforated sterilization tray with silicone instrument holders.",
+    category: 'Orthopaedic Instruments & Implants',
+    price: 950.0,
+    images: ['/uploads/products/acl-pcl-kit-tray.jpg', '/uploads/products/acl-pcl-kit-instruments.jpg'],
+    model3d: '/models/acl-pcl-reconstruction-set.glb',
+    sku: 'SM-OR-ACL01',
+    inStock: true,
+    stockCount: 50,
+    rating: 5.0,
+    reviewCount: 0,
+    isPublished: true,
+    isFeatured: true,
+    moq: 1,
+    specifications: [
+      { key: "Procedure", value: "Arthroscopic ACL / PCL reconstruction" },
+      { key: "Material", value: "Stainless steel with anodised aluminium handles" },
+      { key: "Includes", value: "Guides, drills, reamers, gauges, retractors" },
+      { key: "Packing", value: "Perforated sterilization tray with silicone holders" },
+      { key: "Sterilization", value: "Autoclavable" }
+    ],
+    reviews: []
+  },
+  {
+    id: 'prod-ent-endo',
+    name: "Endoscopic ENT Punch Forceps (German Steel)",
+    slug: 'endoscopic-ent-punch-forceps',
+    details: "Designed for endoscopic work through the nose and sinuses, the long, slim shaft gives visibility and access along narrow corridors, while the fine punch jaws take clean bites with minimal tissue trauma. The pivot screw lets the instrument be taken apart for thorough cleaning. Gold-plated handles with a thumb rest and finger ring keep the grip comfortable during long cases.",
+    description: "Fine-tip endoscopic punch forceps for sinus and nasal procedures. Slim shaft for access through narrow corridors, precision-ground cutting jaws, a pivot-lock screw for easy cleaning and gold-plated ergonomic handles that reduce hand fatigue.",
+    category: 'ENT Specialty Instruments',
+    price: 185.0,
+    images: ['/uploads/products/endoscopic-ent-set.jpg'],
+    sku: 'SM-ENT-EP01',
+    inStock: true,
+    stockCount: 100,
+    rating: 5.0,
+    reviewCount: 0,
+    isPublished: true,
+    isFeatured: true,
+    moq: 5,
+    specifications: [
+      { key: "Material", value: "German stainless steel" },
+      { key: "Handle", value: "Gold-plated, ergonomic" },
+      { key: "Design", value: "Slim shaft, take-apart for cleaning" },
+      { key: "Application", value: "Endoscopic sinus & nasal surgery" },
+      { key: "Sterilization", value: "Autoclavable" }
+    ],
+    reviews: []
+  },
+  {
+    id: 'prod-gyn',
+    name: "Gynaecology & Obstetrics Surgery Set",
+    slug: 'gynaecology-surgery-set',
+    details: "A general-purpose set for gynaecology and obstetric theatres. It includes haemostatic and sponge-holding forceps with ring handles and serrated jaws, a scalpel handle for disposable blades, dressing and tissue forceps, scissors, a large obstetric forceps and a kidney tray with stainless steel bowls for solutions and swabs. All pieces have a mirror-polished finish that resists staining and is easy to clean between cycles.",
+    description: "Essential gynaecology and obstetric instrument set: haemostatic and sponge-holding forceps, scalpel handle, obstetric forceps, scissors, dressing forceps and kidney tray with stainless steel bowls. Mirror-polished, corrosion-resistant finish.",
+    category: 'General Surgery',
+    price: 420.0,
+    images: ['/uploads/products/gynaecology-surgery-set.jpg'],
+    sku: 'SM-GS-GY01',
+    inStock: true,
+    stockCount: 50,
+    rating: 5.0,
+    reviewCount: 0,
+    isPublished: true,
+    isFeatured: true,
+    moq: 2,
+    specifications: [
+      { key: "Material", value: "AISI 410 / 304 stainless steel" },
+      { key: "Finish", value: "Mirror polish" },
+      { key: "Includes", value: "Forceps, scalpel handle, scissors, obstetric forceps, kidney tray, bowls" },
+      { key: "Origin", value: "Sialkot, Pakistan" },
+      { key: "Sterilization", value: "Autoclavable" }
+    ],
+    reviews: []
+  },
+  {
+    id: 'prod-omni',
+    name: "Omni-Type Retractor System for Vascular Surgery",
+    slug: 'omni-retractor-vascular-surgery',
+    details: "A frame-based retractor system for deep-cavity exposure. A rigid central frame with side rails carries a set of clamp holders, each fitted with a blade shaft. Blades in several widths, depths and curvatures can be swapped and repositioned around the wound to keep the field open without an assistant holding them. The system suits vascular, abdominal and other major open procedures where stable, hands-free retraction matters.",
+    description: "Modular self-retaining retractor system with a central frame, adjustable side rails and interchangeable blades of various sizes for deep-cavity exposure in vascular and abdominal surgery. Rigid frame with fast, secure blade locking.",
+    category: 'General Surgery',
+    price: 1850.0,
+    images: ['/uploads/products/omni-retractor-vascular.jpg'],
+    model3d: '/models/omni-retractor-vascular-surgery.glb',
+    sku: 'SM-VS-OM01',
+    inStock: true,
+    stockCount: 15,
+    rating: 5.0,
+    reviewCount: 0,
+    isPublished: true,
+    isFeatured: true,
+    moq: 1,
+    specifications: [
+      { key: "Material", value: "Surgical stainless steel" },
+      { key: "Frame", value: "Modular rail frame with clamp holders" },
+      { key: "Blades", value: "Multiple widths and depths, interchangeable" },
+      { key: "Application", value: "Vascular & abdominal surgery" },
+      { key: "Sterilization", value: "Autoclavable" }
+    ],
+    reviews: []
+  },
+  {
+    id: 'prod-spine',
+    name: "Spine Surgery Instruments \u2014 Rongeurs & Retractors",
+    slug: 'spine-surgery-instruments',
+    details: "A selection of instruments used in spinal decompression: a double-action rongeur with fine-toothed jaws for bone removal, a Kerrison-type punch with a slender angled shaft for working close to the cord and nerve roots, and a black-coated self-retaining retractor with toothed blades to hold the incision open. They are shown with a cervical and occipito-cervical stabilisation construct to illustrate the procedures they support.",
+    description: "Instruments for spinal decompression and fixation: Kerrison-type bone punches, double-action rongeurs and self-retaining retractors, used alongside occipito-cervical and cervical stabilisation systems.",
+    category: 'Neuro & Spinal Surgery',
+    price: 640.0,
+    images: ['/uploads/products/spine-surgery-instruments.jpg'],
+    sku: 'SM-SP-IN01',
+    inStock: true,
+    stockCount: 40,
+    rating: 5.0,
+    reviewCount: 0,
+    isPublished: true,
+    isFeatured: true,
+    moq: 2,
+    specifications: [
+      { key: "Material", value: "Stainless steel, black-coated retractors" },
+      { key: "Instruments", value: "Kerrison punch, rongeur, self-retaining retractor" },
+      { key: "Application", value: "Cervical & lumbar spine surgery" },
+      { key: "Sterilization", value: "Autoclavable" }
+    ],
+    reviews: []
+  },
+  {
+    id: 'prod-scorpion',
+    name: "Scorpion Suture Passer \u2014 Knee & Shoulder Arthroscopy",
+    slug: 'scorpion-suture-passer',
+    details: "The suture passer uses a spring-loaded pistol grip and a slim shaft to pass suture through tissue inside the joint. Its angled jaw is controlled from the handle, so the surgeon can grasp tissue and pass the suture in one motion with one hand. It is used in arthroscopic repair of the rotator cuff, labrum and meniscus, and is available with or without a finger loop, to suit different grip preferences.",
+    description: "Arthroscopic suture passer for rotator cuff, labrum and meniscal repair. Spring-loaded pistol grip with a slim shaft and angled jaw, passing suture through tissue in tight joint spaces. Available with and without finger loop.",
+    category: 'Orthopaedic Instruments & Implants',
+    price: 320.0,
+    images: ['/uploads/products/scorpion-suture-passer.jpg'],
+    model3d: '/models/scorpion-suture-passer.glb',
+    sku: 'SM-OR-SP01',
+    inStock: true,
+    stockCount: 60,
+    rating: 5.0,
+    reviewCount: 0,
+    isPublished: true,
+    isFeatured: true,
+    moq: 3,
+    specifications: [
+      { key: "Material", value: "Surgical stainless steel" },
+      { key: "Mechanism", value: "Spring-loaded, pistol grip" },
+      { key: "Application", value: "Knee & shoulder arthroscopy" },
+      { key: "Variants", value: "With / without finger loop" },
+      { key: "Sterilization", value: "Autoclavable" }
+    ],
+    reviews: []
   }
 ]
+
+// Showcase items + every product extracted from the PDF catalogues (see scripts/build-catalogue-products.mjs).
+export const FALLBACK_PRODUCTS: Product[] = [...SHOWCASE_PRODUCTS, ...(catalogueProducts as unknown as Product[])]
 
 export async function getFeaturedProducts(): Promise<Product[]> {
   try {
@@ -246,9 +440,9 @@ export async function getFeaturedProducts(): Promise<Product[]> {
       const mapped = dbProds.map(mapDbProduct).filter((p): p is Product => p !== null)
       if (mapped.length > 0) return mapped
     }
-    return FALLBACK_PRODUCTS
+    return SHOWCASE_PRODUCTS
   } catch (_error) {
-    return FALLBACK_PRODUCTS
+    return SHOWCASE_PRODUCTS
   }
 }
 
@@ -280,9 +474,9 @@ export async function getAllProducts(options?: {
       const mapped = dbProds.map(mapDbProduct).filter((p): p is Product => p !== null)
       if (mapped.length > 0) return { products: mapped, total: total || mapped.length }
     }
-    return await filterFallback(options?.category)
+    return await filterFallback(options?.category, skip, limit)
   } catch (_error) {
-    return await filterFallback(options?.category)
+    return await filterFallback(options?.category, skip, limit)
   }
 }
 
@@ -300,6 +494,7 @@ export interface DbProductRaw {
   stockCount?: number
   stock?: number
   sku?: string | null
+  specs?: unknown
   rating?: number
   reviewCount?: number
   isFeatured?: boolean | null
@@ -311,7 +506,7 @@ export interface DbProductRaw {
 }
 
 function mapDbProduct(p: DbProductRaw): Product | null {
-  const stock = typeof p.stockCount === 'number' ? p.stockCount : (typeof p.stock === 'number' ? p.stock : 100)
+  const stock = typeof p.stockCount === 'number' ? p.stockCount : (typeof p.stock === 'number' ? p.stock : 0)
   const mappedCategory = normalizeCategory(p.category || '') || (p.category ? p.category : 'General Surgery')
   return {
     id: p.id,
@@ -322,15 +517,16 @@ function mapDbProduct(p: DbProductRaw): Product | null {
     oldPrice: p.comparePrice ?? undefined,
     images: p.images && p.images.length > 0 ? p.images : ['/uploads/products/Forceps.png'],
     category: mappedCategory,
-    inStock: stock > 0,
-    stockCount: stock > 0 ? stock : 150,
+    inStock: p.inStock ?? stock > 0,
+    stockCount: stock,
     sku: p.sku,
     rating: p.rating || 5.0,
-    reviewCount: p.reviewCount || 12,
+    reviewCount: p.reviewCount ?? 0,
     isFeatured: p.isFeatured ?? true,
     isPublished: p.isPublished ?? true,
     moq: p.moq || 5,
-    specifications: [
+    subCategory: p.subCategory,
+    specifications: Array.isArray(p.specs) && p.specs.length > 0 ? (p.specs as ProductSpec[]) : [
       { key: 'Material', value: 'AISI 410 / 420 Stainless Steel' },
       { key: 'Standard', value: 'ISO 9001:2015 & ISO 13485:2016' },
       { key: 'Origin', value: 'Sialkot, Pakistan' },
@@ -341,20 +537,10 @@ function mapDbProduct(p: DbProductRaw): Product | null {
   }
 }
 
-// Maps any DB category string to one of the exact 7 public shop categories.
-export function normalizeCategory(cat: string): string | null {
-  const c = (cat || '').toLowerCase().replace(/[-_\s]/g, '')
-  if (c.includes('general') || c === 'surgical') return 'General Surgery'
-  if (c.includes('ortho')) return 'Orthopaedic Instruments & Implants'
-  if (c.includes('implant') || c.includes('lock') || c.includes('plate') || c.includes('screw')) return 'Implants & Locking Plates'
-  if (c.includes('ent') || c.includes('ear') || c.includes('nose') || c.includes('throat')) return 'ENT Specialty Instruments'
-  if (c.includes('dent')) return 'Dental Surgery Instruments'
-  if (c.includes('neuro') || c.includes('spin') || c.includes('spinal')) return 'Neuro & Spinal Surgery'
-  if (c.includes('vet') || c.includes('animal')) return 'Veterinary Surgical & Implants'
-  return null
-}
+// Maps any DB category string to one of the public shop categories (see lib/categories.ts).
+export const normalizeCategory = categoryLabel
 
-async function filterFallback(category?: string): Promise<{ products: Product[]; total: number }> {
+async function filterFallback(category?: string, skip = 0, limit = Infinity): Promise<{ products: Product[]; total: number }> {
   // If runtime products exist from admin creations, include them
   let allList = FALLBACK_PRODUCTS
   try {
@@ -379,7 +565,7 @@ async function filterFallback(category?: string): Promise<{ products: Product[];
       list = list.filter(p => p.category?.toLowerCase() === category.toLowerCase())
     }
   }
-  return { products: list, total: list.length }
+  return { products: list.slice(skip, skip + limit), total: list.length }
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {

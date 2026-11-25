@@ -39,7 +39,7 @@ export function OrderStatusToggle({ orderId, currentStatus }: { orderId: string,
         value={status}
         disabled={loading}
         onChange={(e) => onUpdate(e.target.value)}
-        className='border rounded-lg px-3 py-1.5 text-sm font-bold bg-white focus:ring-2 focus:ring-blue-500/20'
+        className='border rounded-full px-3 py-1.5 text-sm font-bold bg-white focus:ring-2 focus:ring-blue-500/20'
       >
         {statuses.map(s => <option key={s} value={s}>{s.toUpperCase()}</option>)}
       </select>

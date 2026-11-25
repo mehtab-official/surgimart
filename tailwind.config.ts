@@ -11,7 +11,6 @@ const config: Config = {
     extend: {
       fontFamily: {
         jakarta: ['var(--font-jakarta)', 'sans-serif'],
-        lora: ['var(--font-lora)', 'serif'],
       },
       colors: {
         blue,

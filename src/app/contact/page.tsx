@@ -60,7 +60,7 @@ export default function ContactPage() {
     <div className='min-h-screen bg-slate-50'>
       
       {/* ── HERO BANNER WITH BACKGROUND IMAGE ── */}
-      <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
+      <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950 rounded-[28px] mx-3 sm:mx-6 mt-3 max-w-[90rem] xl:mx-auto'>
         {/* Background Image & Adaptive Gradient Overlays - Darkened Text Zone */}
         <div className='absolute inset-0 z-0'>
           <Image fill sizes='100vw' priority 
@@ -78,7 +78,7 @@ export default function ContactPage() {
           <div className='mb-6'>
             <Link 
               href='/'
-              className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white text-xs font-semibold backdrop-blur-md border border-white/10 transition-colors'
+              className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white text-xs font-semibold backdrop-blur-md border border-white/10 transition-colors'
             >
               ← Back to Home
             </Link>
@@ -89,7 +89,7 @@ export default function ContactPage() {
               <MessageSquare size={13} />
               <span>Direct Communication Desk</span>
             </div>
-            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6'>
+            <h1 className='font-[family-name:var(--font-fraunces)] text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-6'>
               Contact <span className='text-blue-400'>SubMedOrtho</span>
             </h1>
             <p className='text-lg sm:text-xl text-slate-300 font-medium leading-relaxed mb-8'>
@@ -263,7 +263,7 @@ export default function ContactPage() {
               <div className='bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm'>
                 
                 {submitted ? (
-                  <div className='text-center py-12 space-y-4'>
+                  <div data-testid='contact-success' className='text-center py-12 space-y-4'>
                     <div className='w-16 h-16 mx-auto rounded-full bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-600'>
                       <CheckCircle2 size={32} />
                     </div>
@@ -273,7 +273,7 @@ export default function ContactPage() {
                     </p>
                     <button
                       onClick={() => setSubmitted(false)}
-                      className='bg-blue-600 text-white text-xs font-bold px-6 py-2.5 rounded-xl'
+                      className='bg-blue-600 text-white text-xs font-bold px-6 py-2.5 rounded-full'
                     >
                       Send Another Message
                     </button>
@@ -289,22 +289,22 @@ export default function ContactPage() {
                       <div>
                         <label className='block text-xs font-bold text-slate-700 mb-1'>Your Name *</label>
                         <input
-                          {...register('name')}
+                          data-testid='contact-name' {...register('name')}
                           placeholder='Dr. / Mr. / Ms.'
-                          className='w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20'
+                          className='w-full bg-white border border-slate-300 rounded-2xl px-4 py-3 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow'
                         />
-                        {errors.name && <p className='text-[11px] text-red-500 mt-1'>{errors.name.message}</p>}
+                        {errors.name && <p data-testid='contact-name-error' className='text-[11px] text-red-500 mt-1'>{errors.name.message}</p>}
                       </div>
 
                       <div>
                         <label className='block text-xs font-bold text-slate-700 mb-1'>Email Address *</label>
                         <input
                           type='email'
-                          {...register('email')}
+                          data-testid='contact-email' {...register('email')}
                           placeholder='name@domain.com'
-                          className='w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20'
+                          className='w-full bg-white border border-slate-300 rounded-2xl px-4 py-3 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow'
                         />
-                        {errors.email && <p className='text-[11px] text-red-500 mt-1'>{errors.email.message}</p>}
+                        {errors.email && <p data-testid='contact-email-error' className='text-[11px] text-red-500 mt-1'>{errors.email.message}</p>}
                       </div>
                     </div>
 
@@ -312,20 +312,20 @@ export default function ContactPage() {
                       <div>
                         <label className='block text-xs font-bold text-slate-700 mb-1'>Phone / WhatsApp (Optional)</label>
                         <input
-                          {...register('phone')}
+                          data-testid='contact-phone' {...register('phone')}
                           placeholder='+92 ...'
-                          className='w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20'
+                          className='w-full bg-white border border-slate-300 rounded-2xl px-4 py-3 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow'
                         />
                       </div>
 
                       <div>
                         <label className='block text-xs font-bold text-slate-700 mb-1'>Inquiry Subject *</label>
                         <input
-                          {...register('subject')}
+                          data-testid='contact-subject' {...register('subject')}
                           placeholder='Product Catalogue / Custom Quotation / General'
-                          className='w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20'
+                          className='w-full bg-white border border-slate-300 rounded-2xl px-4 py-3 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow'
                         />
-                        {errors.subject && <p className='text-[11px] text-red-500 mt-1'>{errors.subject.message}</p>}
+                        {errors.subject && <p data-testid='contact-subject-error' className='text-[11px] text-red-500 mt-1'>{errors.subject.message}</p>}
                       </div>
                     </div>
 
@@ -333,17 +333,18 @@ export default function ContactPage() {
                       <label className='block text-xs font-bold text-slate-700 mb-1'>Your Message *</label>
                       <textarea
                         rows={4}
-                        {...register('message')}
+                        data-testid='contact-message' {...register('message')}
                         placeholder='Please describe your inquiry, instrument models needed, or target destination...'
-                        className='w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20'
+                        className='w-full bg-white border border-slate-300 rounded-2xl p-4 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow'
                       />
-                      {errors.message && <p className='text-[11px] text-red-500 mt-1'>{errors.message.message}</p>}
+                      {errors.message && <p data-testid='contact-message-error' className='text-[11px] text-red-500 mt-1'>{errors.message.message}</p>}
                     </div>
 
                     <button
                       type='submit'
+                      data-testid='contact-submit'
                       disabled={loading}
-                      className='w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-xs uppercase tracking-wider disabled:opacity-50'
+                      className='w-full bg-accent hover:bg-accent-dark text-white font-bold py-3.5 rounded-full shadow-md transition-all flex items-center justify-center gap-2 text-xs uppercase tracking-wider disabled:opacity-50'
                     >
                       <Send size={14} />
                       <span>{loading ? 'Sending...' : 'Send Message'}</span>

@@ -27,5 +27,17 @@ export async function searchProducts(query: string, limit = 6): Promise<AlgoliaR
     ].filter(p => p.name.toLowerCase().includes(query.toLowerCase()))
   }
   const { searchProducts: _searchProducts } = await import('@/lib/algolia')
-  return _searchProducts(query, limit)
+  const hits = await _searchProducts(query, limit)
+  if (hits.length) return hits
+  // Algolia unconfigured or empty: fall back to a DB name/SKU search
+  try {
+    const { prisma } = await import('@/lib/prisma')
+    const rows = await prisma.product.findMany({
+      where: { isPublished: true, OR: [{ name: { contains: query, mode: 'insensitive' } }, { sku: { contains: query, mode: 'insensitive' } }] },
+      take: limit,
+    })
+    return rows.map(p => ({ objectID: p.id, name: p.name, slug: p.slug, price: p.price, category: p.category, image: p.images[0], inStock: p.inStock, badge: p.badge ?? undefined, rating: p.rating }))
+  } catch {
+    return []
+  }
 }

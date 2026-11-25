@@ -33,6 +33,7 @@ model Product {
   price         Float
   comparePrice  Float?
   images        String[]
+  model3d       String?
   category      String
   subCategory   String?
   inStock       Boolean  @default(true)
@@ -152,4 +153,10 @@ model NewsletterSubscriber {
   id        String   @id @default(cuid())
   email     String   @unique
   createdAt DateTime @default(now())
+}
+
+model SiteContent {
+  key       String   @id
+  data      Json
+  updatedAt DateTime @updatedAt
 }

@@ -43,7 +43,10 @@ export function SearchAutocomplete() {
         <Search size={16} className="text-slate-400" />
         <input value={query} onChange={e => setQuery(e.target.value)}
           onFocus={() => results.length > 0 && setOpen(true)}
-          onKeyDown={e => { if (e.key === 'Escape') setOpen(false) }}
+          onKeyDown={e => {
+            if (e.key === 'Escape') setOpen(false)
+            if (e.key === 'Enter' && query.trim()) { router.push(`/shop?q=${encodeURIComponent(query.trim())}`); setOpen(false) }
+          }}
           data-testid='search-input'
           placeholder='Search surgical instruments...' className='flex-1 text-sm outline-none bg-white text-slate-800 placeholder-slate-400' />
       </div>
@@ -72,7 +75,7 @@ export function SearchAutocomplete() {
               <span className='text-sm font-bold text-slate-900'>{currency} {convert(hit.price).toFixed(2)}</span>
             </button>
           ))}
-          <button onClick={() => router.push(`/shop?q=${query}`)}
+          <button onClick={() => router.push(`/shop?q=${encodeURIComponent(query)}`)}
             className='w-full p-3 text-sm text-blue-600 font-medium hover:bg-blue-50 border-t'>
             Search for &quot;{query}&quot; &rarr;
           </button>

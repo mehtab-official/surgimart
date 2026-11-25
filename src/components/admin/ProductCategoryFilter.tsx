@@ -37,7 +37,7 @@ export function ProductCategoryFilter({ selectedCategory, totalCount }: Props) {
       <select
         value={selectedCategory}
         onChange={(e) => onChange(e.target.value)}
-        className='bg-slate-900/80 text-white border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-amber-400 cursor-pointer'
+        className='bg-slate-900/80 text-white border border-slate-800 rounded-2xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-amber-400 cursor-pointer'
       >
         <option value=''>All Categories ({totalCount})</option>
         {CATEGORIES.map((cat) => (

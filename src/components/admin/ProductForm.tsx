@@ -180,7 +180,7 @@ export function ProductForm({ initialData, productId }: Props) {
       <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
         {/* Left Column: Basic Info */}
         <div className='space-y-6'>
-          <div className='bg-slate-900/90 p-6 rounded-2xl border border-slate-800 space-y-4 shadow-sm'>
+          <div className='bg-slate-900/90 p-6 rounded-[24px] border border-slate-800 space-y-4 shadow-sm'>
             <h3 className='font-bold text-white border-b border-slate-800 pb-3 flex items-center justify-between text-sm'>
               <span>Basic Instrument Details</span>
               <span className='text-[10px] uppercase tracking-wider text-amber-400 font-mono font-bold'>Showcase Listing</span>
@@ -191,7 +191,7 @@ export function ProductForm({ initialData, productId }: Props) {
               <input 
                 {...register('name')}
                 placeholder='e.g. Surgical Hemostatic Kelly Forceps 14cm'
-                className='w-full bg-[#070e1e] border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 outline-none transition-all'
+                className='w-full bg-[#06172a] border border-slate-700/80 rounded-2xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 outline-none transition-all'
               />
               {errors.name && <p className='text-xs text-rose-400 mt-1'>{errors.name.message}</p>}
             </div>
@@ -201,7 +201,7 @@ export function ProductForm({ initialData, productId }: Props) {
               <input 
                 {...register('slug')}
                 placeholder='surgical-kelly-forceps-14cm'
-                className='w-full bg-[#070e1e]/60 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-mono text-slate-300 placeholder:text-slate-600 focus:border-slate-600 outline-none'
+                className='w-full bg-[#06172a]/60 border border-slate-800 rounded-2xl px-3.5 py-2.5 text-xs font-mono text-slate-300 placeholder:text-slate-600 focus:border-slate-600 outline-none'
               />
               {errors.slug && <p className='text-xs text-rose-400 mt-1'>{errors.slug.message}</p>}
             </div>
@@ -212,12 +212,12 @@ export function ProductForm({ initialData, productId }: Props) {
                 {...register('description')}
                 rows={4}
                 placeholder='Precision box joint locking mechanism, AISI 410 stainless steel, surgical grade serrations...'
-                className='w-full bg-[#070e1e] border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 outline-none transition-all resize-none'
+                className='w-full bg-[#06172a] border border-slate-700/80 rounded-2xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 outline-none transition-all resize-none'
               />
             </div>
           </div>
 
-          <div className='bg-slate-900/90 p-6 rounded-2xl border border-slate-800 space-y-4 shadow-sm'>
+          <div className='bg-slate-900/90 p-6 rounded-[24px] border border-slate-800 space-y-4 shadow-sm'>
             <h3 className='font-bold text-white border-b border-slate-800 pb-3 text-sm'>
               Specifications & Inventory Tiers
             </h3>
@@ -229,7 +229,7 @@ export function ProductForm({ initialData, productId }: Props) {
                   type='number'
                   step='0.01'
                   {...register('price', { valueAsNumber: true })}
-                  className='w-full bg-[#070e1e] border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none'
+                  className='w-full bg-[#06172a] border border-slate-700/80 rounded-2xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none'
                 />
               </div>
               <div>
@@ -238,7 +238,7 @@ export function ProductForm({ initialData, productId }: Props) {
                   type='number'
                   step='0.01'
                   {...register('comparePrice', { valueAsNumber: true })}
-                  className='w-full bg-[#070e1e] border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none'
+                  className='w-full bg-[#06172a] border border-slate-700/80 rounded-2xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none'
                 />
               </div>
             </div>
@@ -249,7 +249,7 @@ export function ProductForm({ initialData, productId }: Props) {
                 <input 
                   type='number'
                   {...register('stockCount', { valueAsNumber: true })}
-                  className='w-full bg-[#070e1e] border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none'
+                  className='w-full bg-[#06172a] border border-slate-700/80 rounded-2xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none'
                 />
               </div>
               <div>
@@ -257,7 +257,7 @@ export function ProductForm({ initialData, productId }: Props) {
                 <input 
                   {...register('sku')}
                   placeholder='SM-FC-140'
-                  className='w-full bg-[#070e1e] border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder:text-slate-500 focus:border-amber-400 outline-none'
+                  className='w-full bg-[#06172a] border border-slate-700/80 rounded-2xl px-3.5 py-2.5 text-sm font-mono text-white placeholder:text-slate-500 focus:border-amber-400 outline-none'
                 />
               </div>
             </div>
@@ -281,7 +281,7 @@ export function ProductForm({ initialData, productId }: Props) {
 
         {/* Right Column: Images & Organization */}
         <div className='space-y-6'>
-          <div className='bg-slate-900/90 p-6 rounded-2xl border border-slate-800 space-y-4 shadow-sm'>
+          <div className='bg-slate-900/90 p-6 rounded-[24px] border border-slate-800 space-y-4 shadow-sm'>
             <h3 className='font-bold text-white border-b border-slate-800 pb-3 text-sm flex items-center justify-between'>
               <span>Instrument Photographs</span>
               <span className='text-[10px] text-slate-400 font-mono'>Max 5MB</span>
@@ -295,13 +295,13 @@ export function ProductForm({ initialData, productId }: Props) {
                   value={imageUrlInput}
                   onChange={(e) => setImageUrlInput(e.target.value)}
                   placeholder='/images/categories/general-surgery.png or URL'
-                  className='w-full pl-9 pr-3 py-2.5 text-xs bg-[#070e1e] border border-slate-700/80 rounded-xl text-white placeholder:text-slate-500 focus:border-amber-400 outline-none font-mono'
+                  className='w-full pl-9 pr-3 py-2.5 text-xs bg-[#06172a] border border-slate-700/80 rounded-2xl text-white placeholder:text-slate-500 focus:border-amber-400 outline-none font-mono'
                 />
               </div>
               <button 
                 type='button'
                 onClick={addImageUrl}
-                className='bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs transition-colors shrink-0'
+                className='bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold px-4 py-2.5 rounded-2xl text-xs transition-colors shrink-0'
               >
                 Add URL
               </button>
@@ -318,7 +318,7 @@ export function ProductForm({ initialData, productId }: Props) {
               />
               <label 
                 htmlFor='file-upload'
-                className={`w-full flex flex-col items-center justify-center p-6 border-2 border-dashed border-slate-800 hover:border-slate-700 rounded-2xl cursor-pointer bg-[#070e1e]/40 hover:bg-[#070e1e] transition-all ${
+                className={`w-full flex flex-col items-center justify-center p-6 border-2 border-dashed border-slate-800 hover:border-slate-700 rounded-[24px] cursor-pointer bg-[#06172a]/40 hover:bg-[#06172a] transition-all ${
                   isUploading ? 'opacity-50 cursor-not-allowed' : ''
                 }`}
               >
@@ -336,16 +336,16 @@ export function ProductForm({ initialData, productId }: Props) {
               {images.map((url, i) => {
                 const isVideo = isVideoUrl(url)
                 return (
-                  <div key={i} className='relative group aspect-square rounded-xl overflow-hidden border border-slate-800 bg-[#070e1e] p-1.5 flex items-center justify-center'>
+                  <div key={i} className='relative group aspect-square rounded-2xl overflow-hidden border border-slate-800 bg-[#06172a] p-1.5 flex items-center justify-center'>
                     {isVideo ? (
-                      <video src={url} controls playsInline className='w-full h-full object-cover rounded-lg' />
+                      <video src={url} controls playsInline className='w-full h-full object-cover rounded-xl' />
                     ) : (
                       <Image src={url} alt='Preview' fill className='object-contain p-2' />
                     )}
                     <button 
                       type='button'
                       onClick={() => removeImage(i)}
-                      className='absolute top-1 right-1 bg-rose-600/90 hover:bg-rose-500 text-white p-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity z-10'
+                      className='absolute top-1 right-1 bg-rose-600/90 hover:bg-rose-500 text-white p-1 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity z-10'
                       title='Remove media'
                     >
                       <X size={12} />
@@ -357,7 +357,7 @@ export function ProductForm({ initialData, productId }: Props) {
             {errors.images && <p className='text-xs text-rose-400'>{errors.images.message}</p>}
           </div>
 
-          <div className='bg-slate-900/90 p-6 rounded-2xl border border-slate-800 space-y-4 shadow-sm'>
+          <div className='bg-slate-900/90 p-6 rounded-[24px] border border-slate-800 space-y-4 shadow-sm'>
             <h3 className='font-bold text-white border-b border-slate-800 pb-3 text-sm'>
               Classification & Discipline
             </h3>
@@ -366,7 +366,7 @@ export function ProductForm({ initialData, productId }: Props) {
               <label className='text-xs font-semibold text-slate-300 block mb-1.5'>Surgical Category *</label>
               <select 
                 {...register('category')}
-                className='w-full bg-[#070e1e] border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none'
+                className='w-full bg-[#06172a] border border-slate-700/80 rounded-2xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none'
               >
                 <option value=''>Select Surgical Category</option>
                 {categories.map(cat => (
@@ -381,7 +381,7 @@ export function ProductForm({ initialData, productId }: Props) {
               <input 
                 {...register('subCategory')}
                 placeholder='e.g. Atraumatic Forceps, Bone Plates, Rongeurs'
-                className='w-full bg-[#070e1e] border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 outline-none'
+                className='w-full bg-[#06172a] border border-slate-700/80 rounded-2xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 outline-none'
               />
             </div>
           </div>
@@ -392,14 +392,14 @@ export function ProductForm({ initialData, productId }: Props) {
         <button 
           type='button'
           onClick={() => router.back()}
-          className='px-5 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition-colors'
+          className='px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition-colors'
         >
           Cancel
         </button>
         <button 
           type='submit'
           disabled={isSubmitting}
-          className='bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-xs flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50'
+          className='bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-2.5 rounded-2xl text-xs flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50'
         >
           {isSubmitting ? <Loader2 size={16} className='animate-spin' /> : <Save size={16} />}
           <span>{productId ? 'Update Specifications' : 'Publish Instrument'}</span>

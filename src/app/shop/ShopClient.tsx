@@ -3,20 +3,11 @@ import Image from 'next/image'
 
 import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
+import { FileText } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ProductGrid } from '@/components/product/ProductGrid'
 import type { Product } from '@/types'
-
-const CATEGORIES = [
-  { id: 'All', label: 'All Products' },
-  { id: 'Surgical', label: 'General Surgery' },
-  { id: 'Orthopedic', label: 'Orthopaedic Instruments & Implants' },
-  { id: 'Implants', label: 'Implants & Locking Plates' },
-  { id: 'ENT', label: 'ENT Specialty Instruments' },
-  { id: 'Dental', label: 'Dental Surgery Instruments' },
-  { id: 'Neuro-Spinal', label: 'Neuro & Spinal Surgery' },
-  { id: 'Veterinary', label: 'Veterinary Surgical & Implants' },
-]
+import { CATEGORIES, categoryId } from '@/lib/categories'
 
 const SORT_OPTIONS = [
   { value: 'popular', label: 'Most Inquired / Popular' },
@@ -40,40 +31,31 @@ interface ShopClientProps {
   initialQuery?: string
 }
 
-function normalize(str?: string | null): string {
-  if (!str) return ''
-  const s = str.toLowerCase().replace(/[-_\s]/g, '')
-  if (s.includes('general') || s.includes('surg')) return 'surgical'
-  if (s.includes('ortho')) return 'orthopedic'
-  if (s.includes('dent')) return 'dental'
-  if (s.includes('vet')) return 'veterinary'
-  if (s.includes('ent')) return 'ent'
-  if (s.includes('neuro') || s.includes('spin')) return 'neuro-spinal'
-  if (s.includes('implant') || s.includes('plat')) return 'implants'
-  if (s.includes('ophth')) return 'ophthalmology'
-  return s
-}
-
 export function ShopClient({ initialProducts, initialCategory = 'All', initialQuery = '' }: ShopClientProps) {
-  // Resolve initial category match
-  const matchedInitial = useMemo(() => {
-    if (!initialCategory || initialCategory.toLowerCase() === 'all') return 'All'
-    const norm = normalize(initialCategory)
-    const found = CATEGORIES.find(c => normalize(c.id) === norm)
-    return found ? found.id : 'All'
-  }, [initialCategory])
-
-  const [category, setCategory] = useState(matchedInitial)
+  const [category, setCategory] = useState(categoryId(initialCategory) ?? 'All')
+  const [subCat, setSubCat] = useState('All')
   const [sort, setSort] = useState('popular')
   const [search, setSearch] = useState(initialQuery)
+  const [visible, setVisible] = useState(48)
+
+  // Counts per category / sub-category so empty filters are never offered.
+  const counts = useMemo(() => {
+    const c: Record<string, number> = {}
+    for (const p of initialProducts) { const id = categoryId(p.category); if (id) c[id] = (c[id] || 0) + 1 }
+    return c
+  }, [initialProducts])
+  const subCats = useMemo(() => {
+    const m = new Map<string, number>()
+    for (const p of initialProducts)
+      if (categoryId(p.category) === category && p.subCategory) m.set(p.subCategory, (m.get(p.subCategory) || 0) + 1)
+    return [...m.entries()].sort((a, b) => b[1] - a[1])
+  }, [initialProducts, category])
 
   const filtered = useMemo(() => {
     let pList = [...initialProducts]
     
-    if (category !== 'All') {
-      const target = normalize(category)
-      pList = pList.filter(p => normalize(p.category) === target)
-    }
+    if (category !== 'All') pList = pList.filter(p => categoryId(p.category) === category)
+    if (subCat !== 'All') pList = pList.filter(p => p.subCategory === subCat)
     
     if (search.trim()) {
       const q = search.toLowerCase()
@@ -81,6 +63,7 @@ export function ShopClient({ initialProducts, initialCategory = 'All', initialQu
         p.name?.toLowerCase().includes(q) || 
         p.description?.toLowerCase().includes(q) ||
         p.category?.toLowerCase().includes(q) ||
+        p.subCategory?.toLowerCase().includes(q) ||
         p.sku?.toLowerCase().includes(q)
       )
     }
@@ -96,7 +79,7 @@ export function ShopClient({ initialProducts, initialCategory = 'All', initialQu
       }); break
     }
     return pList
-  }, [category, sort, search, initialProducts])
+  }, [category, subCat, sort, search, initialProducts])
 
   // Background slideshow for Shop Header Banner
   const [bannerSlide, setBannerSlide] = useState(0)
@@ -115,14 +98,14 @@ export function ShopClient({ initialProducts, initialCategory = 'All', initialQu
       <div className='mb-6'>
         <Link 
           href='/'
-          className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 transition-colors shadow-sm'
+          className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 transition-colors shadow-sm'
         >
           ← Back to Home
         </Link>
       </div>
 
       {/* Hero Banner with Dynamic Background Slideshow */}
-      <div className='relative rounded-3xl overflow-hidden bg-slate-950 text-white p-8 sm:p-12 mb-10 border border-slate-800 shadow-2xl group'>
+      <div className='relative rounded-[28px] overflow-hidden bg-slate-950 text-white p-8 sm:p-12 mb-10 group'>
         {/* Animated Background Slideshow */}
         <div className='absolute inset-0 z-0 overflow-hidden pointer-events-none'>
           <AnimatePresence mode='wait'>
@@ -153,7 +136,7 @@ export function ShopClient({ initialProducts, initialCategory = 'All', initialQu
             <div className='inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider border border-blue-400/30 backdrop-blur-sm'>
               <span>Quality You Can Trust • 15+ Years Sialkot Hub</span>
             </div>
-            <h1 className='text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight'>
+            <h1 className='font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight'>
               Medical & Dental <br />
               <span className='bg-gradient-to-r from-blue-400 to-sky-200 bg-clip-text text-transparent'>
                 Showcase Catalog
@@ -162,6 +145,9 @@ export function ShopClient({ initialProducts, initialCategory = 'All', initialQu
             <p className='text-sm sm:text-base text-slate-300 font-normal leading-relaxed'>
               Complete range of surgical, orthopedic, dental, and ENT instruments — manufactured to the highest international ISO 13485 standards. Select any instrument to view specifications or inquire wholesale rates.
             </p>
+            <Link href='/catalogue' className='inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-white text-navy hover:bg-slate-100 text-sm font-bold transition-colors'>
+              <FileText size={16} /> View Catalogue PDFs
+            </Link>
             <div className='flex flex-wrap gap-4 pt-2 text-xs font-semibold text-slate-300'>
               <span className='flex items-center gap-1.5'>✓ AISI 410/420 German Stainless Steel</span>
               <span className='flex items-center gap-1.5'>✓ 100% Passivation & Autoclavable</span>
@@ -188,18 +174,18 @@ export function ShopClient({ initialProducts, initialCategory = 'All', initialQu
       {/* Category Pills & Filters */}
       <div className='flex flex-col lg:flex-row gap-4 mb-8 items-start lg:items-center justify-between'>
         <div className='flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto pb-2 sm:pb-0 w-full lg:w-auto'>
-          {CATEGORIES.map(cat => (
+          {[{ id: 'All', label: 'All Products' }, ...CATEGORIES.filter(c => counts[c.id])].map(cat => (
             <button 
               key={cat.id} 
-              onClick={() => setCategory(cat.id)}
+              onClick={() => { setCategory(cat.id); setSubCat('All'); setVisible(48) }}
               data-testid={`category-filter-${cat.id.toLowerCase()}`}
-              className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm ${
+              className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all shadow-sm ${
                 category === cat.id 
                   ? 'bg-blue-600 text-white shadow-blue-600/20' 
                   : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/80'
               }`}
             >
-              {cat.label}
+              {cat.label}{cat.id !== 'All' && <span className='ml-1.5 opacity-60'>{counts[cat.id]}</span>}
             </button>
           ))}
         </div>
@@ -207,13 +193,13 @@ export function ShopClient({ initialProducts, initialCategory = 'All', initialQu
         <div className='flex flex-wrap sm:flex-nowrap gap-3 w-full lg:w-auto shrink-0'>
           <input 
             value={search} 
-            onChange={e => setSearch(e.target.value)} 
+            onChange={e => { setSearch(e.target.value); setVisible(48) }} 
             placeholder='Search by instrument name or SKU...'
             className='bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500/20 shadow-sm' 
           />
           <select 
             value={sort} 
-            onChange={e => setSort(e.target.value)} 
+            onChange={e => { setSort(e.target.value); setVisible(48) }} 
             className='bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/20 shadow-sm cursor-pointer'
           >
             {SORT_OPTIONS.map(opt => (
@@ -223,9 +209,30 @@ export function ShopClient({ initialProducts, initialCategory = 'All', initialQu
         </div>
       </div>
 
+      {subCats.length > 0 && (
+        <div className='flex gap-2 overflow-x-auto pb-3 mb-6' aria-label='Sub-categories'>
+          {[['All', 0] as const, ...subCats].map(([name, n]) => (
+            <button key={name} onClick={() => { setSubCat(name); setVisible(48) }}
+              className={`whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                subCat === name ? 'bg-navy text-white border-navy' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}`}>
+              {name}{n > 0 && <span className='ml-1 opacity-60'>{n}</span>}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Product Grid */}
       {filtered.length > 0 ? (
-        <ProductGrid products={filtered} columns={4} />
+        <>
+          <ProductGrid products={filtered.slice(0, visible)} columns={4} />
+          {visible < filtered.length && (
+            <div className='text-center mt-8'>
+              <button onClick={() => setVisible(v => v + 48)} className='px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl'>
+                Show more ({filtered.length - visible} remaining)
+              </button>
+            </div>
+          )}
+        </>
       ) : (
         <div className='py-20 text-center bg-slate-50 rounded-3xl border border-dashed border-slate-300 p-8'>
           <p className='text-base font-bold text-slate-900 mb-2'>No instruments found in this category</p>
@@ -235,6 +242,7 @@ export function ShopClient({ initialProducts, initialCategory = 'All', initialQu
           <button
             onClick={() => {
               setCategory('All')
+              setSubCat('All')
               setSearch('')
             }}
             className='px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-blue-600/20'

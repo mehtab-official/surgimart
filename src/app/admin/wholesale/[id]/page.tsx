@@ -19,7 +19,7 @@ export default async function WholesaleDetailPage({ params }: { params: Promise<
     <div className='max-w-4xl space-y-8'>
       <div className='flex items-center justify-between'>
         <div>
-          <h2 className='text-2xl font-bold text-slate-800 italic'>Wholesale Application</h2>
+          <h2 className='font-[family-name:var(--font-fraunces)] text-2xl font-bold text-slate-800 italic'>Wholesale Application</h2>
           <div className='flex items-center gap-4 text-sm text-slate-500 mt-1'>
             <span className='flex items-center gap-1'><Calendar size={14}/> {new Date(app.createdAt).toLocaleString()}</span>
             <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
@@ -34,7 +34,7 @@ export default async function WholesaleDetailPage({ params }: { params: Promise<
       <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
         <div className='space-y-6'>
           {/* Organization Info */}
-          <div className='bg-white p-6 rounded-2xl border border-slate-200 space-y-4'>
+          <div className='bg-white p-6 rounded-[24px] border border-slate-200 space-y-4'>
             <h3 className='font-bold text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2'>
               <Building size={18} className='text-blue-600' />
               Business Details
@@ -56,7 +56,7 @@ export default async function WholesaleDetailPage({ params }: { params: Promise<
           </div>
 
           {/* Categories of Interest */}
-          <div className='bg-white p-6 rounded-2xl border border-slate-200 space-y-4'>
+          <div className='bg-white p-6 rounded-[24px] border border-slate-200 space-y-4'>
             <h3 className='font-bold text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2'>
               <Activity size={18} className='text-teal-600' />
               Categories of Interest
@@ -70,12 +70,12 @@ export default async function WholesaleDetailPage({ params }: { params: Promise<
             </div>
           </div>
 
-          <div className='bg-white p-6 rounded-2xl border border-slate-200 space-y-4'>
+          <div className='bg-white p-6 rounded-[24px] border border-slate-200 space-y-4'>
             <h3 className='font-bold text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2'>
               <MessageSquare size={18} className='text-amber-500' />
               Application Message
             </h3>
-            <p className='text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl italic'>
+            <p className='text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-2xl italic'>
               "{app.message || 'No additional message provided.'}"
             </p>
           </div>
@@ -83,28 +83,28 @@ export default async function WholesaleDetailPage({ params }: { params: Promise<
 
         <div className='space-y-6'>
           {/* Applicant Info */}
-          <div className='bg-white p-6 rounded-2xl border border-slate-200 space-y-4'>
+          <div className='bg-white p-6 rounded-[24px] border border-slate-200 space-y-4'>
             <h3 className='font-bold text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2'>
               <User size={18} className='text-blue-600' />
               Applicant Info
             </h3>
             <div className='space-y-4'>
               <div className='flex items-center gap-3'>
-                <div className='p-2 bg-slate-100 rounded-lg text-slate-500'><User size={16}/></div>
+                <div className='p-2 bg-slate-100 rounded-xl text-slate-500'><User size={16}/></div>
                 <div>
                   <p className='text-[10px] font-bold text-slate-400 uppercase'>Name</p>
                   <p className='text-sm font-medium'>{app.firstName} {app.lastName}</p>
                 </div>
               </div>
               <div className='flex items-center gap-3'>
-                <div className='p-2 bg-slate-100 rounded-lg text-slate-500'><Mail size={16}/></div>
+                <div className='p-2 bg-slate-100 rounded-xl text-slate-500'><Mail size={16}/></div>
                 <div>
                   <p className='text-[10px] font-bold text-slate-400 uppercase'>Email</p>
                   <p className='text-sm font-medium'>{app.email}</p>
                 </div>
               </div>
               <div className='flex items-center gap-3'>
-                <div className='p-2 bg-slate-100 rounded-lg text-slate-500'><Phone size={16}/></div>
+                <div className='p-2 bg-slate-100 rounded-xl text-slate-500'><Phone size={16}/></div>
                 <div>
                   <p className='text-[10px] font-bold text-slate-400 uppercase'>Phone</p>
                   <p className='text-sm font-medium'>{app.phone || 'Not provided'}</p>

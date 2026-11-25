@@ -84,20 +84,13 @@ test.describe('Buttons & Interactivity Verification', () => {
     expect(await actionBtns.count()).toBeGreaterThan(0)
   })
 
-  test('Featured products showcase navigation controls & theme pips work', async ({ page }) => {
+  test('Hero 3D tile navigation controls work', async ({ page }) => {
     await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' })
-    
-    // Next/Prev theme buttons
-    const themeNext = page.locator('button[aria-label="Next background image"]')
-    await expect(themeNext).toBeVisible()
-    await themeNext.click()
-    await page.waitForTimeout(300)
-
-    const pipBtns = page.locator('button[aria-label^="Go to background theme"]')
-    const pips = await pipBtns.count()
-    expect(pips).toBeGreaterThan(0)
-    await pipBtns.last().click()
-    await page.waitForTimeout(300)
+    const next = page.getByRole('button', { name: 'Next instrument' })
+    await expect(next).toBeVisible()
+    await next.click()
+    await page.getByRole('button', { name: 'Previous instrument' }).click()
+    await expect(page.getByRole('button', { name: /Pause slideshow|Play slideshow/ })).toBeVisible()
   })
 
   test('Hero section slide controls and CTA buttons work', async ({ page }) => {

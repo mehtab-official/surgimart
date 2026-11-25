@@ -37,24 +37,24 @@ export default async function AdminOrdersPage({
   return (
     <div className='space-y-6'>
       <div>
-        <h2 className='text-2xl font-bold text-slate-800'>Orders</h2>
+        <h2 className='font-[family-name:var(--font-fraunces)] text-2xl font-bold text-slate-800'>Orders</h2>
         <p className='text-slate-500'>Track and manage customer orders.</p>
       </div>
 
       {/* Search */}
-      <div className='bg-white p-4 rounded-2xl border border-slate-200'>
+      <div className='bg-white p-4 rounded-[24px] border border-slate-200'>
         <div className='relative max-w-md'>
           <Search className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400' size={18} />
           <input 
             type='text' 
             placeholder='Search by Order # or Email...' 
             defaultValue={query}
-            className='w-full pl-10 pr-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20'
+            className='w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20'
           />
         </div>
       </div>
 
-      <div className='bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden'>
+      <div className='bg-white rounded-[24px] border border-slate-200 shadow-sm overflow-hidden'>
         <div className='overflow-x-auto'>
           <table className='w-full text-left text-sm'>
             <thead className='bg-slate-50 text-slate-500 font-medium'>
@@ -109,13 +109,13 @@ export default async function AdminOrdersPage({
             <div className='flex items-center gap-2'>
               <Link 
                 href={`/admin/orders?page=${page - 1}${query ? `&q=${query}` : ''}`}
-                className={`px-4 py-2 text-sm font-bold rounded-lg border border-slate-200 ${page <= 1 ? 'pointer-events-none opacity-50' : 'hover:bg-slate-50'}`}
+                className={`px-4 py-2 text-sm font-bold rounded-full border border-slate-200 ${page <= 1 ? 'pointer-events-none opacity-50' : 'hover:bg-slate-50'}`}
               >
                 Previous
               </Link>
               <Link 
                 href={`/admin/orders?page=${page + 1}${query ? `&q=${query}` : ''}`}
-                className={`px-4 py-2 text-sm font-bold rounded-lg bg-blue-600 text-white ${page >= totalPages ? 'pointer-events-none opacity-50' : 'hover:bg-blue-700'}`}
+                className={`px-4 py-2 text-sm font-bold rounded-full bg-blue-600 text-white ${page >= totalPages ? 'pointer-events-none opacity-50' : 'hover:bg-blue-700'}`}
               >
                 Next
               </Link>

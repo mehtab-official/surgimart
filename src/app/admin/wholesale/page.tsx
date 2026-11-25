@@ -22,23 +22,23 @@ export default async function AdminWholesalePage({
   return (
     <div className='space-y-6'>
       <div>
-        <h2 className='text-2xl font-bold text-slate-800'>Wholesale Applications</h2>
+        <h2 className='font-[family-name:var(--font-fraunces)] text-2xl font-bold text-slate-800'>Wholesale Applications</h2>
         <p className='text-slate-500'>Review and manage distributor account applications.</p>
       </div>
 
-      <div className='bg-white p-4 rounded-2xl border border-slate-200'>
+      <div className='bg-white p-4 rounded-[24px] border border-slate-200'>
         <div className='relative max-w-md'>
           <Search className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400' size={18} />
           <input 
             type='text' 
             placeholder='Search by Name, Org or Email...' 
             defaultValue={query}
-            className='w-full pl-10 pr-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20'
+            className='w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20'
           />
         </div>
       </div>
 
-      <div className='bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden'>
+      <div className='bg-white rounded-[24px] border border-slate-200 shadow-sm overflow-hidden'>
         <div className='overflow-x-auto'>
           <table className='w-full text-left text-sm'>
             <thead className='bg-slate-50 text-slate-500 font-medium'>

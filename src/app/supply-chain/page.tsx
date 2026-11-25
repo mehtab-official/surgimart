@@ -93,7 +93,7 @@ export default function SupplyChainPage() {
     <div className='min-h-screen bg-slate-50'>
       
       {/* ── HERO BANNER WITH BACKGROUND IMAGE ── */}
-      <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
+      <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950 rounded-[28px] mx-3 sm:mx-6 mt-3 max-w-[90rem] xl:mx-auto'>
         {/* Background Image & Adaptive Gradient Overlays */}
         <div className='absolute inset-0 z-0'>
           <Image fill sizes='100vw' priority 
@@ -109,7 +109,7 @@ export default function SupplyChainPage() {
           <div className='mb-6'>
             <Link 
               href='/'
-              className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white text-xs font-semibold backdrop-blur-md border border-white/10 transition-colors'
+              className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white text-xs font-semibold backdrop-blur-md border border-white/10 transition-colors'
             >
               ← Back to Home
             </Link>
@@ -120,7 +120,7 @@ export default function SupplyChainPage() {
               <Truck size={13} />
               <span>End-to-End Export Logistics & Manufacturing</span>
             </div>
-            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6'>
+            <h1 className='font-[family-name:var(--font-fraunces)] text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-6'>
               Our Global <span className='text-blue-400'>Supply Chain</span>
             </h1>
             <p className='text-lg sm:text-xl text-slate-300 font-medium leading-relaxed mb-8'>
@@ -129,13 +129,13 @@ export default function SupplyChainPage() {
             <div className='flex flex-wrap gap-4'>
               <Link
                 href='/quote'
-                className='inline-flex items-center justify-center px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition-all'
+                className='inline-flex items-center justify-center px-6 py-3 rounded-full bg-accent hover:bg-accent-dark text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition-all'
               >
                 Inquire Supply Capabilities
               </Link>
               <Link
                 href='/certificates'
-                className='inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/10 transition-all backdrop-blur-md'
+                className='inline-flex items-center justify-center px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/10 transition-all backdrop-blur-md'
               >
                 View Compliance & ISO
               </Link>
@@ -148,25 +148,25 @@ export default function SupplyChainPage() {
       <section className='py-12 bg-white border-b border-slate-200/80'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6'>
           <div className='grid grid-cols-1 md:grid-cols-4 gap-6 text-center md:text-left'>
-            <div className='p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2'>
+            <div className='p-6 rounded-[24px] bg-mist border border-slate-200/80 space-y-2'>
               <div className='text-2xl font-extrabold text-blue-600'>100%</div>
               <div className='text-sm font-bold text-slate-900'>Batch Traceability</div>
               <div className='text-xs text-slate-600'>Raw material mill certificates and lot number tracking on every order.</div>
             </div>
 
-            <div className='p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2'>
+            <div className='p-6 rounded-[24px] bg-mist border border-slate-200/80 space-y-2'>
               <div className='text-2xl font-extrabold text-blue-600'>60+</div>
               <div className='text-sm font-bold text-slate-900'>Export Destinations</div>
               <div className='text-xs text-slate-600'>Direct delivery across Europe, North America, Middle East, and Asia.</div>
             </div>
 
-            <div className='p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2'>
+            <div className='p-6 rounded-[24px] bg-mist border border-slate-200/80 space-y-2'>
               <div className='text-2xl font-extrabold text-blue-600'>ISO 13485</div>
               <div className='text-sm font-bold text-slate-900'>Certified Quality System</div>
               <div className='text-xs text-slate-600'>Comprehensive risk management and medical device regulatory alignment.</div>
             </div>
 
-            <div className='p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2'>
+            <div className='p-6 rounded-[24px] bg-mist border border-slate-200/80 space-y-2'>
               <div className='text-2xl font-extrabold text-blue-600'>Sialkot Hub</div>
               <div className='text-sm font-bold text-slate-900'>Dedicated Cargo Port</div>
               <div className='text-xs text-slate-600'>Direct air cargo connections from Sialkot International Airport (SKT).</div>
@@ -197,7 +197,7 @@ export default function SupplyChainPage() {
               return (
                 <div 
                   key={stage.step}
-                  className='bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300'
+                  className='bg-white rounded-[28px] p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300'
                 >
                   <div className='grid grid-cols-1 lg:grid-cols-12 gap-6 items-start'>
                     
@@ -265,7 +265,7 @@ export default function SupplyChainPage() {
           </div>
 
           <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
-            <div className='group relative rounded-3xl overflow-hidden bg-slate-800 border border-slate-700 shadow-xl'>
+            <div className='group relative rounded-[28px] overflow-hidden bg-slate-800 border border-slate-700 shadow-xl'>
               <div className='h-60 overflow-hidden relative'>
                 <Image fill sizes='100vw'
                   src='/images/custom-surgical-kit.jpg'
@@ -283,7 +283,7 @@ export default function SupplyChainPage() {
               </div>
             </div>
 
-            <div className='group relative rounded-3xl overflow-hidden bg-slate-800 border border-slate-700 shadow-xl'>
+            <div className='group relative rounded-[28px] overflow-hidden bg-slate-800 border border-slate-700 shadow-xl'>
               <div className='h-60 overflow-hidden relative'>
                 <Image fill sizes='100vw'
                   src='/images/implants-trauma-plates.jpg'
@@ -301,7 +301,7 @@ export default function SupplyChainPage() {
               </div>
             </div>
 
-            <div className='group relative rounded-3xl overflow-hidden bg-slate-800 border border-slate-700 shadow-xl'>
+            <div className='group relative rounded-[28px] overflow-hidden bg-slate-800 border border-slate-700 shadow-xl'>
               <div className='h-60 overflow-hidden relative'>
                 <Image fill sizes='100vw'
                   src='/images/implants-joint-replacement.jpg'
@@ -338,7 +338,7 @@ export default function SupplyChainPage() {
           <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
             
             {/* Air Freight */}
-            <div className='p-8 rounded-3xl bg-slate-50 border border-slate-200 space-y-4'>
+            <div className='p-8 rounded-[28px] bg-slate-50 border border-slate-200 space-y-4'>
               <div className='w-12 h-12 rounded-2xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-600'>
                 <Plane size={24} />
               </div>
@@ -353,7 +353,7 @@ export default function SupplyChainPage() {
             </div>
 
             {/* Sea Freight */}
-            <div className='p-8 rounded-3xl bg-slate-50 border border-slate-200 space-y-4'>
+            <div className='p-8 rounded-[28px] bg-slate-50 border border-slate-200 space-y-4'>
               <div className='w-12 h-12 rounded-2xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-600'>
                 <Ship size={24} />
               </div>
@@ -383,7 +383,7 @@ export default function SupplyChainPage() {
           <div className='flex flex-wrap items-center justify-center gap-4 pt-2'>
             <Link
               href='/quote'
-              className='bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-3.5 px-7 rounded-xl shadow-lg transition-all'
+              className='bg-accent hover:bg-accent-dark text-white text-xs font-bold py-3.5 px-7 rounded-full shadow-lg transition-all'
             >
               Request Wholesale Export Quotation
             </Link>

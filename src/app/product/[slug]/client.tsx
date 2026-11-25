@@ -1,15 +1,17 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ZoomIn, FileText, MessageSquare, ShieldCheck, Award, Video } from 'lucide-react'
+import { ZoomIn, ShoppingCart, FileText, MessageSquare, ShieldCheck, Award, Video } from 'lucide-react'
 import { StarRating } from '@/components/ui/StarRating'
 import { ProductGrid } from '@/components/product/ProductGrid'
 import { ZoomModal } from '@/components/product/ZoomModal'
 import { QuoteModal } from '@/components/product/QuoteModal'
 import type { Product } from '@/types'
+import { useCartStore } from '@/store'
 import { isVideoUrl } from '@/lib/media'
+import { Product3DViewer } from '@/components/product/Product3DViewer'
 
 interface Props { 
   product: Product
@@ -17,12 +19,31 @@ interface Props {
 }
 
 export function ProductDetailClient({ product, related }: Props) {
-  const [selectedImage, setSelectedImage] = useState(0)
+  const [selectedImage, setSelectedImage] = useState(product.model3d ? (product.images?.length ?? 0) : 0)
   const [tab, setTab] = useState<'desc'|'specs'|'reviews'>('desc')
   const [zoomOpen, setZoomOpen] = useState(false)
   const [quoteOpen, setQuoteOpen] = useState(false)
+  const addToCart = useCartStore(st => st.addItem)
+  const [showBar, setShowBar] = useState(false)
 
-  const currentImage = product.images?.[selectedImage] || '/uploads/products/Forceps.png'
+  // open + scroll to the specs tab when arriving via #specs
+  useEffect(() => {
+    if (window.location.hash !== '#specs') return
+    setTab('specs')
+    setTimeout(() => document.getElementById('specs')?.scrollIntoView({ behavior: 'smooth' }), 100)
+  }, [])
+  useEffect(() => {
+    const f = () => setShowBar(scrollY > 520)
+    f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f)
+  }, [])
+
+  const items = product.images ?? []
+  const has3d = !!product.model3d
+  const is3d = has3d && selectedImage === items.length
+  const total = items.length + (has3d ? 1 : 0)
+  const go = (d: number) => setSelectedImage(i => (i + d + total) % total)
+  const currentImage = items[selectedImage] || '/uploads/products/Forceps.png'
+  const firstPhoto = items.find(i => !isVideoUrl(i)) || currentImage
 
   return (
     <div className='min-h-screen bg-slate-50 py-10'>
@@ -40,7 +61,7 @@ export function ProductDetailClient({ product, related }: Props) {
 
           <Link
             href='/shop'
-            className='inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 transition-colors shadow-sm shrink-0'
+            className='inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 transition-colors shadow-sm shrink-0'
           >
             ← Back to Products
           </Link>
@@ -56,7 +77,13 @@ export function ProductDetailClient({ product, related }: Props) {
                 className='relative bg-slate-50 rounded-3xl overflow-hidden h-96 sm:h-[420px] border border-slate-100 flex items-center justify-center' 
                 data-testid='product-image'
               >
-                {isVideoUrl(currentImage) ? (
+                {total > 1 && (<>
+                  <button onClick={() => go(-1)} aria-label='Previous' className='absolute left-3 top-1/2 -translate-y-1/2 z-30 bg-white/90 rounded-full w-9 h-9 shadow'>‹</button>
+                  <button onClick={() => go(1)} aria-label='Next' className='absolute right-3 top-1/2 -translate-y-1/2 z-30 bg-white/90 rounded-full w-9 h-9 shadow'>›</button>
+                </>)}
+                {is3d ? (
+                  <Product3DViewer model={product.model3d} fallback={firstPhoto} photos={items.filter(i => !isVideoUrl(i))} alt={product.name} slug={product.slug} />
+                ) : isVideoUrl(currentImage) ? (
                   <video 
                     src={currentImage} 
                     controls 
@@ -88,7 +115,7 @@ export function ProductDetailClient({ product, related }: Props) {
               </div>
 
               {/* Thumbnails */}
-              {product.images && product.images.length > 1 && (
+              {total > 1 && (
                 <div className='flex gap-3 overflow-x-auto pb-2'>
                   {product.images.map((img, i) => {
                     const isVid = isVideoUrl(img)
@@ -112,6 +139,10 @@ export function ProductDetailClient({ product, related }: Props) {
                       </button>
                     )
                   })}
+                  {has3d && (
+                    <button onClick={() => setSelectedImage(items.length)}
+                      className={`w-20 h-20 rounded-2xl border-2 shrink-0 bg-slate-900 text-white text-xs font-bold ${is3d ? 'border-blue-600 ring-2 ring-blue-500/20' : 'border-slate-200'}`}>360° 3D</button>
+                  )}
                 </div>
               )}
             </div>
@@ -120,8 +151,8 @@ export function ProductDetailClient({ product, related }: Props) {
             <div className='lg:col-span-6 space-y-6'>
               
               <div>
-                <div className='flex items-center gap-2 mb-2'>
-                  <span className='text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-100'>
+                <div className='flex flex-wrap items-center gap-2 mb-2'>
+                  <span className='text-xs font-bold uppercase whitespace-nowrap tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-100'>
                     {product.category}
                   </span>
                   {product.sku && (
@@ -131,21 +162,23 @@ export function ProductDetailClient({ product, related }: Props) {
                   )}
                 </div>
 
-                <h1 data-testid='product-name' className='text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight'>
+                <h1 data-testid='product-name' className='font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-bold text-navy tracking-tight leading-tight'>
                   {product.name}
                 </h1>
 
+                {product.reviewCount > 0 && (
                 <div className='flex items-center gap-2 mt-3'>
                   <StarRating rating={product.rating} />
                   <span className='text-xs text-slate-500 font-medium'>
-                    ({product.reviewCount || 15} hospital evaluations)
+                    ({product.reviewCount} hospital evaluations)
                   </span>
                 </div>
+                )}
               </div>
 
               {/* Rates Inquiry Box (B2B Showcase Mode) */}
-              <div className='p-6 rounded-2xl bg-slate-900 text-white space-y-4 shadow-lg'>
-                <div className='flex items-center justify-between'>
+              <div className='p-6 rounded-[28px] bg-navy text-white space-y-4'>
+                <div className='flex flex-col-reverse items-start gap-2 sm:flex-row sm:items-center sm:justify-between'>
                   <div className='space-y-1'>
                     <div className='text-xs font-bold uppercase tracking-wider text-blue-400'>
                       Commercial Export & Hospital Rates
@@ -154,20 +187,30 @@ export function ProductDetailClient({ product, related }: Props) {
                       Pricing Available on Inquire / RFQ
                     </div>
                   </div>
-                  <span className='px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30'>
+                  <span className='px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30 whitespace-nowrap'>
                     In Stock for Export
                   </span>
                 </div>
 
-                <p className='text-xs text-slate-300 leading-relaxed'>
+                <p className='text-sm text-slate-300 leading-relaxed'>
                   To discuss bulk procurement rates, OEM laser etching, or customized set packaging, contact our Sialkot sales desk directly.
                 </p>
 
                 {/* Main Inquire CTA Buttons */}
                 <div className='grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2'>
+                  <button
+                    type='button'
+                    onClick={() => addToCart(product)}
+                    data-testid='add-to-cart'
+                    className='sm:col-span-2 bg-slate-900 hover:bg-blue-700 text-white font-bold text-sm py-4 px-4 rounded-full transition-colors flex items-center justify-center gap-2 shadow-md'
+                  >
+                    <ShoppingCart size={16} />
+                    <span>Buy</span>
+                  </button>
+
                   <Link
                     href={`/quote?product=${encodeURIComponent(product.name)}&sku=${encodeURIComponent(product.sku || '')}`}
-                    className='bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-3.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-md'
+                    className='bg-accent hover:bg-accent-dark text-white font-bold text-xs py-3.5 px-4 rounded-full transition-colors flex items-center justify-center gap-2 shadow-md'
                   >
                     <FileText size={14} />
                     <span>Request Quotation (RFQ)</span>
@@ -177,7 +220,7 @@ export function ProductDetailClient({ product, related }: Props) {
                     href={`https://wa.me/923406218274?text=Hello%20SubMedOrtho,%20I%20am%20interested%20in%20pricing%20for:%20${encodeURIComponent(product.name)}`}
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-3.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-md'
+                    className='bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-3.5 px-4 rounded-full transition-colors flex items-center justify-center gap-2 shadow-md'
                   >
                     <MessageSquare size={14} />
                     <span>WhatsApp Inquiry</span>
@@ -188,21 +231,21 @@ export function ProductDetailClient({ product, related }: Props) {
               {/* Quick Quality Dossier Highlights */}
               <div className='grid grid-cols-2 gap-3 pt-2'>
                 <div className='p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-1'>
-                  <div className='text-[11px] font-bold text-slate-900 flex items-center gap-1.5'>
+                  <div className='text-xs font-bold text-slate-900 flex items-center gap-1.5'>
                     <ShieldCheck size={13} className='text-blue-600' />
                     <span>Certified Metallurgy</span>
                   </div>
-                  <div className='text-[11px] text-slate-500'>
+                  <div className='text-xs text-slate-500'>
                     AISI 410 / 420 Stainless Steel & Titanium
                   </div>
                 </div>
 
                 <div className='p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-1'>
-                  <div className='text-[11px] font-bold text-slate-900 flex items-center gap-1.5'>
+                  <div className='text-xs font-bold text-slate-900 flex items-center gap-1.5'>
                     <Award size={13} className='text-blue-600' />
                     <span>Global Quality Standard</span>
                   </div>
-                  <div className='text-[11px] text-slate-500'>
+                  <div className='text-xs text-slate-500'>
                     ISO 9001:2015 & ISO 13485:2016
                   </div>
                 </div>
@@ -213,7 +256,7 @@ export function ProductDetailClient({ product, related }: Props) {
           </div>
 
           {/* Bottom Tabs: Description & Specifications */}
-          <div className='mt-16 pt-10 border-t border-slate-100'>
+          <div id='specs' className='mt-16 pt-10 border-t border-slate-100 scroll-mt-24'>
             <div className='flex gap-4 sm:gap-8 overflow-x-auto whitespace-nowrap border-b border-slate-200'>
               {(['desc', 'specs', 'reviews'] as const).map(t => (
                 <button 
@@ -225,18 +268,16 @@ export function ProductDetailClient({ product, related }: Props) {
                       : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
-                  {t === 'desc' ? 'Product Overview' : t === 'specs' ? 'Technical Specifications' : `Doctor Evaluations (${product.reviewCount || 15})`}
+                  {t === 'desc' ? 'Product Overview' : t === 'specs' ? 'Technical Specifications' : `Doctor Evaluations (${product.reviewCount})`}
                 </button>
               ))}
             </div>
 
             <div className='py-8'>
               {tab === 'desc' && (
-                <div className='max-w-4xl space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed'>
+                <div className='max-w-4xl space-y-4 text-sm sm:text-sm text-slate-700 leading-relaxed'>
                   <p>{product.description || 'Precision surgical instrument manufactured in Sialkot, Pakistan.'}</p>
-                  <p>
-                    Forged from premium surgical-grade stainless steel with precision heat treatment for optimal tensile strength and corrosion resistance. Suitable for repeated autoclave sterilization cycles under standard hospital CSSD protocols.
-                  </p>
+                  {product.details && <p>{product.details}</p>}
                 </div>
               )}
 
@@ -287,10 +328,10 @@ export function ProductDetailClient({ product, related }: Props) {
                       <StarRating rating={5} size='xs' />
                       <span className='text-xs font-bold text-slate-900'>Exceptional box-joint alignment</span>
                     </div>
-                    <p className='text-xs text-slate-600 leading-relaxed'>
+                    <p className='text-sm text-slate-600 leading-relaxed'>
                       &ldquo;The tension on the ratchets and jaw alignment are on par with German brand instruments. Reliable delivery for our clinic procurement.&rdquo;
                     </p>
-                    <div className='text-[11px] text-slate-400'>
+                    <div className='text-xs text-slate-400'>
                       Dr. Marcus Vance, MD — St. Jude Orthopedic Center, UK
                     </div>
                   </div>
@@ -320,6 +361,17 @@ export function ProductDetailClient({ product, related }: Props) {
 
       {/* Modals */}
       <ZoomModal open={zoomOpen} onClose={() => setZoomOpen(false)} src={currentImage} alt={product.name} />
+      {/* Sticky quote bar (appears after scrolling past the gallery) */}
+      <div className={`fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,.08)] transition-transform duration-300 ${showBar ? 'translate-y-0' : 'translate-y-full'}`} aria-hidden={!showBar}>
+        <div className='max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3'>
+          <p className='hidden sm:block text-sm font-bold text-slate-900 truncate'>{product.name}</p>
+          <div className='flex gap-2 w-full sm:w-auto'>
+            <a tabIndex={showBar ? 0 : -1} href={`https://wa.me/923406218274?text=Hello%20SubMedOrtho,%20I%20am%20interested%20in%20pricing%20for:%20${encodeURIComponent(product.name)}`} target='_blank' rel='noopener noreferrer'
+              className='flex-1 sm:flex-none text-center px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold'>WhatsApp</a>
+            <button tabIndex={showBar ? 0 : -1} onClick={() => setQuoteOpen(true)} className='flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold'>Request Quote</button>
+          </div>
+        </div>
+      </div>
       <QuoteModal open={quoteOpen} onClose={() => setQuoteOpen(false)} product={product} />
     </div>
   )

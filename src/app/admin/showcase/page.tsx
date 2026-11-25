@@ -158,7 +158,7 @@ export default function AdminShowcasePage() {
       </Link>
 
       {/* Header Banner */}
-      <div className='p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-[#0a1835] to-slate-900 border border-slate-800 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6'>
+      <div className='p-6 sm:p-8 rounded-[28px] bg-gradient-to-r from-slate-900 via-[#0a1835] to-slate-900 border border-slate-800 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6'>
         <div>
           <div className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider mb-3 border border-blue-400/30'>
             <Film size={14} className='text-blue-400' />
@@ -175,14 +175,14 @@ export default function AdminShowcasePage() {
         <div className='flex items-center gap-3 shrink-0'>
           <button
             onClick={handleAddNewItem}
-            className='inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition-colors'
+            className='inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition-colors'
           >
             <Plus size={16} /> Add Slide / Video
           </button>
           <button
             onClick={handleSaveChanges}
             disabled={saving}
-            className='inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50'
+            className='inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50'
           >
             <Save size={16} />
             {saving ? 'Saving...' : 'Save & Publish'}
@@ -200,12 +200,12 @@ export default function AdminShowcasePage() {
           return (
             <div 
               key={item.id}
-              className='bg-[#0a1426] border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-6'
+              className='bg-[#0b2239] border border-slate-800 rounded-[24px] p-5 sm:p-6 shadow-xl space-y-6'
             >
               {/* Card Header */}
               <div className='flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800/80'>
                 <div className='flex items-center gap-3'>
-                  <span className='w-7 h-7 rounded-lg bg-blue-600/20 text-blue-400 font-mono font-bold text-xs flex items-center justify-center border border-blue-500/30'>
+                  <span className='w-7 h-7 rounded-xl bg-blue-600/20 text-blue-400 font-mono font-bold text-xs flex items-center justify-center border border-blue-500/30'>
                     #{index + 1}
                   </span>
                   <div>
@@ -216,7 +216,7 @@ export default function AdminShowcasePage() {
 
                 <div className='flex items-center gap-2'>
                   {/* Media Type Toggle */}
-                  <div className='flex items-center bg-slate-900 border border-slate-700 rounded-lg p-1 text-xs'>
+                  <div className='flex items-center bg-slate-900 border border-slate-700 rounded-xl p-1 text-xs'>
                     <button
                       type='button'
                       onClick={() => updateItem(item.id, 'mediaType', 'image')}
@@ -239,7 +239,7 @@ export default function AdminShowcasePage() {
 
                   <button
                     onClick={() => handleDeleteItem(item.id)}
-                    className='p-2 rounded-xl bg-red-950/30 hover:bg-red-950/60 text-red-400 border border-red-900/40 transition-colors'
+                    className='p-2 rounded-2xl bg-red-950/30 hover:bg-red-950/60 text-red-400 border border-red-900/40 transition-colors'
                     title='Delete this slide'
                   >
                     <Trash2 size={16} />
@@ -252,7 +252,7 @@ export default function AdminShowcasePage() {
                 
                 {/* Media Preview Player */}
                 <div className='lg:col-span-4 space-y-3'>
-                  <div className='relative w-full h-52 rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center group'>
+                  <div className='relative w-full h-52 rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center group'>
                     {item.mediaType === 'video' && item.videoUrl ? (
                       <video 
                         src={item.videoUrl} 
@@ -291,7 +291,7 @@ export default function AdminShowcasePage() {
                         Upload Video (MP4, WebM, etc. up to 4.5MB):
                       </label>
                       <div className='flex items-center gap-2'>
-                        <label className={`flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer border transition-colors ${
+                        <label className={`flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-2xl text-xs font-bold cursor-pointer border transition-colors ${
                           isUploadingVideo 
                             ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' 
                             : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
@@ -310,7 +310,7 @@ export default function AdminShowcasePage() {
                           <button
                             type='button'
                             onClick={() => updateItem(item.id, 'videoUrl', '')}
-                            className='p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-red-400 border border-slate-700'
+                            className='p-2 rounded-2xl bg-slate-800 text-slate-400 hover:text-red-400 border border-slate-700'
                             title='Remove video URL'
                           >
                             <Trash2 size={14} />
@@ -330,7 +330,7 @@ export default function AdminShowcasePage() {
                         <ImageIcon size={13} className='text-blue-400' />
                         Poster / Thumbnail Image:
                       </label>
-                      <label className={`w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer border transition-colors ${
+                      <label className={`w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-2xl text-xs font-bold cursor-pointer border transition-colors ${
                         isUploadingImage 
                           ? 'bg-blue-500/20 text-blue-300 border-blue-500/40' 
                           : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
@@ -358,7 +358,7 @@ export default function AdminShowcasePage() {
                         type='text' 
                         value={item.title} 
                         onChange={(e) => updateItem(item.id, 'title', e.target.value)}
-                        className='w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-amber-400'
+                        className='w-full px-3.5 py-2 rounded-2xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-amber-400'
                       />
                     </div>
 
@@ -368,7 +368,7 @@ export default function AdminShowcasePage() {
                         type='text' 
                         value={item.category} 
                         onChange={(e) => updateItem(item.id, 'category', e.target.value)}
-                        className='w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-amber-400'
+                        className='w-full px-3.5 py-2 rounded-2xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-amber-400'
                       />
                     </div>
                   </div>
@@ -380,7 +380,7 @@ export default function AdminShowcasePage() {
                         type='text' 
                         value={item.badge} 
                         onChange={(e) => updateItem(item.id, 'badge', e.target.value)}
-                        className='w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-amber-400'
+                        className='w-full px-3.5 py-2 rounded-2xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-amber-400'
                       />
                     </div>
 
@@ -390,7 +390,7 @@ export default function AdminShowcasePage() {
                         type='text' 
                         value={item.compliance} 
                         onChange={(e) => updateItem(item.id, 'compliance', e.target.value)}
-                        className='w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-amber-400'
+                        className='w-full px-3.5 py-2 rounded-2xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-amber-400'
                       />
                     </div>
                   </div>
@@ -401,7 +401,7 @@ export default function AdminShowcasePage() {
                       type='text' 
                       value={item.subtitle} 
                       onChange={(e) => updateItem(item.id, 'subtitle', e.target.value)}
-                      className='w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-amber-400'
+                      className='w-full px-3.5 py-2 rounded-2xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-amber-400'
                     />
                   </div>
 
@@ -411,7 +411,7 @@ export default function AdminShowcasePage() {
                       rows={2} 
                       value={item.description} 
                       onChange={(e) => updateItem(item.id, 'description', e.target.value)}
-                      className='w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-normal focus:outline-none focus:border-amber-400'
+                      className='w-full px-3.5 py-2 rounded-2xl bg-slate-900 border border-slate-700 text-white text-xs font-normal focus:outline-none focus:border-amber-400'
                     />
                   </div>
 
@@ -424,7 +424,7 @@ export default function AdminShowcasePage() {
                       type='text' 
                       value={item.specs.join(', ')} 
                       onChange={(e) => updateItem(item.id, 'specs', e.target.value.split(',').map(s => s.trim()).filter(Boolean))}
-                      className='w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-amber-400'
+                      className='w-full px-3.5 py-2 rounded-2xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-amber-400'
                       placeholder='AISI 410/420 Martensitic Steel, Tungsten Carbide Inlays, Autoclavable'
                     />
                   </div>
@@ -437,14 +437,14 @@ export default function AdminShowcasePage() {
       </div>
 
       {/* Save Button at Bottom */}
-      <div className='p-4 bg-[#0a1426] rounded-2xl border border-slate-800 flex items-center justify-between'>
+      <div className='p-4 bg-[#0b2239] rounded-[24px] border border-slate-800 flex items-center justify-between'>
         <span className='text-xs text-slate-400'>
           Changes will immediately sync with the live Landing Page hero showcase.
         </span>
         <button
           onClick={handleSaveChanges}
           disabled={saving}
-          className='inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50'
+          className='inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50'
         >
           <Save size={16} />
           {saving ? 'Saving Changes...' : 'Save & Publish All Slides'}

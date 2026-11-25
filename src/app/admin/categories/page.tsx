@@ -23,7 +23,7 @@ export default async function AdminCategoriesPage() {
             </span>
             <span className='text-xs text-slate-400'>• {categories.length} Total Disciplines</span>
           </div>
-          <h2 className='text-2xl font-bold text-white tracking-tight'>Product Categories</h2>
+          <h2 className='font-[family-name:var(--font-fraunces)] text-2xl font-bold text-white tracking-tight'>Product Categories</h2>
           <p className='text-slate-400 text-sm'>Manage instrument surgical disciplines and catalog hierarchy.</p>
         </div>
         <CategoryFormModal />
@@ -31,9 +31,9 @@ export default async function AdminCategoriesPage() {
 
       <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'>
         {categories.map((cat) => (
-          <div key={cat.id} className='bg-[#0a1426] p-5 rounded-2xl border border-slate-800/80 shadow-md flex items-center justify-between group hover:border-slate-700 transition-colors'>
+          <div key={cat.id} className='bg-[#0b2239] p-5 rounded-[24px] border border-slate-800/80 shadow-md flex items-center justify-between group hover:border-slate-700 transition-colors'>
             <div className='flex items-center gap-3.5'>
-              <div className='p-3 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-xl'>
+              <div className='p-3 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-2xl'>
                 <Tag size={20} />
               </div>
               <div>

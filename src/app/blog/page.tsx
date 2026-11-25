@@ -25,7 +25,7 @@ export default function BlogPage() {
     <div className='min-h-screen bg-slate-50'>
       
       {/* ── HERO BANNER WITH BACKGROUND IMAGE ── */}
-      <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
+      <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950 rounded-[28px] mx-3 sm:mx-6 mt-3 max-w-[90rem] xl:mx-auto'>
         {/* Background Image & Adaptive Gradient Overlays - Darkened Text Zone */}
         <div className='absolute inset-0 z-0'>
           <Image fill sizes='100vw' priority 
@@ -43,7 +43,7 @@ export default function BlogPage() {
           <div className='mb-6'>
             <Link 
               href='/'
-              className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white text-xs font-semibold backdrop-blur-md border border-white/10 transition-colors'
+              className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white text-xs font-semibold backdrop-blur-md border border-white/10 transition-colors'
             >
               ← Back to Home
             </Link>
@@ -54,7 +54,7 @@ export default function BlogPage() {
               <BookOpen size={13} />
               <span>Technical Engineering & Clinical Insights</span>
             </div>
-            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6'>
+            <h1 className='font-[family-name:var(--font-fraunces)] text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-6'>
               Surgical Manufacturing <span className='text-blue-400'>& Industry Blog</span>
             </h1>
             <p className='text-lg sm:text-xl text-slate-300 font-medium leading-relaxed mb-8'>
@@ -63,13 +63,13 @@ export default function BlogPage() {
             <div className='flex flex-wrap gap-4'>
               <Link
                 href='/catalogue'
-                className='inline-flex items-center justify-center px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition-all'
+                className='inline-flex items-center justify-center px-6 py-3 rounded-full bg-accent hover:bg-accent-dark text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition-all'
               >
-                Download Product Catalogues
+                Browse Product Catalogues
               </Link>
               <Link
                 href='/quote'
-                className='inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/10 transition-all backdrop-blur-md'
+                className='inline-flex items-center justify-center px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/10 transition-all backdrop-blur-md'
               >
                 Request Bulk Quote
               </Link>
@@ -137,7 +137,7 @@ export default function BlogPage() {
 
                 <Link
                   href={`/blog/${featuredPost.slug}`}
-                  className='inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-3.5 px-6 rounded-xl transition-all shadow-lg shadow-blue-600/30 self-start sm:self-auto'
+                  className='inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white text-xs font-bold py-3.5 px-6 rounded-full transition-all shadow-lg shadow-blue-600/30 self-start sm:self-auto'
                 >
                   <span>Read Full Technical Guide</span>
                   <ArrowRight size={14} />

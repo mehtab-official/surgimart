@@ -41,7 +41,7 @@ export function QuoteStatusButton({ quoteId, currentStatus }: { quoteId: string,
     <button 
       onClick={onMarkResponded}
       disabled={loading}
-      className='bg-blue-600 text-white px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 hover:bg-blue-700 transition-colors disabled:opacity-50'
+      className='bg-blue-600 text-white px-6 py-2.5 rounded-2xl font-bold flex items-center gap-2 hover:bg-blue-700 transition-colors disabled:opacity-50'
     >
       {loading ? <Loader2 size={20} className='animate-spin' /> : <CheckCircle2 size={20} />}
       Mark as Responded

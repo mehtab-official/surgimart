@@ -14,7 +14,7 @@ export default async function ShopPage({
   searchParams: Promise<{ cat?: string; q?: string }>
 }) {
   const sp = await searchParams
-  const { products } = await getAllProducts()
+  const { products } = await getAllProducts({ limit: 5000 })
   
   return (
     <section>

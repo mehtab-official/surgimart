@@ -52,7 +52,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
 
           {/* Title & Subtitle */}
-          <h1 className='text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4'>
+          <h1 className='font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl font-bold text-navy tracking-tight leading-tight mb-4'>
             {post.title}
           </h1>
 
@@ -141,7 +141,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
           <Link
             href='/quote'
-            className='mt-4 sm:mt-0 inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-6 py-3.5 rounded-xl shadow-md transition-all shrink-0'
+            className='mt-4 sm:mt-0 inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white text-xs font-bold px-6 py-3.5 rounded-full shadow-md transition-all shrink-0'
           >
             <Send size={13} />
             <span>Request Quotation</span>

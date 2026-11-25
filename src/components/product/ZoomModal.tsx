@@ -2,12 +2,19 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import { X, ZoomIn, ZoomOut } from 'lucide-react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export function ZoomModal({ src, alt, open, onClose }: {
   src: string; alt: string; open: boolean; onClose: () => void
 }) {
   const [scale, setScale] = useState(1)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onClose])
 
   return (
     <AnimatePresence>

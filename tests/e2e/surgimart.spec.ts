@@ -6,7 +6,7 @@ import { test, expect, Page, BrowserContext } from '@playwright/test'
 // Run: npx playwright test
 // =============================================================
 
-const BASE = process.env.BASE_URL ?? 'http://localhost:3001'
+const BASE = process.env.BASE_URL ?? 'http://localhost:3000'
 
 test.beforeEach(async ({ page }) => {
   page.on('request', req => {
@@ -80,42 +80,42 @@ test.describe('All pages load', () => {
 // 2 — HOMEPAGE
 // =============================================================
 test.describe('Homepage', () => {
-  test('renders hero, trust strip, categories, products', async ({ page }) => {
+  test('renders hero, categories, featured products', async ({ page }) => {
     await page.goto(BASE)
-    const ids = await page.evaluate(() => Array.from(document.querySelectorAll('[data-testid]')).map(el => el.getAttribute('data-testid')))
-    console.log(`[DEBUG] IDs on page: ${ids.join(', ')}`)
     await expect(page.locator('[data-testid="hero-section"]')).toBeVisible({ timeout: 15000 })
-    await expect(page.locator('[data-testid="trust-strip"]')).toBeVisible({ timeout: 15000 })
-    await expect(page.locator('[data-testid="category-card"]')).toHaveCount(8, { timeout: 15000 })
-    await expect(page.locator('[data-testid="product-card"]')).toHaveCount(2, { timeout: 15000 })
+    await expect(page.locator('[data-testid="category-card"]')).toHaveCount(6, { timeout: 15000 })
+    await expect(page.locator('.fp-card')).toHaveCount(4, { timeout: 15000 })
   })
 
   test('has page title and meta description (L-9 fix)', async ({ page }) => {
     await page.goto(BASE)
-    const title = await page.title()
-    expect(title).toContain('SurgiMart')
+    expect(await page.title()).toContain('SubMedOrtho')
     const meta = await page.locator('meta[name="description"]').getAttribute('content')
-    expect(meta).toContain('ISO-certified')
+    expect(meta).toContain('ISO 13485')
   })
 
   test('newsletter signup: valid email shows success', async ({ page }) => {
     await page.goto(BASE)
-    await page.fill('[data-testid="newsletter-email"]', 'test@example.com')
+    await page.fill('[data-testid="newsletter-input"]', `e2e-${Date.now()}@example.com`)
     await page.locator('[data-testid="newsletter-submit"]').click()
-    await expect(page.locator('[data-testid="newsletter-success"]')).toBeVisible()
+    await expect(page.locator('[data-testid="newsletter-success"]')).toBeVisible({ timeout: 15000 })
   })
 
-  test('newsletter signup: invalid email shows error', async ({ page }) => {
+  test('newsletter signup: invalid email is blocked', async ({ page }) => {
     await page.goto(BASE)
-    await page.fill('[data-testid="newsletter-email"]', 'invalid')
+    const input = page.locator('[data-testid="newsletter-input"]')
+    await input.fill('invalid')
     await page.locator('[data-testid="newsletter-submit"]').click()
-    await expect(page.locator('[data-testid="newsletter-error"]')).toBeVisible()
+    // type=email validation stops the submit, so no success message and the field is flagged invalid
+    expect(await input.evaluate((el: HTMLInputElement) => el.validity.valid)).toBe(false)
+    await expect(page.locator('[data-testid="newsletter-success"]')).toHaveCount(0)
   })
 
-  test('hero floating image has animate-float class', async ({ page }) => {
+  test('hero 3D tile controls: next / pause', async ({ page }) => {
     await page.goto(BASE)
-    const heroImage = page.locator('[data-testid="hero-floating-image"]')
-    await expect(heroImage).toHaveClass(/animate-float/)
+    await page.getByRole('button', { name: 'Next instrument' }).click()
+    await page.getByRole('button', { name: /Pause slideshow/ }).click()
+    await expect(page.getByRole('button', { name: /Play slideshow/ })).toBeVisible()
   })
 })
 
@@ -201,15 +201,9 @@ test.describe('Product page', () => {
     await expect(page).toHaveURL(/\/product\//)
   })
 
-  test('renders name, price, add-to-cart', async ({ page }) => {
+  test('renders name and image', async ({ page }) => {
     await expect(page.locator('[data-testid="product-name"]')).toBeVisible()
-    await expect(page.locator('[data-testid="product-price"]').first()).toBeVisible()
-    await expect(page.locator('[data-testid="add-to-cart"]').first()).toBeVisible()
-  })
-
-  test('add to cart opens drawer', async ({ page }) => {
-    await page.locator('[data-testid="add-to-cart"]').first().click()
-    await expect(page.locator('[data-testid="cart-drawer"]')).toBeVisible()
+    await expect(page.locator('[data-testid="product-image"]').first()).toBeVisible()
   })
 
   test('wishlist button toggles (aria-pressed changes)', async ({ page }) => {
@@ -228,15 +222,13 @@ test.describe('Product page', () => {
     }
   })
 
-  test('zoom modal opens on image click', async ({ page }) => {
-    const img = page.locator('[data-testid="product-image"]').first()
-    if (await img.isVisible()) {
-      await img.click()
-      await expect(page.locator('[data-testid="zoom-modal"]')).toBeVisible()
-      // ESC closes it
-      await page.keyboard.press('Escape')
-      await expect(page.locator('[data-testid="zoom-modal"]')).not.toBeVisible()
-    }
+  test('zoom modal opens and Escape closes it', async ({ page }) => {
+    const zoom = page.getByRole('button', { name: 'Zoom image' })
+    test.skip(await zoom.count() === 0, 'product uses the 3D viewer, no zoom')
+    await zoom.click()
+    await expect(page.locator('[data-testid="zoom-modal"]')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.locator('[data-testid="zoom-modal"]')).not.toBeVisible()
   })
 })
 
@@ -288,98 +280,20 @@ test.describe('Cart drawer', () => {
 })
 
 // =============================================================
-// 7 — CHECKOUT (full Stripe flow)
+// 7 — CHECKOUT (/checkout is an RFQ landing page; COD / bank transfer
+//     payment step is covered by __tests__/components/PaymentStep.test.tsx)
 // =============================================================
-test.describe('Checkout', () => {
-  test.beforeEach(async ({ page }) => {
-    await addFirstProductToCart(page)
-    await page.locator('[data-testid="checkout-btn"]').click()
-    await expect(page).toHaveURL(/\/checkout/)
+test.describe('Checkout (RFQ)', () => {
+  test('shows RFQ-only message with quote and shop links', async ({ page }) => {
+    await page.goto(`${BASE}/checkout`)
+    await expect(page.getByRole('heading', { name: 'Direct Inquiries & RFQ Only' })).toBeVisible()
+    await expect(page.getByRole('link', { name: /Request Bulk Quote/i })).toHaveAttribute('href', '/quote')
+    await expect(page.getByRole('link', { name: /Browse Instruments/i })).toHaveAttribute('href', '/shop')
   })
 
-  test('step indicator is visible', async ({ page }) => {
-    await expect(page.locator('[data-testid="step-indicator"]')).toBeVisible()
-  })
-
-  test('step 1 validates empty form', async ({ page }) => {
-    await page.locator('[data-testid="continue-to-payment"]').click()
-    await expect(page.locator('[data-testid="shipping-firstname-error"]')).toBeVisible()
-    await expect(page.locator('[data-testid="shipping-email-error"]')).toBeVisible()
-  })
-
-  test('step 1 → step 2 with valid data', async ({ page }) => {
-    await page.fill('[data-testid="shipping-firstname"]', 'Dr.')
-    await page.fill('[data-testid="shipping-lastname"]',  'Ahmad Khan')
-    await page.fill('[data-testid="shipping-email"]',   'ahmad@hospital.pk')
-    await page.fill('[data-testid="shipping-phone"]',   '+923001234567')
-    await page.fill('[data-testid="shipping-address1"]', '123 Medical Street')
-    await page.fill('[data-testid="shipping-city"]',    'Lahore')
-    await page.selectOption('[data-testid="shipping-country"]', 'PK')
-    await page.locator('[data-testid="continue-to-payment"]').click()
-    await expect(page.locator('[data-testid="payment-form"]')).toBeVisible({ timeout: 8000 })
-  })
-
-  test('full checkout with Stripe 4242 card → SM-XXXXXXXX order number', async ({ page }) => {
-    // step 1
-    await page.fill('[data-testid="shipping-firstname"]', 'Dr.')
-    await page.fill('[data-testid="shipping-lastname"]',  'Ahmad Khan')
-    await page.fill('[data-testid="shipping-email"]',   'ahmad@hospital.pk')
-    await page.fill('[data-testid="shipping-phone"]',   '+923001234567')
-    await page.fill('[data-testid="shipping-address1"]', '123 Medical Street')
-    await page.fill('[data-testid="shipping-city"]',    'Lahore')
-    await page.selectOption('[data-testid="shipping-country"]', 'PK')
-    await page.locator('[data-testid="continue-to-payment"]').click()
-
-    // step 2 — Stripe
-    if (process.env.E2E_MOCK === 'true') {
-      await page.fill('[data-testid="mock-card-number"]', '4242424242424242')
-      await page.fill('[data-testid="mock-expiry"]', '12/29')
-      await page.fill('[data-testid="mock-cvc"]', '123')
-    } else {
-      await page.waitForSelector('iframe[title*="card"], iframe[name*="stripe"]', { timeout: 10000 })
-      const frame = page.frameLocator('iframe[title*="card"], iframe[name*="stripe"]').first()
-      await frame.getByPlaceholder('Card number').fill('4242424242424242')
-      await frame.getByPlaceholder('MM / YY').fill('12/29')
-      await frame.getByPlaceholder('CVC').fill('123')
-    }
-    await page.locator('[data-testid="pay-btn"]').click()
-
-    // step 3 — confirm
-    await expect(page.locator('[data-testid="order-number"]')).toBeVisible({ timeout: 20000 })
-    const num = await page.locator('[data-testid="order-number"]').textContent()
-    // C-4 fix: format must be SM-[A-F0-9]{8} not time-based
-    expect(num).toMatch(/SM-[A-F0-9]{8}/)
-  })
-
-  test('M-3: sessionStorage is cleared after order completion', async ({ page }) => {
-    // complete checkout
-    await page.fill('[data-testid="shipping-firstname"]', 'Test')
-    await page.fill('[data-testid="shipping-lastname"]',  'User')
-    await page.fill('[data-testid="shipping-email"]',   'test@test.com')
-    await page.fill('[data-testid="shipping-phone"]',   '+923001234567')
-    await page.fill('[data-testid="shipping-address1"]', '123 St')
-    await page.fill('[data-testid="shipping-city"]',    'Lahore')
-    await page.selectOption('[data-testid="shipping-country"]', 'PK')
-    await page.locator('[data-testid="continue-to-payment"]').click()
-
-    // step 2
-    if (process.env.E2E_MOCK === 'true') {
-      await page.fill('[data-testid="mock-card-number"]', '4242424242424242')
-      await page.fill('[data-testid="mock-expiry"]', '12/29')
-      await page.fill('[data-testid="mock-cvc"]', '123')
-    } else {
-      await page.waitForSelector('iframe[title*="card"], iframe[name*="stripe"]', { timeout: 10000 })
-      const frame = page.frameLocator('iframe[title*="card"], iframe[name*="stripe"]').first()
-      await frame.getByPlaceholder('Card number').fill('4242424242424242')
-      await frame.getByPlaceholder('MM / YY').fill('12/29')
-      await frame.getByPlaceholder('CVC').fill('123')
-    }
-    await page.locator('[data-testid="pay-btn"]').click()
-    await page.locator('[data-testid="order-number"]').waitFor({ timeout: 20000 })
-
-    // M-3: PII must be cleared from sessionStorage on confirmation
-    const pii = await page.evaluate(() => sessionStorage.getItem('surgimart-checkout-shipping'))
-    expect(pii).toBeNull()
+  test('auto-redirects to /quote', async ({ page }) => {
+    await page.goto(`${BASE}/checkout`)
+    await expect(page).toHaveURL(/\/quote/, { timeout: 8000 })
   })
 })
 
@@ -450,12 +364,14 @@ test.describe('Authentication', () => {
 test.describe('Forms', () => {
   test('search autocomplete shows results (M-13 fix check)', async ({ page }) => {
     await page.goto(BASE)
+    await page.getByRole('button', { name: 'Search products' }).first().click()
     await page.fill('[data-testid="search-input"]', 'Scalpel')
     await expect(page.locator('[data-testid="search-result"]').first()).toBeVisible({ timeout: 10000 })
   })
 
   test('search narrows results', async ({ page }) => {
     await page.goto(BASE)
+    await page.getByRole('button', { name: 'Search products' }).first().click()
     await page.fill('[data-testid="search-input"]', 'Scalpel')
     await page.waitForSelector('[data-testid="search-result"]', { timeout: 10000 })
     await page.keyboard.press('Enter')
@@ -471,6 +387,7 @@ test.describe('Forms', () => {
     await page.goto(`${BASE}/contact`)
     await page.fill('[data-testid="contact-name"]',    'Dr. Test')
     await page.fill('[data-testid="contact-email"]',   'test@hospital.com')
+    await page.fill('[data-testid="contact-subject"]', 'Custom Quotation')
     await page.fill('[data-testid="contact-message"]', 'Need pricing for surgical instruments.')
     await page.locator('[data-testid="contact-submit"]').click()
     await expect(page.locator('[data-testid="contact-success"]')).toBeVisible({ timeout: 5000 })
@@ -479,19 +396,20 @@ test.describe('Forms', () => {
   test('wholesale: empty submit shows required errors', async ({ page }) => {
     await page.goto(`${BASE}/wholesale`)
     await page.locator('[data-testid="wholesale-submit"]').click()
-    await expect(page.locator('[data-testid="wholesale-business-error"]')).toBeVisible()
+    await expect(page.locator('[data-testid="wholesale-firstname-error"]')).toBeVisible()
   })
 
   test('wholesale: valid submit shows success', async ({ page }) => {
     await page.goto(`${BASE}/wholesale`)
-    await page.fill('[data-testid="wholesale-business"]', 'City Hospital')
-    await page.fill('[data-testid="wholesale-contact"]',  'Dr. Ahmad')
-    await page.fill('[data-testid="wholesale-email"]',    'e2e-ws@hospital.pk')
-    await page.fill('[data-testid="wholesale-phone"]',    '+923001234567')
-    await page.fill('[data-testid="wholesale-country"]',  'Pakistan')
-    await page.fill('[data-testid="wholesale-volume"]',   '100000')
+    await page.fill('[data-testid="wholesale-firstname"]', 'Ahmad')
+    await page.fill('[data-testid="wholesale-lastname"]',  'Khan')
+    await page.fill('[data-testid="wholesale-email"]',     `e2e-ws-${Date.now()}@hospital.pk`)
+    await page.fill('[data-testid="wholesale-organization"]', 'City Hospital')
+    await page.fill('[data-testid="wholesale-country"]',   'Pakistan')
+    await page.selectOption('[data-testid="wholesale-volume"]', { index: 1 })
+    await page.locator('[data-testid="wholesale-category"]').first().check()
     await page.locator('[data-testid="wholesale-submit"]').click()
-    await expect(page.locator('[data-testid="wholesale-success"]')).toBeVisible({ timeout: 5000 })
+    await expect(page.locator('[data-testid="wholesale-success"]')).toBeVisible({ timeout: 15000 }) // dev cold-compiles the API route
   })
 })
 

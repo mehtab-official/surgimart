@@ -39,12 +39,12 @@ export default async function AdminProductsPage({
             </span>
             <span className='text-xs text-slate-400'>• {total} Total Instruments</span>
           </div>
-          <h2 className='text-2xl font-bold text-white tracking-tight'>Showcase Products</h2>
+          <h2 className='font-[family-name:var(--font-fraunces)] text-2xl font-bold text-white tracking-tight'>Showcase Products</h2>
           <p className='text-slate-400 text-sm'>Manage instrument specifications, showcase status, and export catalog items.</p>
         </div>
         <Link 
           href='/admin/products/new' 
-          className='bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-colors text-sm shadow-lg shadow-amber-500/10'
+          className='bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2.5 rounded-2xl font-bold flex items-center gap-2 transition-colors text-sm shadow-lg shadow-amber-500/10'
         >
           <Plus size={18} />
           Add Instrument
@@ -52,7 +52,7 @@ export default async function AdminProductsPage({
       </div>
 
       {/* Filters/Search */}
-      <div className='bg-[#0a1426] p-4 rounded-2xl border border-slate-800/80 flex flex-wrap gap-4 items-center shadow-md'>
+      <div className='bg-[#0b2239] p-4 rounded-[24px] border border-slate-800/80 flex flex-wrap gap-4 items-center shadow-md'>
         <div className='relative flex-1 min-w-[280px]'>
           <Search className='absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500' size={17} />
           <form method='GET' action='/admin/products'>
@@ -62,7 +62,7 @@ export default async function AdminProductsPage({
               type='text' 
               placeholder='Search by instrument name or SKU...' 
               defaultValue={query}
-              className='w-full pl-10 pr-4 py-2 bg-slate-900/80 text-white placeholder:text-slate-500 rounded-xl border border-slate-800 focus:outline-none focus:border-amber-400 text-sm'
+              className='w-full pl-10 pr-4 py-2 bg-slate-900/80 text-white placeholder:text-slate-500 rounded-2xl border border-slate-800 focus:outline-none focus:border-amber-400 text-sm'
             />
           </form>
         </div>
@@ -72,14 +72,14 @@ export default async function AdminProductsPage({
         <Link 
           href='/shop' 
           target='_blank'
-          className='text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900/60 border border-slate-800'
+          className='text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-1.5 px-3 py-2 rounded-full bg-slate-900/60 border border-slate-800'
         >
           <ExternalLink size={14} />
           View Live Showcase
         </Link>
       </div>
 
-      <div className='bg-[#0a1426] rounded-2xl border border-slate-800/80 shadow-md overflow-hidden'>
+      <div className='bg-[#0b2239] rounded-[24px] border border-slate-800/80 shadow-md overflow-hidden'>
         <div className='overflow-x-auto'>
           <table className='w-full text-left text-xs'>
             <thead className='bg-slate-900/70 text-slate-400 font-bold uppercase tracking-wider text-[10px]'>
@@ -97,7 +97,7 @@ export default async function AdminProductsPage({
                 <tr key={product.id} className='hover:bg-slate-800/30 transition-colors'>
                   <td className='px-6 py-4'>
                     <div className='flex items-center gap-3.5'>
-                      <div className='w-12 h-12 rounded-xl bg-slate-900 overflow-hidden relative border border-slate-800 shrink-0 p-1 flex items-center justify-center'>
+                      <div className='w-12 h-12 rounded-2xl bg-slate-900 overflow-hidden relative border border-slate-800 shrink-0 p-1 flex items-center justify-center'>
                         {product.images && product.images[0] ? (
                           isVideoUrl(product.images[0]) ? (
                             <div className='w-full h-full flex flex-col items-center justify-center text-amber-400'>
@@ -177,7 +177,7 @@ export default async function AdminProductsPage({
             <div className='flex items-center gap-2'>
               <Link 
                 href={`/admin/products?page=${page - 1}${query ? `&q=${encodeURIComponent(query)}` : ''}${category ? `&category=${encodeURIComponent(category)}` : ''}`}
-                className={`px-3.5 py-1.5 rounded-lg border border-slate-800 text-slate-300 transition-colors ${
+                className={`px-3.5 py-1.5 rounded-xl border border-slate-800 text-slate-300 transition-colors ${
                   page <= 1 ? 'pointer-events-none opacity-40' : 'hover:bg-slate-800 hover:text-white'
                 }`}
               >
@@ -185,7 +185,7 @@ export default async function AdminProductsPage({
               </Link>
               <Link 
                 href={`/admin/products?page=${page + 1}${query ? `&q=${encodeURIComponent(query)}` : ''}${category ? `&category=${encodeURIComponent(category)}` : ''}`}
-                className={`px-3.5 py-1.5 rounded-lg border border-slate-800 text-slate-300 transition-colors ${
+                className={`px-3.5 py-1.5 rounded-xl border border-slate-800 text-slate-300 transition-colors ${
                   page >= totalPages ? 'pointer-events-none opacity-40' : 'hover:bg-slate-800 hover:text-white'
                 }`}
               >

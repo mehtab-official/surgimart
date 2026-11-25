@@ -10,11 +10,11 @@ export default function NewProductPage() {
       </Link>
 
       <div>
-        <h2 className='text-2xl font-bold text-white tracking-tight'>Add New Instrument</h2>
+        <h2 className='font-[family-name:var(--font-fraunces)] text-2xl font-bold text-white tracking-tight'>Add New Instrument</h2>
         <p className='text-slate-400 text-sm'>Create a new surgical instrument listing for the export showcase catalog.</p>
       </div>
 
-      <div className='bg-[#0a1426] p-6 rounded-2xl border border-slate-800/80 shadow-md text-slate-200'>
+      <div className='bg-[#0b2239] p-6 rounded-[24px] border border-slate-800/80 shadow-md text-slate-200'>
         <ProductForm />
       </div>
     </div>

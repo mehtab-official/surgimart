@@ -10,16 +10,17 @@ import {
 
 export function Footer() {
   return (
-    <footer className='bg-slate-950 text-slate-300 border-t border-slate-800 text-xs'>
+    <footer className='bg-mist px-3 sm:px-6 pb-3 pt-6 text-xs'>
+     <div className='bg-slate-950 text-slate-300 rounded-[28px] overflow-hidden max-w-[90rem] mx-auto'>
       
       {/* ── TOP PRE-FOOTER INQUIRY BANNER ── */}
-      <div className='bg-gradient-to-r from-blue-900 via-blue-950 to-slate-900 py-10 border-b border-slate-800/80'>
+      <div className='bg-gradient-to-r from-clinical via-navy-800 to-navy py-10 border-b border-slate-800/80'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left'>
           <div>
-            <span className='inline-block px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold uppercase tracking-wider mb-2 border border-blue-400/30'>
+            <span className='inline-block px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider mb-2 border border-blue-400/30'>
               Direct Sialkot Export Desk
             </span>
-            <h3 className='text-2xl sm:text-3xl font-extrabold text-white tracking-tight'>
+            <h3 className='font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-bold text-white tracking-tight'>
               Looking for Bulk Surgical Procurement or OEM Sets?
             </h3>
             <p className='text-xs sm:text-sm text-slate-300 mt-1 max-w-xl'>
@@ -30,7 +31,7 @@ export function Footer() {
           <div className='flex flex-wrap items-center justify-center gap-3 lg:shrink-0'>
             <Link
               href='/quote'
-              className='bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-3 px-6 rounded-xl shadow-lg transition-all'
+              className='bg-accent hover:bg-accent-dark text-white font-bold text-xs py-3 px-6 rounded-full shadow-lg transition-all'
             >
               Request a Quote (RFQ)
             </Link>
@@ -38,7 +39,7 @@ export function Footer() {
               href='https://pk.linkedin.com/in/submed-ortho-47439a425'
               target='_blank'
               rel='noopener noreferrer'
-              className='bg-[#0A66C2] hover:bg-[#084e96] text-white font-bold text-xs py-3 px-5 rounded-xl transition-all flex items-center gap-1.5 shadow-md'
+              className='bg-[#0A66C2] hover:bg-[#084e96] text-white font-bold text-xs py-3 px-5 rounded-full transition-all flex items-center gap-1.5 shadow-md'
             >
               <svg className='w-3.5 h-3.5 fill-current' viewBox='0 0 24 24'>
                 <path d='M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z' />
@@ -49,14 +50,14 @@ export function Footer() {
               href='https://www.instagram.com/submedortho'
               target='_blank'
               rel='noopener noreferrer'
-              className='bg-gradient-to-r from-purple-600 via-rose-500 to-amber-500 hover:opacity-90 text-white font-bold text-xs py-3 px-5 rounded-xl transition-all flex items-center gap-1.5 shadow-md'
+              className='bg-gradient-to-r from-purple-600 via-rose-500 to-amber-500 hover:opacity-90 text-white font-bold text-xs py-3 px-5 rounded-full transition-all flex items-center gap-1.5 shadow-md'
             >
               <Instagram size={14} />
               <span>Instagram</span>
             </a>
             <Link
               href='/catalogue'
-              className='bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs py-3 px-5 rounded-xl transition-all flex items-center gap-1.5'
+              className='bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs py-3 px-5 rounded-full transition-all flex items-center gap-1.5'
             >
               <Download size={13} />
               <span>Download PDF</span>
@@ -81,13 +82,13 @@ export function Footer() {
                 <span className='block text-lg font-bold text-white leading-none'>
                   SubMed<span className='text-blue-500'>Ortho</span>
                 </span>
-                <span className='block text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-0.5'>
+                <span className='block text-xs font-semibold text-slate-400 uppercase tracking-wider mt-0.5'>
                   Surgical & Orthopedic Export
                 </span>
               </div>
             </Link>
 
-            <p className='text-slate-400 text-xs leading-relaxed max-w-sm'>
+            <p className='text-slate-400 text-sm leading-relaxed max-w-sm'>
               SubMedOrtho has over 15 years of experience in manufacturing and exporting precision surgical, orthopedic, and ENT instruments from Sialkot, Pakistan. Committed to ISO 9001:2015 & ISO 13485:2016 quality standards.
             </p>
 
@@ -146,7 +147,7 @@ export function Footer() {
               <li><Link href='/shop?cat=veterinary' className='hover:text-white transition-colors'>Veterinary Bone Plates & Kits</Link></li>
               <li><Link href='/shop?cat=neuro-spinal' className='hover:text-white transition-colors'>Neuro & Spine Instruments</Link></li>
               <li><Link href='/shop?cat=implants' className='hover:text-white transition-colors'>Locking Plates & Screws</Link></li>
-              <li><Link href='/catalogue' className='hover:text-white text-blue-400 font-semibold transition-colors'>Download 2026 Catalogue</Link></li>
+              <li><Link href='/catalogue' className='hover:text-white text-blue-400 font-semibold transition-colors'>Browse Catalogues</Link></li>
             </ul>
           </div>
 
@@ -184,34 +185,10 @@ export function Footer() {
       </div>
 
       {/* ── COPYRIGHT & CREATOR BAR ── */}
-      <div className='border-t border-slate-900 bg-slate-950/90 py-6 text-slate-500 text-[11px]'>
+      <div className='border-t border-slate-900 bg-slate-950/90 py-6 text-slate-500 text-xs'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4'>
           <div>
             © {new Date().getFullYear()} SubMedOrtho (www.submedortho.com). All rights reserved. Sialkot, Pakistan.
-          </div>
-
-          {/* Aesthetic Creator Trademark */}
-          <div className='flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 border border-slate-800/80 shadow-inner backdrop-blur-sm group hover:border-blue-500/40 transition-all duration-300'>
-            <span className='inline-block w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse' />
-            <span className='text-slate-400 font-medium tracking-wide'>
-              Crafted with precision by{' '}
-              <span className='font-semibold text-slate-200 group-hover:text-blue-400 transition-colors'>
-                Ali Hassan
-              </span>
-            </span>
-            <span className='text-slate-600'>•</span>
-            <a
-              href='https://www.linkedin.com/in/ali-hassan-206392317'
-              target='_blank'
-              rel='noopener noreferrer'
-              aria-label='Ali Hassan LinkedIn Profile'
-              className='inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 font-semibold transition-colors'
-            >
-              <svg className='w-3 h-3 fill-current' viewBox='0 0 24 24'>
-                <path d='M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z' />
-              </svg>
-              <span>Connect</span>
-            </a>
           </div>
 
           <div className='flex items-center gap-4 text-slate-400'>
@@ -224,6 +201,7 @@ export function Footer() {
         </div>
       </div>
 
+     </div>
     </footer>
   )
 }

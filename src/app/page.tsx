@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
-import { HeroSwitch } from '@/components/homepage/HeroVariants'
+import { BentoHome } from '@/components/homepage/BentoHome'
 import { FeaturedProducts } from '@/components/homepage/FeaturedProducts'
 import { QualitySequence } from '@/components/homepage/QualitySequence'
 import { EventsSection } from '@/components/homepage/EventsSection'
 import { Testimonials } from '@/components/homepage/Testimonials'
 import { NewsletterSection } from '@/components/homepage/NewsletterSection'
-import { CategoriesGrid } from '@/components/homepage/CategoriesGrid'
 
 export const revalidate = 60
 
@@ -18,14 +17,11 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className='home-sections'>
-      {/* 1. Hero Section (Precision Surgical Instruments Banner & RFQ CTAs) */}
-      <HeroSwitch />
+      {/* 1. Bento: headline, 3D tile, categories, certification, RFQ steps */}
+      <BentoHome />
 
       {/* 2. Featured Hot Selling Products & 360 Video Boxes */}
       <FeaturedProducts />
-
-      {/* 3. Primary Export Categories Showcase */}
-      <CategoriesGrid />
 
       {/* 4. Quality Management as the Finishing Touch (5-Step CAD to Cleaning Process) */}
       <QualitySequence />

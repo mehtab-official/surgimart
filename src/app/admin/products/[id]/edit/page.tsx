@@ -43,11 +43,11 @@ export default async function EditProductPage({
       </Link>
 
       <div>
-        <h2 className='text-2xl font-bold text-white tracking-tight'>Edit Instrument Specification</h2>
+        <h2 className='font-[family-name:var(--font-fraunces)] text-2xl font-bold text-white tracking-tight'>Edit Instrument Specification</h2>
         <p className='text-slate-400 text-sm'>Update specifications for {product.name}.</p>
       </div>
 
-      <div className='bg-[#0a1426] p-6 rounded-2xl border border-slate-800/80 shadow-md text-slate-200'>
+      <div className='bg-[#0b2239] p-6 rounded-[24px] border border-slate-800/80 shadow-md text-slate-200'>
         <ProductForm initialData={product} productId={product.id} />
       </div>
     </div>

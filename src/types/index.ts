@@ -33,9 +33,11 @@ export interface Product {
   name: string
   slug: string
   description?: string | null
+  details?: string | null
   price: number
   comparePrice?: number | null
   images: string[]
+  model3d?: string | null
   category: string
   subCategory?: string | null
   inStock: boolean
@@ -296,7 +298,7 @@ export const DEFAULT_FEATURED_PRODUCTS: FeaturedProductItem[] = [
     category: 'General Surgery',
     description: 'Precision box-joint locking mechanism with fine serrated jaws for atraumatic vessel occlusion. German AISI 410 grade.',
     tag: 'Hot Selling',
-    image: '/images/products-hero-1.jpg',
+    image: '/images/featured/artery-forceps.jpg',
     videoUrl: '',
     specs: ['Available straight & curved', 'Sizes: 12.5cm – 20cm', 'Autoclave resistant']
   },
@@ -306,7 +308,7 @@ export const DEFAULT_FEATURED_PRODUCTS: FeaturedProductItem[] = [
     category: 'Orthopaedics',
     description: 'Engineered compound action for maximum cutting force with minimal surgeon hand fatigue during bone re-sectioning.',
     tag: 'Export Bestseller',
-    image: '/images/products-hero-2.jpg',
+    image: '/images/featured/bone-rongeurs.jpg',
     videoUrl: '',
     specs: ['Compound double action', 'Titanium coated jaws', 'Curved & straight tips']
   },
@@ -316,7 +318,7 @@ export const DEFAULT_FEATURED_PRODUCTS: FeaturedProductItem[] = [
     category: 'Implants & Fixation',
     description: 'Anatomically contoured locking compression plates with combi-holes for variable angle locking screws in trauma surgery.',
     tag: 'High Demand',
-    image: '/images/products-hero-2.jpg',
+    image: '/images/featured/locking-plates.jpg',
     videoUrl: '',
     specs: ['Pure Titanium & 316L VM', 'Low-profile design', 'Anatomical pre-contour']
   },
@@ -326,7 +328,7 @@ export const DEFAULT_FEATURED_PRODUCTS: FeaturedProductItem[] = [
     category: 'General & Neuro',
     description: 'Adjustable multi-blade surgical retractors designed for clean, unobstructed surgical field exposure.',
     tag: 'Hospital Choice',
-    image: '/images/products-hero-1.jpg',
+    image: '/images/featured/retractors.jpg',
     videoUrl: '',
     specs: ['Interchangeable blades', 'Ratchet locking lock', 'Matte satin anti-glare finish']
   }

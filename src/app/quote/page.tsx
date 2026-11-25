@@ -1,21 +1,18 @@
 'use client'
-import Image from 'next/image'
 
 import { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { 
-  Send, 
-  CheckCircle2, 
-  FileText, 
-  Phone, 
-  Mail, 
-  MapPin,
-  Instagram 
+import {
+  Send, CheckCircle2, Phone, Mail, MapPin, Instagram, Clock, ShieldCheck,
+  Globe2, PackageOpen, Minus, Plus, Trash2, ArrowRight,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
+import { useCartStore } from '@/store'
+import { useHasMounted } from '@/hooks/useHasMounted'
 
 const quoteSchema = z.object({
   fullName: z.string().min(2, 'Name is required'),
@@ -24,59 +21,90 @@ const quoteSchema = z.object({
   country: z.string().min(2, 'Country is required'),
   orderType: z.enum(['Standard Wholesale', 'Custom OEM / Private Label', 'Hospital Tender', 'Sample Order']),
   volumeTier: z.string().min(1, 'Please select estimated volume'),
-  productCategories: z.array(z.string()).min(1, 'Select at least one product category'),
+  productCategories: z.array(z.string()),
 })
 
 type QuoteFormData = z.infer<typeof quoteSchema>
 
 const CATEGORIES_LIST = [
-  'General Surgery (Forceps, Clamps, Scissors, Retractors)',
-  'Orthopedic Instruments & Implants (Bone Rongeurs, Cutters, Bone Holding)',
-  'Implants & Locking Plates (Distal Radius, LCP, Cortical Screws)',
-  'ENT Specialty Instruments (Hartmann Forceps, Suction Tubes, Specula)',
-  'Dental Surgery Instruments (Extraction Forceps, Root Elevators, Scalers)',
-  'Neuro & Spinal Surgery (Micro Forceps, Elevators, Retractors)',
-  'Veterinary Surgical & Implants (Bone Plates, Veterinary Kits)',
-  'Custom OEM Set / Bespoke Blueprints'
+  'General Surgery',
+  'Orthopedic Instruments',
+  'Implants & Locking Plates',
+  'ENT Instruments',
+  'Dental Surgery',
+  'Neuro & Spinal',
+  'Veterinary',
+  'Custom OEM Set',
+]
+
+const ORDER_TYPES: QuoteFormData['orderType'][] = [
+  'Standard Wholesale', 'Custom OEM / Private Label', 'Hospital Tender', 'Sample Order',
 ]
 
 const VOLUME_TIERS = [
   'Sample / Trial Order (1–10 units)',
   'Small Wholesale (10–50 units)',
   'Commercial Distributor (50–200 units)',
-  'Bulk Hospital Tender (200+ units)'
+  'Bulk Hospital Tender (200+ units)',
 ]
+
+const input =
+  'w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm min-h-[46px] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow'
+
+function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <label className='block text-xs font-bold text-slate-700 mb-1.5'>{label}</label>
+      {children}
+      {error && <p className='text-[11px] text-red-500 mt-1'>{error}</p>}
+    </div>
+  )
+}
+
+function Step({ n, title, hint, children }: { n: number; title: string; hint: string; children: React.ReactNode }) {
+  return (
+    <section className='bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8'>
+      <div className='flex items-start gap-4 mb-6'>
+        <span className='w-9 h-9 shrink-0 rounded-full bg-accent text-white text-sm font-bold flex items-center justify-center'>{n}</span>
+        <div>
+          <h2 className='text-lg font-bold text-slate-900 leading-tight'>{title}</h2>
+          <p className='text-xs text-slate-500 mt-0.5'>{hint}</p>
+        </div>
+      </div>
+      {children}
+    </section>
+  )
+}
 
 export default function QuotePage() {
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
-  
-  const { 
-    register, 
-    handleSubmit, 
-    watch, 
-    setValue, 
-    formState: { errors } 
-  } = useForm<QuoteFormData>({
+  const { items: cartItems, updateQty, removeItem, clearCart } = useCartStore()
+  const mounted = useHasMounted()
+  const listed = mounted ? cartItems : []
+
+  const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<QuoteFormData>({
     resolver: zodResolver(quoteSchema),
     defaultValues: {
       orderType: 'Standard Wholesale',
       productCategories: [],
-      volumeTier: 'Commercial Distributor (50–200 units)'
-    }
+      volumeTier: 'Commercial Distributor (50–200 units)',
+    },
   })
 
   const selectedCategories = watch('productCategories') || []
+  const orderType = watch('orderType')
 
   function toggleCategory(cat: string) {
-    if (selectedCategories.includes(cat)) {
-      setValue('productCategories', selectedCategories.filter(c => c !== cat))
-    } else {
-      setValue('productCategories', [...selectedCategories, cat])
-    }
+    setValue('productCategories',
+      selectedCategories.includes(cat) ? selectedCategories.filter(c => c !== cat) : [...selectedCategories, cat])
   }
 
   async function onSubmit(data: QuoteFormData) {
+    if (listed.length === 0 && data.productCategories.length === 0) {
+      toast.error('Add products to your quote list or select a category')
+      return
+    }
     setLoading(true)
     try {
       const res = await fetch('/api/quote', {
@@ -87,14 +115,14 @@ export default function QuotePage() {
           email: data.email,
           company: data.organization,
           country: data.country,
-          items: data.productCategories.join(', '),
+          items: [...listed.map(i => `${i.name} x${i.qty}`), ...data.productCategories].join(', '),
           quantity: data.volumeTier,
-          message: `Order Type: ${data.orderType}`
-        })
+          message: `Order Type: ${data.orderType}`,
+        }),
       })
-
       if (!res.ok) throw new Error('Submission failed')
       setSubmitted(true)
+      clearCart()
       toast.success('Quotation request sent successfully!')
     } catch {
       toast.error('Unable to send quote request. Please try again or email us directly.')
@@ -105,356 +133,191 @@ export default function QuotePage() {
 
   return (
     <div className='min-h-screen bg-slate-50'>
-      
-      {/* ── HERO BANNER WITH BACKGROUND IMAGE ── */}
-      <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
-        {/* Background Image & Adaptive Gradient Overlays - Darkened Text Zone */}
-        <div className='absolute inset-0 z-0'>
-          <Image fill sizes='100vw' priority 
-            src='/images/image2.jpeg' 
-            alt='SubMedOrtho Precision Laparoscopic & Surgical Instruments' 
-            className='w-full h-full object-cover object-right sm:object-center opacity-65 filter brightness-105 contrast-110'
-          />
-          {/* Left Scrim: Solid dark protection behind text side, fading into bright image on right */}
-          <div className='absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/95 via-45% to-slate-950/25' />
-          <div className='absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/50' />
-          <div className='absolute inset-0 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:24px_24px] opacity-15' />
-        </div>
-
-        <div className='max-w-7xl mx-auto px-4 sm:px-6 relative z-10'>
-          <div className='mb-6'>
-            <Link 
-              href='/'
-              className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white text-xs font-semibold backdrop-blur-md border border-white/10 transition-colors'
-            >
-              ← Back to Home
-            </Link>
-          </div>
-
-          <div className='max-w-3xl'>
-            <div className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider mb-6 border border-blue-400/30 backdrop-blur-md'>
-              <FileText size={13} />
-              <span>Direct Manufacturer Pricing & Export Inquiries</span>
-            </div>
-            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6'>
-              Request a <span className='text-blue-400'>Quotation (RFQ)</span>
-            </h1>
-            <p className='text-lg sm:text-xl text-slate-300 font-medium leading-relaxed mb-8'>
-              Get wholesale volume rates, custom OEM laser branding, and freight estimates directly from our factory in Sialkot, Pakistan. Response guaranteed within 24 hours.
-            </p>
-            <div className='flex flex-wrap gap-3 text-xs font-semibold text-slate-200'>
-              <span className='px-3.5 py-2 rounded-xl bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-sm'>Direct Sialkot Factory Rates</span>
-              <span className='px-3.5 py-2 rounded-xl bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-sm'>Free Sample Evaluation</span>
-              <span className='px-3.5 py-2 rounded-xl bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-sm'>Door-to-Door Worldwide Delivery</span>
-              <span className='px-3.5 py-2 rounded-xl bg-amber-500/20 text-amber-300 backdrop-blur-md border border-amber-500/30 font-bold'>ISO 13485 & CE Compliant</span>
-            </div>
+      {/* HERO */}
+      <section className='relative overflow-hidden bg-gradient-to-br from-[rgb(11_37_69)] via-[rgb(19_49_92)] to-[rgb(9_104_114)] text-white'>
+        <div className='absolute inset-0 opacity-[0.12] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:22px_22px]' />
+        <div className='relative max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16'>
+          <Link href='/shop' className='text-xs font-semibold text-slate-300 hover:text-white'>← Continue browsing products</Link>
+          <h1 className='font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-bold tracking-tight mt-4'>
+            Request a Quotation
+          </h1>
+          <p className='mt-3 max-w-2xl text-sm sm:text-base text-slate-200 leading-relaxed'>
+            Wholesale rates, OEM branding and freight estimates straight from our Sialkot factory.
+          </p>
+          <div className='mt-6 flex flex-wrap gap-2 text-xs font-semibold'>
+            {[
+              [Clock, 'Reply within 24 hours'],
+              [ShieldCheck, 'ISO 13485 & CE'],
+              [Globe2, 'Ships worldwide'],
+            ].map(([Icon, text]) => {
+              const I = Icon as typeof Clock
+              return (
+                <span key={text as string} className='inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur'>
+                  <I size={13} /> {text as string}
+                </span>
+              )
+            })}
           </div>
         </div>
       </section>
 
-      {/* ── MAIN CONTENT ── */}
-      <section className='py-16'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6'>
-          
-          <div className='grid grid-cols-1 lg:grid-cols-12 gap-12 items-start'>
-            
-            {/* Left Column: Form */}
-            <div className='lg:col-span-8'>
-              <div className='bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm'>
-                
-                {submitted ? (
-                  <div className='text-center py-16 space-y-4'>
-                    <div className='w-20 h-20 mx-auto rounded-full bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-600'>
-                      <CheckCircle2 size={40} />
-                    </div>
-                    <h2 className='text-2xl sm:text-3xl font-extrabold text-slate-900'>
-                      Quotation Request Received!
-                    </h2>
-                    <p className='text-sm text-slate-600 max-w-md mx-auto leading-relaxed'>
-                      Thank you. Our Sialkot engineering and export sales desk will review your specifications and send a formal commercial proposal within 24 hours.
-                    </p>
-                    <div className='pt-6'>
-                      <button
-                        onClick={() => setSubmitted(false)}
-                        className='bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-6 py-3 rounded-xl transition-colors'
-                      >
-                        Submit Another Inquiry
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit(onSubmit)} className='space-y-8'>
-                    
-                    <div>
-                      <h3 className='text-xl font-bold text-slate-900 mb-1'>
-                        1. Contact & Organization Details
-                      </h3>
-                      <p className='text-xs text-slate-500 mb-6'>
-                        Provide your commercial and shipping contact information.
-                      </p>
-
-                      <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
-                        <div>
-                          <label className='block text-xs font-bold text-slate-700 mb-1.5'>
-                            Full Name *
-                          </label>
-                          <input
-                            {...register('fullName')}
-                            placeholder='Dr. John Smith / Jane Doe'
-                            className='w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20'
-                          />
-                          {errors.fullName && <p className='text-[11px] text-red-500 mt-1'>{errors.fullName.message}</p>}
-                        </div>
-
-                        <div>
-                          <label className='block text-xs font-bold text-slate-700 mb-1.5'>
-                            Business Email *
-                          </label>
-                          <input
-                            type='email'
-                            {...register('email')}
-                            placeholder='procurement@hospital.com'
-                            className='w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20'
-                          />
-                          {errors.email && <p className='text-[11px] text-red-500 mt-1'>{errors.email.message}</p>}
-                        </div>
-
-                        <div>
-                          <label className='block text-xs font-bold text-slate-700 mb-1.5'>
-                            Company / Hospital Name *
-                          </label>
-                          <input
-                            {...register('organization')}
-                            placeholder='Global Medical Supplies Ltd.'
-                            className='w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20'
-                          />
-                          {errors.organization && <p className='text-[11px] text-red-500 mt-1'>{errors.organization.message}</p>}
-                        </div>
-
-                        <div>
-                          <label className='block text-xs font-bold text-slate-700 mb-1.5'>
-                            Destination Country / Region *
-                          </label>
-                          <input
-                            {...register('country')}
-                            placeholder='e.g. United Kingdom, Germany, United States, UAE'
-                            className='w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20'
-                          />
-                          {errors.country && <p className='text-[11px] text-red-500 mt-1'>{errors.country.message}</p>}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className='border-t border-slate-100 pt-8'>
-                      <h3 className='text-xl font-bold text-slate-900 mb-1'>
-                        2. Procurement Requirements
-                      </h3>
-                      <p className='text-xs text-slate-500 mb-6'>
-                        Select order scope and instrument categories needed.
-                      </p>
-
-                      <div className='space-y-4'>
-                        <div>
-                          <label className='block text-xs font-bold text-slate-700 mb-1.5'>
-                            Inquiry Type
-                          </label>
-                          <select
-                            {...register('orderType')}
-                            className='w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium'
-                          >
-                            <option value='Standard Wholesale'>Standard Wholesale Instruments</option>
-                            <option value='Custom OEM / Private Label'>Custom OEM / Laser Marking & Private Label</option>
-                            <option value='Hospital Tender'>Government / Hospital Tender</option>
-                            <option value='Sample Order'>Sample / Quality Evaluation Order</option>
-                          </select>
-                        </div>
-
-                        <div>
-                          <label className='block text-xs font-bold text-slate-700 mb-1.5'>
-                            Estimated Order Volume
-                          </label>
-                          <select
-                            {...register('volumeTier')}
-                            className='w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium'
-                          >
-                            {VOLUME_TIERS.map(tier => (
-                              <option key={tier} value={tier}>{tier}</option>
-                            ))}
-                          </select>
-                        </div>
-
-                        <div>
-                          <label className='block text-xs font-bold text-slate-700 mb-2'>
-                            Select Product Categories *
-                          </label>
-                          <div className='space-y-2'>
-                            {CATEGORIES_LIST.map(cat => {
-                              const isChecked = selectedCategories.includes(cat)
-                              return (
-                                <button
-                                  type='button'
-                                  key={cat}
-                                  onClick={() => toggleCategory(cat)}
-                                  className={`w-full flex items-center justify-between p-3 rounded-xl border text-left text-xs font-semibold transition-all ${
-                                    isChecked
-                                      ? 'bg-blue-50/70 border-blue-500 text-blue-900'
-                                      : 'bg-slate-50 border-slate-200/80 text-slate-700 hover:bg-slate-100'
-                                  }`}
-                                >
-                                  <span>{cat}</span>
-                                  <div className={`w-5 h-5 rounded-md flex items-center justify-center border ${
-                                    isChecked ? 'bg-blue-600 border-blue-600 text-white' : 'border-slate-300'
-                                  }`}>
-                                    {isChecked && <CheckCircle2 size={13} />}
-                                  </div>
-                                </button>
-                              )
-                            })}
-                          </div>
-                          {errors.productCategories && (
-                            <p className='text-[11px] text-red-500 mt-1'>{errors.productCategories.message}</p>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className='pt-4'>
-                      <button
-                        type='submit'
-                        disabled={loading}
-                        className='w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-xs uppercase tracking-wider disabled:opacity-50'
-                      >
-                        <Send size={15} />
-                        <span>{loading ? 'Submitting Request...' : 'Submit Quotation Request'}</span>
-                      </button>
-                    </div>
-
-                  </form>
-                )}
-
+      <div className='max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'>
+        {/* FORM */}
+        <div className='lg:col-span-8'>
+          {submitted ? (
+            <div className='bg-white rounded-3xl border border-slate-200 shadow-sm text-center py-20 px-6 space-y-4'>
+              <div className='w-20 h-20 mx-auto rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600'>
+                <CheckCircle2 size={40} />
+              </div>
+              <h2 className='text-2xl sm:text-3xl font-extrabold text-slate-900'>Quotation request received</h2>
+              <p className='text-sm text-slate-600 max-w-md mx-auto leading-relaxed'>
+                Our export sales desk will review your list and send a formal proposal within 24 hours.
+              </p>
+              <div className='pt-4 flex flex-wrap justify-center gap-3'>
+                <Link href='/shop' className='bg-accent hover:bg-accent-dark text-white text-xs font-bold px-6 py-3 rounded-full transition-colors'>Browse more products</Link>
+                <button onClick={() => setSubmitted(false)} className='bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-6 py-3 rounded-full transition-colors'>Submit another inquiry</button>
               </div>
             </div>
-
-            {/* Right Column: Trust Badges & Sialkot Direct Desk */}
-            <div className='lg:col-span-4 space-y-6'>
-              
-              <div className='bg-slate-900 text-white rounded-3xl p-8 space-y-6 shadow-xl'>
-                <div>
-                  <span className='text-[11px] font-bold uppercase tracking-wider text-blue-400'>
-                    Direct Sialkot Factory Desk
-                  </span>
-                  <h4 className='text-xl font-extrabold text-white mt-1'>
-                    SubMedOrtho Export Office
-                  </h4>
+          ) : (
+            <form id='rfq-form' onSubmit={handleSubmit(onSubmit)} className='space-y-6'>
+              <Step n={1} title='Your details' hint='Who should we send the quotation to?'>
+                <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+                  <Field label='Full name *' error={errors.fullName?.message}>
+                    <input {...register('fullName')} placeholder='Dr. John Smith' autoComplete='name' className={input} />
+                  </Field>
+                  <Field label='Business email *' error={errors.email?.message}>
+                    <input type='email' {...register('email')} placeholder='procurement@hospital.com' autoComplete='email' className={input} />
+                  </Field>
+                  <Field label='Company / hospital *' error={errors.organization?.message}>
+                    <input {...register('organization')} placeholder='Global Medical Supplies Ltd.' autoComplete='organization' className={input} />
+                  </Field>
+                  <Field label='Destination country *' error={errors.country?.message}>
+                    <input {...register('country')} placeholder='e.g. United Kingdom' autoComplete='country-name' className={input} />
+                  </Field>
                 </div>
+              </Step>
 
-                <div className='space-y-4 text-xs text-slate-300'>
-                  <div className='flex items-start gap-3'>
-                    <Phone size={15} className='text-blue-400 shrink-0 mt-0.5' />
-                    <div>
-                      <div className='font-bold text-white'>Phone / WhatsApp</div>
-                      <a href='tel:+923406218274' className='hover:text-blue-400'>+92 340-6218274</a>
+              <Step n={2} title='What do you need?' hint='Choose the order type, volume and products.'>
+                <div className='space-y-6'>
+                  <div>
+                    <span className='block text-xs font-bold text-slate-700 mb-2'>Inquiry type</span>
+                    <div className='grid grid-cols-2 gap-2'>
+                      {ORDER_TYPES.map(t => (
+                        <button
+                          type='button' key={t} onClick={() => setValue('orderType', t)}
+                          className={`px-3 py-3 rounded-xl border text-xs font-semibold text-left transition-colors ${
+                            orderType === t ? 'border-accent bg-accent/5 text-accent-dark ring-1 ring-accent' : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+                          }`}
+                        >{t}</button>
+                      ))}
                     </div>
                   </div>
 
-                  <div className='flex items-start gap-3'>
-                    <Mail size={15} className='text-blue-400 shrink-0 mt-0.5' />
-                    <div>
-                      <div className='font-bold text-white'>Export Inquiries Email</div>
-                      <a href='mailto:sales@submedortho.com' className='hover:text-blue-400'>sales@submedortho.com</a>
-                    </div>
-                  </div>
+                  <Field label='Estimated order volume' error={errors.volumeTier?.message}>
+                    <select {...register('volumeTier')} className={input}>
+                      {VOLUME_TIERS.map(t => <option key={t} value={t}>{t}</option>)}
+                    </select>
+                  </Field>
 
-                  <div className='flex items-start gap-3'>
-                    <div className='w-4 h-4 rounded-full bg-[#0A66C2] flex items-center justify-center text-white shrink-0 mt-0.5'>
-                      <svg className='w-2.5 h-2.5 fill-current' viewBox='0 0 24 24'>
-                        <path d='M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z' />
-                      </svg>
-                    </div>
-                    <div>
-                      <div className='font-bold text-white'>Official LinkedIn</div>
-                      <a 
-                        href='https://pk.linkedin.com/in/submed-ortho-47439a425' 
-                        target='_blank' 
-                        rel='noopener noreferrer' 
-                        className='text-sky-400 hover:underline font-semibold'
-                      >
-                        Submed Ortho (Verified B2B)
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className='flex items-start gap-3'>
-                    <Instagram size={15} className='text-rose-400 shrink-0 mt-0.5' />
-                    <div>
-                      <div className='font-bold text-white'>Instagram Account</div>
-                      <a 
-                        href='https://www.instagram.com/submedortho' 
-                        target='_blank' 
-                        rel='noopener noreferrer' 
-                        className='text-rose-400 hover:underline font-semibold'
-                      >
-                        @submedortho
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className='flex items-start gap-3'>
-                    <MapPin size={15} className='text-rose-400 shrink-0 mt-0.5' />
-                    <div>
-                      <div className='font-bold text-white'>Manufacturing Hub</div>
-                      <div>Sialkot, Punjab, Pakistan</div>
+                  <div>
+                    <span className='block text-xs font-bold text-slate-700 mb-2'>
+                      Product categories {listed.length > 0 ? '(optional)' : '*'}
+                    </span>
+                    <div className='flex flex-wrap gap-2'>
+                      {CATEGORIES_LIST.map(cat => {
+                        const on = selectedCategories.includes(cat)
+                        return (
+                          <button
+                            type='button' key={cat} onClick={() => toggleCategory(cat)} aria-pressed={on}
+                            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs font-semibold transition-colors ${
+                              on ? 'bg-accent border-accent text-white' : 'bg-white border-slate-300 text-slate-700 hover:border-accent'
+                            }`}
+                          >
+                            {on && <CheckCircle2 size={13} />}{cat}
+                          </button>
+                        )
+                      })}
                     </div>
                   </div>
                 </div>
+              </Step>
 
-                <div className='pt-2 space-y-2.5'>
-                  <a
-                    href='https://pk.linkedin.com/in/submed-ortho-47439a425'
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='flex items-center justify-center gap-2 w-full bg-[#0A66C2] hover:bg-[#084e96] text-white font-bold text-xs py-3 rounded-xl transition-all shadow-md text-center'
-                  >
-                    <svg className='w-4 h-4 fill-current' viewBox='0 0 24 24'>
-                      <path d='M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z' />
-                    </svg>
-                    <span>Connect on LinkedIn</span>
-                  </a>
+              <button
+                type='submit' disabled={loading}
+                className='lg:hidden w-full bg-accent hover:bg-accent-dark text-white font-bold py-4 rounded-full shadow-lg flex items-center justify-center gap-2 text-sm disabled:opacity-50'
+              >
+                <Send size={15} />{loading ? 'Submitting…' : 'Submit quotation request'}
+              </button>
+            </form>
+          )}
+        </div>
 
-                  <a
-                    href='https://www.instagram.com/submedortho'
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='flex items-center justify-center gap-2 w-full bg-gradient-to-r from-purple-600 via-rose-500 to-amber-500 hover:opacity-95 text-white font-bold text-xs py-3 rounded-xl transition-all shadow-md text-center'
-                  >
-                    <Instagram size={14} />
-                    <span>Follow @submedortho on Instagram</span>
-                  </a>
-                </div>
-
-                <div className='pt-4 border-t border-slate-800 space-y-2 text-[11px] text-slate-400'>
-                  <div className='flex items-center gap-2'>
-                    <CheckCircle2 size={13} className='text-emerald-400' />
-                    <span>ISO 9001:2015 & ISO 13485:2016</span>
-                  </div>
-                  <div className='flex items-center gap-2'>
-                    <CheckCircle2 size={13} className='text-emerald-400' />
-                    <span>Free sample evaluation on volume contracts</span>
-                  </div>
-                  <div className='flex items-center gap-2'>
-                    <CheckCircle2 size={13} className='text-emerald-400' />
-                    <span>Full Certificate of Origin (COO) support</span>
-                  </div>
-                </div>
-              </div>
-
+        {/* SUMMARY SIDEBAR */}
+        <aside className='lg:col-span-4 space-y-6 lg:sticky lg:top-24'>
+          <div className='bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden'>
+            <div className='px-6 py-4 border-b border-slate-100 flex items-center justify-between'>
+              <h3 className='font-bold text-slate-900'>Your quote</h3>
+              <span className='text-xs font-bold text-accent-dark bg-accent/10 rounded-full px-2.5 py-1'>
+                {listed.length} {listed.length === 1 ? 'product' : 'products'}
+              </span>
             </div>
 
+            {listed.length === 0 ? (
+              <div className='px-6 py-10 text-center'>
+                <PackageOpen className='mx-auto text-slate-300' size={36} />
+                <p className='text-sm text-slate-500 mt-3'>No products added yet.</p>
+                <Link href='/shop' className='inline-flex items-center gap-1 mt-3 text-xs font-bold text-accent hover:text-accent-dark'>
+                  Browse the catalogue <ArrowRight size={13} />
+                </Link>
+              </div>
+            ) : (
+              <ul className='divide-y divide-slate-100 max-h-[340px] overflow-y-auto'>
+                {listed.map(i => (
+                  <li key={i.id} className='flex items-center gap-3 px-6 py-3'>
+                    <div className='w-12 h-12 shrink-0 rounded-lg bg-slate-100 overflow-hidden relative'>
+                      <Image src={i.image || '/uploads/products/Forceps.png'} alt='' fill sizes='48px' className='object-contain p-1' />
+                    </div>
+                    <div className='flex-1 min-w-0'>
+                      <Link href={`/product/${i.slug}`} className='block text-xs font-semibold text-slate-800 truncate hover:text-accent-dark'>{i.name}</Link>
+                      <div className='mt-1.5 inline-flex items-center border border-slate-200 rounded-lg'>
+                        <button type='button' aria-label='Decrease quantity' onClick={() => updateQty(i.id, i.qty - 1)} className='p-1.5 hover:bg-slate-100 rounded-l-lg'><Minus size={11} /></button>
+                        <span className='px-2.5 text-xs font-bold min-w-[28px] text-center'>{i.qty}</span>
+                        <button type='button' aria-label='Increase quantity' onClick={() => updateQty(i.id, i.qty + 1)} className='p-1.5 hover:bg-slate-100 rounded-r-lg'><Plus size={11} /></button>
+                      </div>
+                    </div>
+                    <button type='button' aria-label={`Remove ${i.name}`} onClick={() => removeItem(i.id)} className='p-2 text-slate-400 hover:text-red-500'><Trash2 size={15} /></button>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {!submitted && (
+              <div className='hidden lg:block p-6 border-t border-slate-100'>
+                <button
+                  type='submit' form='rfq-form' disabled={loading}
+                  className='w-full bg-accent hover:bg-accent-dark text-white font-bold py-3.5 rounded-full shadow-md flex items-center justify-center gap-2 text-sm disabled:opacity-50 transition-colors'
+                >
+                  <Send size={15} />{loading ? 'Submitting…' : 'Submit quotation request'}
+                </button>
+                <p className='text-[11px] text-slate-500 text-center mt-3'>No payment needed. We reply with pricing within 24 hours.</p>
+              </div>
+            )}
           </div>
 
-        </div>
-      </section>
-
+          <div className='bg-slate-900 text-white rounded-3xl p-6 space-y-4 text-xs'>
+            <h3 className='text-base font-bold'>Prefer to talk?</h3>
+            <a href='tel:+923406218274' className='flex items-center gap-3 text-slate-300 hover:text-white'><Phone size={15} className='text-accent-light' /> +92 340-6218274 (WhatsApp)</a>
+            <a href='mailto:sales@submedortho.com' className='flex items-center gap-3 text-slate-300 hover:text-white'><Mail size={15} className='text-accent-light' /> sales@submedortho.com</a>
+            <a href='https://www.instagram.com/submedortho' target='_blank' rel='noopener noreferrer' className='flex items-center gap-3 text-slate-300 hover:text-white'><Instagram size={15} className='text-accent-light' /> @submedortho</a>
+            <div className='flex items-center gap-3 text-slate-300'><MapPin size={15} className='text-accent-light' /> Sialkot, Punjab, Pakistan</div>
+            <ul className='pt-4 border-t border-slate-800 space-y-2 text-[11px] text-slate-400'>
+              {['ISO 9001:2015 & ISO 13485:2016', 'Free sample evaluation on volume contracts', 'Certificate of Origin (COO) support'].map(t => (
+                <li key={t} className='flex items-center gap-2'><CheckCircle2 size={13} className='text-emerald-400' />{t}</li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
     </div>
   )
 }

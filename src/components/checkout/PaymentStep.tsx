@@ -117,7 +117,7 @@ export function PaymentStep({ onComplete }: Props) {
         disabled={!selected}
         onClick={() => selected && onComplete(selected)}
         data-testid='pay-btn'
-        className='w-full bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors'
+        className='w-full bg-blue-600 text-white font-bold py-3 rounded-full hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors'
       >
         {selected === 'cod' ? 'Place Order (Pay on Delivery)' : selected === 'bank_transfer' ? 'Place Order (Bank Transfer)' : 'Select a Payment Method'}
       </button>

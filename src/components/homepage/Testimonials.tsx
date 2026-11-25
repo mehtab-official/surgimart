@@ -43,29 +43,28 @@ const REVIEWS = [
 
 export function Testimonials() {
   return (
-    <section className='py-20 bg-slate-50 border-b border-slate-200/80'>
+    <section className='py-16 sm:py-20 bg-mist'>
       <div className='max-w-7xl mx-auto px-4 sm:px-6'>
         
         {/* Section Header */}
-        <div className='text-center max-w-3xl mx-auto mb-16 space-y-3'>
-          <div className='inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold uppercase tracking-wider'>
-            <Stethoscope size={13} className='text-blue-600' />
-            <span>Surgeon & Distributor Reviews</span>
-          </div>
-          <h2 className='text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight'>
+        <div className='max-w-3xl mb-10 space-y-3'>
+          <p className='flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-accent'>
+            <Stethoscope size={13} /> Surgeon &amp; distributor reviews
+          </p>
+          <h2 className='font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl lg:text-5xl font-bold text-navy tracking-tight'>
             Trusted by Surgeons & Medical Procurement Teams Worldwide
           </h2>
-          <p className='text-slate-600 text-sm max-w-xl mx-auto'>
+          <p className='text-slate-600 text-sm max-w-xl'>
             Read authentic feedback from international doctors, orthopedic specialists, and clinic directors who rely on SubMedOrtho instruments.
           </p>
         </div>
 
         {/* 4 to 5 Foreign Doctor Reviews Grid */}
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'>
-          {REVIEWS.map(rev => (
+        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4'>
+          {REVIEWS.map((rev, k) => (
             <div 
               key={rev.id}
-              className='bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative'
+              className={`${['bg-clinical-light', 'bg-teal-light', 'bg-amber-50', 'bg-rose-50'][k % 4]} rounded-[28px] p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative`}
             >
               <div>
                 
@@ -80,20 +79,20 @@ export function Testimonials() {
                 </div>
 
                 {/* Review Text */}
-                <p className='text-xs text-slate-700 leading-relaxed italic mb-6'>
+                <p className='text-sm text-slate-700 leading-relaxed italic mb-6'>
                   &ldquo;{rev.quote}&rdquo;
                 </p>
               </div>
 
               {/* Doctor Details */}
-              <div className='pt-4 border-t border-slate-100'>
+              <div className='pt-4 border-t border-slate-900/10'>
                 <div className='font-bold text-slate-900 text-sm'>{rev.doctorName}</div>
-                <div className='text-[11px] text-blue-600 font-semibold'>{rev.title}</div>
-                <div className='text-[11px] text-slate-500 flex items-center gap-1 mt-1'>
+                <div className='text-xs text-blue-600 font-semibold'>{rev.title}</div>
+                <div className='text-xs text-slate-500 flex items-center gap-1 mt-1'>
                   <Building2 size={11} className='text-slate-400 shrink-0' />
                   <span className='truncate'>{rev.institution}</span>
                 </div>
-                <div className='text-[10px] text-slate-400 mt-0.5 font-medium'>
+                <div className='text-xs text-slate-400 mt-0.5 font-medium'>
                   {rev.country}
                 </div>
               </div>

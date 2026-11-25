@@ -1,17 +1,15 @@
 import type { Metadata } from 'next'
-import { Plus_Jakarta_Sans, Lora } from 'next/font/google'
+import { Plus_Jakarta_Sans, Fraunces } from 'next/font/google'
 import { Navbar } from '@/components/layout/Navbar'
+import { CartDrawer } from '@/components/cart/CartDrawer'
 import { Footer } from '@/components/layout/Footer'
 import { Providers } from './providers'
-import { ScrollReveal } from '@/components/ui/ScrollReveal'
-import { ParallaxScroll } from '@/components/ui/ParallaxScroll'
-import { VariantSwitcher } from '@/components/ui/VariantSwitcher'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { SITE_URL, SITE_NAME } from '@/lib/site'
 import './globals.css'
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' })
-const lora = Lora({ subsets: ['latin'], variable: '--font-lora', display: 'swap' })
+const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -25,11 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='en' suppressHydrationWarning className={`${jakarta.variable} ${lora.variable}`}>
-      <head>
-        {/* restore saved variant before paint (no flash) */}
-        <script dangerouslySetInnerHTML={{ __html: `try{var d=document.documentElement;['theme','layout','hero','nav','card','gradient','motion','font','parallax'].forEach(function(k){var v=localStorage.getItem(k);if(v)d.dataset[k]=v})}catch(e){}` }} />
-      </head>
+    <html lang='en' suppressHydrationWarning className={`${jakarta.variable} ${fraunces.variable}`}>
       <body className='font-jakarta antialiased min-h-screen flex flex-col overflow-x-hidden'>
         <JsonLd data={{
           '@context': 'https://schema.org',
@@ -46,9 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           <main className='flex-1'>{children}</main>
           <Footer />
-          <ScrollReveal />
-          <ParallaxScroll />
-          {process.env.NEXT_PUBLIC_VARIANTS !== 'off' && <VariantSwitcher />}
+          <CartDrawer />
         </Providers>
       </body>
     </html>

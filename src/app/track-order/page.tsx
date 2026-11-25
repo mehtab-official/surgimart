@@ -15,7 +15,7 @@ export default function TrackOrderPage() {
     setLoading(true)
     setError('')
     try {
-      const res = await fetch(`/api/orders?orderNumber=${orderNumber}&email=${email}`)
+      const res = await fetch(`/api/orders?${new URLSearchParams({ orderNumber: orderNumber.trim(), email: email.trim() })}`) // encoded: a '+' in an email used to arrive as a space
       if (!res.ok) { setError('Order not found'); setOrder(null) }
       else { setOrder(await res.json()); setError('') }
     } catch { setError('Something went wrong') }
@@ -26,22 +26,27 @@ export default function TrackOrderPage() {
     confirmed: 'bg-blue-100 text-blue-700',
     shipped: 'bg-yellow-100 text-yellow-700',
     delivered: 'bg-green-100 text-green-700',
+    pending: 'bg-slate-200 text-slate-700',
+    processing: 'bg-blue-100 text-blue-700',
+    cancelled: 'bg-red-100 text-red-700',
     failed: 'bg-red-100 text-red-700',
   }
 
   return (
     <section className='max-w-lg mx-auto px-4 py-16'>
-      <h1 className='font-lora text-3xl font-bold text-center mb-3'>Track Your Order</h1>
+      <h1 className='font-[family-name:var(--font-fraunces)] text-3xl font-bold text-center mb-3'>Track Your Order</h1>
       <p className='text-center text-slate-500 mb-8'>Enter your order number and email to check the status.</p>
-      <form onSubmit={handleTrack} className='space-y-4'>
-        <input value={orderNumber} onChange={e => setOrderNumber(e.target.value)} data-testid='track-order-number' placeholder='Order Number (e.g. SM-XXXX)' required className='w-full border rounded-lg px-3 py-2.5 text-sm' />
-        <input value={email} onChange={e => setEmail(e.target.value)} data-testid='track-email' type='email' placeholder='Email Address' required className='w-full border rounded-lg px-3 py-2.5 text-sm' />
+      <form onSubmit={handleTrack} className='space-y-4 bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8'>
+        <div><label htmlFor='orderNumber' className='text-sm font-medium block mb-1'>Order number</label>
+          <input id='orderNumber' value={orderNumber} onChange={e => setOrderNumber(e.target.value)} data-testid='track-order-number' placeholder='e.g. SM-XXXX' required autoComplete='off' className='w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow' /></div>
+        <div><label htmlFor='trackEmail' className='text-sm font-medium block mb-1'>Email address</label>
+          <input id='trackEmail' value={email} onChange={e => setEmail(e.target.value)} data-testid='track-email' type='email' placeholder='you@company.com' required autoComplete='email' className='w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow' /></div>
         <button type='submit' data-testid='track-submit' disabled={loading}
-          className='w-full bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 disabled:opacity-50 flex items-center justify-center gap-2'>
+          className='w-full bg-accent text-white font-bold py-3 rounded-full hover:bg-accent-dark disabled:opacity-50 flex items-center justify-center gap-2'>
           <Search size={16}/> {loading ? 'Searching...' : 'Track Order'}
         </button>
       </form>
-      {error && <p data-testid='order-not-found' className='text-red-500 text-sm text-center mt-4'>{error}</p>}
+      {error && <p role='alert' data-testid='order-not-found' className='text-red-600 text-sm text-center mt-4'>{error}</p>}
       {order && (
         <div className='mt-8 bg-slate-50 rounded-2xl p-6 space-y-3'>
           <div className='flex justify-between items-center'>

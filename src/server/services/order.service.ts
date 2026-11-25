@@ -193,8 +193,10 @@ export class OrderService {
   }
 
   async lookupOrder(orderNumber: string, email: string) {
+    // public lookup: expose only what the tracking page shows (no payment-intent id or shipping address)
     return prisma.order.findFirst({
       where: { orderNumber, shippingEmail: email },
+      select: { orderNumber: true, status: true, total: true, trackingNumber: true, createdAt: true },
     })
   }
 

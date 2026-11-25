@@ -24,7 +24,7 @@ export default function AboutPage() {
     <div className='min-h-screen bg-slate-50'>
       
       {/* ── HERO BANNER WITH BACKGROUND IMAGE ── */}
-      <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
+      <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950 rounded-[28px] mx-3 sm:mx-6 mt-3 max-w-[90rem] xl:mx-auto'>
         {/* Background Image & Adaptive Gradient Overlays */}
         <div className='absolute inset-0 z-0'>
           <Image fill sizes='100vw' priority 
@@ -40,7 +40,7 @@ export default function AboutPage() {
           <div className='mb-6'>
             <Link 
               href='/'
-              className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white text-xs font-semibold backdrop-blur-md border border-white/10 transition-colors'
+              className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white text-xs font-semibold backdrop-blur-md border border-white/10 transition-colors'
             >
               ← Back to Home
             </Link>
@@ -51,16 +51,16 @@ export default function AboutPage() {
               <Building2 size={13} />
               <span>Company Profile & Heritage</span>
             </div>
-            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6'>
+            <h1 className='font-[family-name:var(--font-fraunces)] text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-6'>
               About <span className='text-blue-400'>SubMedOrtho</span>
             </h1>
             <p className='text-lg sm:text-xl text-slate-300 font-medium leading-relaxed mb-8'>
               15 Years of Experience in Precision Surgical & Orthopedic Instrument Manufacturing from Sialkot, Pakistan.
             </p>
             <div className='flex flex-wrap gap-3 text-xs font-semibold text-slate-200'>
-              <span className='px-3.5 py-2 rounded-xl bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-sm'>Founded in Sialkot, 2010</span>
-              <span className='px-3.5 py-2 rounded-xl bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-sm'>ISO 9001 & 13485 Standards</span>
-              <span className='px-3.5 py-2 rounded-xl bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-sm'>SCCI & FBA Members</span>
+              <span className='px-3.5 py-2 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-sm'>Founded in Sialkot, 2010</span>
+              <span className='px-3.5 py-2 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-sm'>ISO 9001 & 13485 Standards</span>
+              <span className='px-3.5 py-2 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-sm'>SCCI & FBA Members</span>
               <span className='px-3.5 py-2 rounded-xl bg-amber-500/20 text-amber-300 backdrop-blur-md border border-amber-500/30 font-bold'>German Grade Steel</span>
             </div>
           </div>
@@ -373,7 +373,7 @@ export default function AboutPage() {
           <div className='flex flex-wrap items-center justify-center gap-4 pt-2'>
             <Link
               href='/quote'
-              className='bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-3.5 px-7 rounded-xl shadow-lg transition-all'
+              className='bg-accent hover:bg-accent-dark text-white text-xs font-bold py-3.5 px-7 rounded-full shadow-lg transition-all'
             >
               Request a Quotation (RFQ)
             </Link>
@@ -382,7 +382,7 @@ export default function AboutPage() {
               className='bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold py-3.5 px-7 rounded-xl transition-all flex items-center gap-2'
             >
               <FileText size={14} />
-              <span>Download Catalog PDF</span>
+              <span>Browse Catalogues</span>
             </Link>
           </div>
         </div>

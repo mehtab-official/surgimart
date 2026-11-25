@@ -3,12 +3,11 @@
 import { memo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Heart, FileText } from 'lucide-react'
-import { useWishlistStore } from '@/store'
+import { Heart, ShoppingCart } from 'lucide-react'
+import { useWishlistStore, useCartStore } from '@/store'
 import { StarRating } from '@/components/ui/StarRating'
 import type { Product } from '@/types'
 import { isVideoUrl } from '@/lib/media'
-import { useVariant } from '@/hooks/useVariant'
 
 const BADGE_STYLES: Record<string, string> = {
   NEW: 'bg-blue-600 text-white',
@@ -19,49 +18,17 @@ const BADGE_STYLES: Record<string, string> = {
 
 export const ProductCard = memo(function ProductCard({ product }: { product: Product }) {
   const { toggleItem, isInWishlist } = useWishlistStore()
+  const addToCart = useCartStore(st => st.addItem)
 
   const inWishlist = isInWishlist(product.id)
-  const variant = useVariant('card')
-  const cover = product.images?.[0] || '/uploads/products/Forceps.png'
-  const quote = `/quote?product=${encodeURIComponent(product.name)}&sku=${encodeURIComponent(product.sku || '')}`
-
-  // Overlay: full-bleed image, text on gradient
-  if (variant === 'overlay') {
-    return (
-      <Link href={`/product/${product.slug}`} data-testid='product-card' className='group relative block h-72 rounded-2xl overflow-hidden bg-slate-100'>
-        {isVideoUrl(cover) ? <video src={cover} muted playsInline loop className='w-full h-full object-cover' /> : <Image src={cover} alt={product.name} fill className='object-cover group-hover:scale-105 transition-transform duration-500' />}
-        <div className='absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent' />
-        {product.badge && <span className={`absolute top-3 left-3 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${BADGE_STYLES[product.badge] || 'bg-blue-600 text-white'}`}>{product.badge}</span>}
-        <div className='absolute bottom-0 p-4 text-white'>
-          <p className='text-[10px] font-bold uppercase tracking-wider text-blue-300'>{product.category}</p>
-          <h3 className='text-sm font-bold line-clamp-2'>{product.name}</h3>
-          <span className='text-xs font-semibold text-blue-200 group-hover:underline'>View specs →</span>
-        </div>
-      </Link>
-    )
-  }
-
-  // Minimal: borderless, image tile + name + one link
-  if (variant === 'minimal') {
-    return (
-      <div data-testid='product-card' className='group'>
-        <Link href={`/product/${product.slug}`} className='relative block aspect-square bg-slate-50 rounded-xl overflow-hidden'>
-          {isVideoUrl(cover) ? <video src={cover} muted playsInline loop className='w-full h-full object-cover' /> : <Image src={cover} alt={product.name} fill className='object-contain p-6 group-hover:scale-105 transition-transform duration-300' />}
-        </Link>
-        <p className='mt-3 text-[11px] uppercase tracking-wider text-slate-500'>{product.category}</p>
-        <Link href={`/product/${product.slug}`}><h3 className='text-sm font-semibold text-slate-900 line-clamp-2 hover:text-blue-600'>{product.name}</h3></Link>
-        <Link href={quote} className='text-xs font-bold text-blue-600 hover:underline'>Inquire rates →</Link>
-      </div>
-    )
-  }
 
   return (
-    <div data-testid='product-card' className='group relative bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between'>
+    <div data-testid='product-card' className='group relative bg-white border border-slate-200 rounded-[28px] overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between'>
       
       {/* Top Badges */}
       <div>
         {product.badge && (
-          <span className={`absolute top-3 left-3 z-10 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${BADGE_STYLES[product.badge] || 'bg-blue-600 text-white'}`}>
+          <span className={`absolute top-3 left-3 z-10 text-xs font-bold px-2.5 py-0.5 rounded-full ${BADGE_STYLES[product.badge] || 'bg-blue-600 text-white'}`}>
             {product.badge}
           </span>
         )}
@@ -101,12 +68,12 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
         {/* Product Details */}
         <div className='p-4 space-y-2'>
           
-          <div className='flex items-center justify-between'>
-            <span className='text-[10px] font-extrabold text-blue-600 uppercase tracking-wider bg-blue-50 px-2 py-0.5 rounded'>
+          <div className='flex flex-col items-start gap-1'>
+            <span className='text-xs font-extrabold text-blue-600 uppercase tracking-wider bg-blue-50 px-2 py-0.5 rounded'>
               {product.category}
             </span>
             {product.sku && (
-              <span className='text-[10px] text-slate-400 font-mono'>
+              <span className='text-xs text-slate-400 font-mono'>
                 SKU: {product.sku}
               </span>
             )}
@@ -126,7 +93,7 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
               <span className={`w-2 h-2 rounded-full ${product.inStock ? 'bg-emerald-500' : 'bg-amber-500'}`} />
               <span>{product.inStock ? 'Direct Export & Wholesale Inquiry' : 'Made to Order / Bulk Inquiry'}</span>
             </div>
-            <p className='text-[11px] text-slate-500 mt-0.5'>
+            <p className='text-xs text-slate-500 mt-0.5'>
               {product.inStock 
                 ? 'Contact for bulk hospital rates & OEM specs' 
                 : 'Custom batch manufacturing on request'}
@@ -138,22 +105,17 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
 
       {/* Action Buttons: Request Quote & Details */}
       <div className='p-4 pt-0 space-y-2'>
-        <div className='flex gap-2 pt-2 border-t border-slate-100'>
+        <div className='flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-100'>
           
-          <Link
-            href={`/quote?product=${encodeURIComponent(product.name)}&sku=${encodeURIComponent(product.sku || '')}`}
-            className='flex-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition-colors flex items-center justify-center gap-1.5 shadow-sm'
+          <button
+            type='button'
+            onClick={() => addToCart(product)}
+            data-testid='add-to-cart'
+            className='flex-1 min-h-[44px] bg-accent hover:bg-accent-dark text-white text-xs font-bold py-2.5 px-3 rounded-full transition-colors flex items-center justify-center gap-1.5 shadow-sm'
           >
-            <FileText size={13} />
-            <span>Inquire Rates</span>
-          </Link>
-
-          <Link
-            href={`/product/${product.slug}`}
-            className='bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center'
-          >
-            <span>Specs</span>
-          </Link>
+            <ShoppingCart size={13} />
+            <span>Buy</span>
+          </button>
 
         </div>
       </div>

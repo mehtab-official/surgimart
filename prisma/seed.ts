@@ -208,6 +208,22 @@ async function main() {
     })
   }
   console.log('Seeded 10 products')
+
+  // Fixed order used by e2e order-tracking tests and scripts/load-tests.sh
+  await prisma.order.upsert({
+    where: { orderNumber: 'SM-TEST0001' },
+    update: {},
+    create: {
+      orderNumber: 'SM-TEST0001',
+      paymentIntentId: 'seed-SM-TEST0001',
+      status: 'confirmed',
+      total: 100,
+      items: [],
+      shippingData: {},
+      shippingEmail: 'buyer@test.com',
+    },
+  })
+  console.log('Seeded order SM-TEST0001')
 }
 
 main()

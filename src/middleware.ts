@@ -10,7 +10,7 @@ export default auth((req) => {
   }
 
   // Public read endpoints used by the homepage (Hero showcase, Featured products)
-  const publicRead = req.method === 'GET' && /^\/api\/admin\/(showcase|featured-products)$/.test(pathname)
+  const publicRead = req.method === 'GET' && /^\/api\/admin\/(showcase|featured-products|content\/[\w-]+)$/.test(pathname)
 
   if (pathname.startsWith('/api/admin') && !publicRead && session?.user?.role !== 'admin') {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })

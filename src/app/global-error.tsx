@@ -22,7 +22,7 @@ export default function GlobalError({
           </p>
           <button
             onClick={reset}
-            className='bg-blue-600 text-white font-bold px-8 py-3 rounded-xl hover:bg-blue-700'
+            className='bg-blue-600 text-white font-bold px-8 py-3 rounded-full hover:bg-blue-700'
           >
             Try Again
           </button>

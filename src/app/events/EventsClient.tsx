@@ -94,7 +94,7 @@ export function EventsClient({ initialEvents }: Props) {
     <div className='min-h-screen bg-slate-50'>
       
       {/* ── HERO BANNER WITH BACKGROUND IMAGE ── */}
-      <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
+      <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950 rounded-[28px] mx-3 sm:mx-6 mt-3 max-w-[90rem] xl:mx-auto'>
         {/* Background Image & Adaptive Gradient Overlays - Darkened Text Zone */}
         <div className='absolute inset-0 z-0'>
           <Image fill sizes='100vw' 
@@ -120,18 +120,18 @@ export function EventsClient({ initialEvents }: Props) {
               <Globe2 size={13} />
               <span>International Medical Trade Fairs & Expos</span>
             </div>
-            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight mb-6'>
+            <h1 className='font-[family-name:var(--font-fraunces)] text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-6'>
               Medical & Healthcare <span className='bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300 bg-clip-text text-transparent'>Exhibitions</span>
             </h1>
             <p className='text-lg sm:text-xl text-slate-300 font-normal leading-relaxed mb-8 max-w-2xl'>
               Connect with SubMedOrtho at premier medical and surgical trade exhibitions across Pakistan and China, featuring ISO-certified surgical instruments, orthopedic trauma implants, and OEM manufacturing agreements.
             </p>
             <div className='flex flex-wrap gap-3 text-xs font-semibold text-slate-300'>
-              <span className='px-3.5 py-1.5 rounded-xl bg-white/10 backdrop-blur border border-white/10'>Health Asia Karachi</span>
-              <span className='px-3.5 py-1.5 rounded-xl bg-white/10 backdrop-blur border border-white/10'>CMEF Shanghai</span>
-              <span className='px-3.5 py-1.5 rounded-xl bg-white/10 backdrop-blur border border-white/10'>Health Asia Lahore</span>
-              <span className='px-3.5 py-1.5 rounded-xl bg-white/10 backdrop-blur border border-white/10'>Canton Fair Guangzhou</span>
-              <span className='px-3.5 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30'>Distal Femoral Trauma Kits Showcase</span>
+              <span className='px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/10'>Health Asia Karachi</span>
+              <span className='px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/10'>CMEF Shanghai</span>
+              <span className='px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/10'>Health Asia Lahore</span>
+              <span className='px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/10'>Canton Fair Guangzhou</span>
+              <span className='px-3.5 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30'>Distal Femoral Trauma Kits Showcase</span>
             </div>
           </div>
         </div>
@@ -145,9 +145,9 @@ export function EventsClient({ initialEvents }: Props) {
           <div className='flex items-center gap-2 bg-slate-100 p-1 rounded-2xl border border-slate-200'>
             <button
               onClick={() => setFilter('upcoming')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
                 filter === 'upcoming' 
-                  ? 'bg-blue-600 text-white shadow-md' 
+                  ? 'bg-accent text-white shadow-md' 
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -155,9 +155,9 @@ export function EventsClient({ initialEvents }: Props) {
             </button>
             <button
               onClick={() => setFilter('all')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
                 filter === 'all' 
-                  ? 'bg-blue-600 text-white shadow-md' 
+                  ? 'bg-accent text-white shadow-md' 
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -165,9 +165,9 @@ export function EventsClient({ initialEvents }: Props) {
             </button>
             <button
               onClick={() => setFilter('past')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
                 filter === 'past' 
-                  ? 'bg-blue-600 text-white shadow-md' 
+                  ? 'bg-accent text-white shadow-md' 
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -206,7 +206,7 @@ export function EventsClient({ initialEvents }: Props) {
                 return (
                   <div
                     key={event.id}
-                    className={`bg-white rounded-3xl p-6 sm:p-8 border transition-all duration-300 shadow-sm hover:shadow-xl relative overflow-hidden ${
+                    className={`bg-white rounded-[28px] p-6 sm:p-8 border transition-all duration-300 shadow-sm hover:shadow-xl relative overflow-hidden ${
                       isLive 
                         ? 'border-emerald-500 ring-2 ring-emerald-500/20' 
                         : isUpcoming 
@@ -240,7 +240,7 @@ export function EventsClient({ initialEvents }: Props) {
                       </div>
 
                       {/* Organizer & Location Badge */}
-                      <div className='flex items-center gap-2 text-xs font-bold text-slate-800 bg-slate-50 px-3.5 py-1.5 rounded-xl border border-slate-200'>
+                      <div className='flex items-center gap-2 text-xs font-bold text-slate-800 bg-slate-50 px-3.5 py-1.5 rounded-full border border-slate-200'>
                         <span className='text-blue-600'>{event.location.city}, {event.location.country}</span>
                       </div>
                     </div>
@@ -315,7 +315,7 @@ export function EventsClient({ initialEvents }: Props) {
                               href={event.externalUrl}
                               target='_blank'
                               rel='noopener noreferrer'
-                              className='inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 bg-blue-50/60 hover:bg-blue-100/60 px-4 py-2 rounded-xl border border-blue-200/60 transition-colors'
+                              className='inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 bg-blue-50/60 hover:bg-blue-100/60 px-4 py-2 rounded-full border border-blue-200/60 transition-colors'
                             >
                               <span>Official Expo Portal</span>
                               <ExternalLink size={13} />
@@ -331,7 +331,7 @@ export function EventsClient({ initialEvents }: Props) {
               })}
             </div>
           ) : (
-            <div className='text-center py-20 bg-white rounded-3xl border border-slate-200'>
+            <div className='text-center py-20 bg-white rounded-[28px] border border-slate-200'>
               <p className='text-slate-600 text-base font-semibold'>No exhibitions found matching the selected filter.</p>
               <button
                 onClick={() => { setFilter('all'); setSelectedCountry('All') }}

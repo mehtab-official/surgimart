@@ -77,7 +77,7 @@ export function CategoriesGrid() {
           href='/catalogue'
           className='inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors shrink-0'
         >
-          <span>Download All Discipline Catalogues</span>
+          <span>Browse All Catalogues</span>
           <ArrowRight size={14} />
         </Link>
       </div>
@@ -102,7 +102,7 @@ export function CategoriesGrid() {
                 <Image fill sizes='100vw'
                   src={cat.image}
                   alt={cat.name}
-                  className={`w-full h-full object-cover transition-all duration-700 filter brightness-105 contrast-105 ${
+                  className={`w-full h-full object-cover object-top transition-all duration-700 filter brightness-105 contrast-105 ${
                     cat.secondaryImage ? 'group-hover:opacity-0 group-hover:scale-105' : 'group-hover:scale-105'
                   }`}
                 />
@@ -110,11 +110,11 @@ export function CategoriesGrid() {
                   <Image fill sizes='100vw'
                     src={cat.secondaryImage}
                     alt={`${cat.name} trauma plates & fixation`}
-                    className='absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 filter brightness-105 contrast-105'
+                    className='absolute inset-0 w-full h-full object-cover object-top opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 filter brightness-105 contrast-105'
                   />
                 )}
                 <div className='absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-50 group-hover:opacity-30 transition-opacity pointer-events-none' />
-                <div className='absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/85 backdrop-blur text-white text-[10px] font-mono font-bold border border-white/20 z-10'>
+                <div className='absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/85 backdrop-blur text-white text-xs font-mono font-bold border border-white/20 z-10'>
                   {cat.itemsCount}
                 </div>
               </div>
@@ -122,13 +122,13 @@ export function CategoriesGrid() {
               {/* Card Meta Content */}
               <div className='p-6 flex-1 flex flex-col justify-between space-y-4'>
                 <div>
-                  <span className='text-[10px] font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full'>
+                  <span className='text-xs font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full'>
                     {cat.discipline}
                   </span>
                   <h3 className='text-lg font-bold text-slate-900 mt-2 group-hover:text-blue-600 transition-colors'>
                     {cat.name}
                   </h3>
-                  <p className='text-xs text-slate-500 mt-1.5 leading-relaxed'>
+                  <p className='text-sm text-slate-500 mt-1.5 leading-relaxed'>
                     {cat.description}
                   </p>
                 </div>

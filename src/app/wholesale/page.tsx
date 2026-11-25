@@ -47,9 +47,9 @@ export default function WholesalePage() {
 
   if (submitted) {
     return (
-      <section className='max-w-lg mx-auto px-4 py-20 text-center'>
+      <section data-testid='wholesale-success' className='max-w-lg mx-auto px-4 py-20 text-center'>
         <CheckCircle2 size={64} className='mx-auto text-green-500 mb-4' />
-        <h2 className='font-lora text-2xl font-bold'>Application Received!</h2>
+        <h2 className='font-[family-name:var(--font-fraunces)] text-2xl font-bold'>Application Received!</h2>
         <p className='text-slate-600 mt-2'>Our team will review your application and respond within 24 hours.</p>
       </section>
     )
@@ -58,7 +58,7 @@ export default function WholesalePage() {
   return (
     <section className='max-w-7xl mx-auto px-4 py-16'>
       <div className='text-center mb-12'>
-        <h1 className='font-lora text-4xl font-bold mb-3'>Wholesale Portal</h1>
+        <h1 className='font-[family-name:var(--font-fraunces)] text-4xl font-bold mb-3'>Wholesale Portal</h1>
         <p className='text-lg text-slate-600'>Join 500+ Healthcare Distributors Worldwide</p>
       </div>
       <div className='grid md:grid-cols-4 gap-4 mb-12'>
@@ -76,39 +76,45 @@ export default function WholesalePage() {
         ))}
       </div>
       <form onSubmit={handleSubmit(onSubmit)} className='max-w-xl mx-auto space-y-4 bg-slate-50 p-8 rounded-2xl'>
+        <div className='grid sm:grid-cols-2 gap-4'>
           <div><label htmlFor='firstName' className='text-sm font-medium block mb-1'>First Name</label>
-            <input id='firstName' {...register('firstName')} data-testid='wholesale-firstname' className='w-full border rounded-lg px-3 py-2.5 text-sm' />
-            {errors.firstName && <p data-testid='wholesale-firstname-error' className='text-xs text-red-500'>{errors.firstName.message}</p>}</div>
+            <input id='firstName' {...register('firstName')} data-testid='wholesale-firstname' className='w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow' />
+            {errors.firstName && <p data-testid='wholesale-firstname-error' className='text-xs text-red-600'>{errors.firstName.message}</p>}</div>
           <div><label htmlFor='lastName' className='text-sm font-medium block mb-1'>Last Name</label>
-            <input id='lastName' {...register('lastName')} data-testid='wholesale-lastname' className='w-full border rounded-lg px-3 py-2.5 text-sm' />
-            {errors.lastName && <p data-testid='wholesale-lastname-error' className='text-xs text-red-500'>{errors.lastName.message}</p>}</div>
+            <input id='lastName' {...register('lastName')} data-testid='wholesale-lastname' className='w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow' />
+            {errors.lastName && <p data-testid='wholesale-lastname-error' className='text-xs text-red-600'>{errors.lastName.message}</p>}</div>
+        </div>
         <div><label htmlFor='email' className='text-sm font-medium block mb-1'>Email</label>
-          <input id='email' {...register('email')} type='email' data-testid='wholesale-email' className='w-full border rounded-lg px-3 py-2.5 text-sm' />
-          {errors.email && <p data-testid='wholesale-email-error' className='text-xs text-red-500'>{errors.email.message}</p>}</div>
+          <input id='email' {...register('email')} type='email' data-testid='wholesale-email' className='w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow' />
+          {errors.email && <p data-testid='wholesale-email-error' className='text-xs text-red-600'>{errors.email.message}</p>}</div>
+        <div><label htmlFor='phone' className='text-sm font-medium block mb-1'>Phone (optional)</label>
+          <input id='phone' {...register('phone')} type='tel' autoComplete='tel' className='w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow' /></div>
         <div><label htmlFor='organization' className='text-sm font-medium block mb-1'>Organization</label>
-          <input id='organization' {...register('organization')} className='w-full border rounded-lg px-3 py-2.5 text-sm' />
-          {errors.organization && <p className='text-xs text-red-500'>{errors.organization.message}</p>}</div>
-        <div className='grid grid-cols-2 gap-4'>
+          <input id='organization' data-testid='wholesale-organization' {...register('organization')} className='w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow' />
+          {errors.organization && <p className='text-xs text-red-600'>{errors.organization.message}</p>}</div>
+        <div className='grid sm:grid-cols-2 gap-4'>
           <div><label htmlFor='country' className='text-sm font-medium block mb-1'>Country</label>
-            <input id='country' {...register('country')} className='w-full border rounded-lg px-3 py-2.5 text-sm' /></div>
+            <input id='country' data-testid='wholesale-country' {...register('country')} aria-invalid={!!errors.country} className='w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow' />
+            {errors.country && <p className='text-xs text-red-600 mt-1'>{errors.country.message}</p>}</div>
           <div><label htmlFor='monthlyVolume' className='text-sm font-medium block mb-1'>Monthly Volume</label>
-            <select id='monthlyVolume' {...register('monthlyVolume')} className='w-full border rounded-lg px-3 py-2.5 text-sm'>
+            <select id='monthlyVolume' data-testid='wholesale-volume' {...register('monthlyVolume')} className='w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow'>
               <option value=''>Select</option><option>&lt;$1K</option><option>$1K-$5K</option><option>$5K-$20K</option><option>$20K+</option>
-            </select></div>
+            </select>
+            {errors.monthlyVolume && <p className='text-xs text-red-600 mt-1'>{errors.monthlyVolume.message}</p>}</div>
         </div>
         <div><label className='text-sm font-medium block mb-2'>Categories of Interest</label>
-          <div className='grid grid-cols-2 gap-2'>
+          <div className='grid sm:grid-cols-2 gap-2'>
             {CATEGORIES.map(cat => (
               <label key={cat} className='flex items-center gap-2 text-sm'>
-                <input {...register('categories')} type='checkbox' value={cat} /> {cat}
+                <input {...register('categories')} type='checkbox' value={cat} data-testid='wholesale-category' /> {cat}
               </label>
             ))}
           </div>
-          {errors.categories && <p className='text-xs text-red-500'>{errors.categories.message}</p>}
+          {errors.categories && <p className='text-xs text-red-600'>{errors.categories.message}</p>}
         </div>
-        <div><label className='text-sm font-medium block mb-1'>Message (optional)</label>
-          <textarea {...register('message')} rows={3} className='w-full border rounded-lg px-3 py-2.5 text-sm' /></div>
-        <button type='submit' disabled={loading} className='w-full bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 disabled:opacity-50'>
+        <div><label htmlFor='message' className='text-sm font-medium block mb-1'>Message (optional)</label>
+          <textarea id='message' {...register('message')} rows={3} className='w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-shadow' /></div>
+        <button type='submit' data-testid='wholesale-submit' disabled={loading} className='w-full bg-accent text-white font-bold py-3 rounded-full hover:bg-accent-dark disabled:opacity-50'>
           {loading ? 'Submitting...' : 'Submit Application'}
         </button>
       </form>

@@ -30,12 +30,12 @@ export default async function AdminQuotesPage({
             </span>
             <span className='text-xs text-slate-400'>• {total} Total RFQs</span>
           </div>
-          <h2 className='text-2xl font-bold text-white tracking-tight'>Quote Requests (RFQ)</h2>
+          <h2 className='font-[family-name:var(--font-fraunces)] text-2xl font-bold text-white tracking-tight'>Quote Requests (RFQ)</h2>
           <p className='text-slate-400 text-sm'>Review, track, and respond to incoming export quotes and pricing inquiries.</p>
         </div>
       </div>
 
-      <div className='bg-[#0a1426] p-4 rounded-2xl border border-slate-800/80 shadow-md'>
+      <div className='bg-[#0b2239] p-4 rounded-[24px] border border-slate-800/80 shadow-md'>
         <div className='relative max-w-md'>
           <Search className='absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500' size={17} />
           <form method='GET' action='/admin/quotes'>
@@ -44,13 +44,13 @@ export default async function AdminQuotesPage({
               type='text' 
               placeholder='Search by product, email or buyer name...' 
               defaultValue={query}
-              className='w-full pl-10 pr-4 py-2 bg-slate-900/80 text-white placeholder:text-slate-500 rounded-xl border border-slate-800 focus:outline-none focus:border-amber-400 text-sm'
+              className='w-full pl-10 pr-4 py-2 bg-slate-900/80 text-white placeholder:text-slate-500 rounded-2xl border border-slate-800 focus:outline-none focus:border-amber-400 text-sm'
             />
           </form>
         </div>
       </div>
 
-      <div className='bg-[#0a1426] rounded-2xl border border-slate-800/80 shadow-md overflow-hidden'>
+      <div className='bg-[#0b2239] rounded-[24px] border border-slate-800/80 shadow-md overflow-hidden'>
         <div className='overflow-x-auto'>
           <table className='w-full text-left text-xs'>
             <thead className='bg-slate-900/70 text-slate-400 font-bold uppercase tracking-wider text-[10px]'>

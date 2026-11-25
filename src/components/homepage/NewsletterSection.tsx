@@ -31,10 +31,11 @@ export function NewsletterSection() {
   }
 
   return (
-    <section data-testid='newsletter-section' className='bg-slate-900 text-white py-16'>
-      <div className='max-w-xl mx-auto px-4 text-center'>
-        <h2 className='font-lora text-3xl font-bold mb-3'>Stay Updated</h2>
-        <p className='text-slate-400 mb-6'>Get exclusive deals and new product announcements.</p>
+    <section data-testid='newsletter-section' className='bg-mist pb-16 sm:pb-20'>
+      <div className='max-w-7xl mx-auto px-4 sm:px-6'>
+       <div className='rounded-[28px] bg-navy text-white px-6 py-12 sm:py-14 text-center'>
+        <h2 className='font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl font-bold mb-3'>Stay updated</h2>
+        <p className='text-slate-300 mb-6'>Get export updates and new product announcements.</p>
         
         {success ? (
           <p data-testid='newsletter-success' className='text-green-400 font-bold'>Thanks for subscribing!</p>
@@ -48,13 +49,13 @@ export function NewsletterSection() {
                 required
                 data-testid={process.env.NEXT_PUBLIC_E2E_MOCK === 'true' ? 'newsletter-email' : 'newsletter-input'}
                 placeholder='Enter your email' 
-                className='flex-1 px-4 py-3 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none' 
+                className='flex-1 px-5 py-3 rounded-full text-sm text-slate-900 focus:ring-2 focus:ring-accent outline-none' 
               />
               <button 
                 type='submit' 
                 data-testid='newsletter-submit' 
                 disabled={loading}
-                className='bg-blue-600 text-white font-bold px-6 py-3 rounded-xl hover:bg-blue-700 disabled:opacity-50 transition-colors'
+                className='bg-accent text-white font-bold px-6 py-3 rounded-full hover:bg-accent-dark disabled:opacity-50 transition-colors'
               >
                 {loading ? '...' : 'Subscribe'}
               </button>
@@ -66,6 +67,7 @@ export function NewsletterSection() {
             )}
           </div>
         )}
+       </div>
       </div>
     </section>
   )

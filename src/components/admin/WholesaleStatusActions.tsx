@@ -37,14 +37,14 @@ export function WholesaleStatusActions({ appId, currentStatus }: { appId: string
         placeholder='Add a note for the customer...'
         value={note}
         onChange={(e) => setNote(e.target.value)}
-        className='border rounded-lg p-2 text-sm w-64'
+        className='border rounded-xl p-2 text-sm w-64'
         rows={2}
       />
       <div className='flex items-center gap-3'>
         <button 
           onClick={() => onUpdate('rejected')}
           disabled={loading}
-          className='bg-red-50 text-red-600 px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 hover:bg-red-100 transition-colors disabled:opacity-50'
+          className='bg-red-50 text-red-600 px-6 py-2.5 rounded-2xl font-bold flex items-center gap-2 hover:bg-red-100 transition-colors disabled:opacity-50'
         >
           {loading ? <Loader2 size={20} className='animate-spin' /> : <XCircle size={20} />}
           Reject
@@ -52,7 +52,7 @@ export function WholesaleStatusActions({ appId, currentStatus }: { appId: string
         <button 
           onClick={() => onUpdate('approved')}
           disabled={loading}
-          className='bg-green-600 text-white px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 hover:bg-green-700 transition-colors disabled:opacity-50'
+          className='bg-green-600 text-white px-6 py-2.5 rounded-2xl font-bold flex items-center gap-2 hover:bg-green-700 transition-colors disabled:opacity-50'
         >
           {loading ? <Loader2 size={20} className='animate-spin' /> : <CheckCircle2 size={20} />}
           Approve

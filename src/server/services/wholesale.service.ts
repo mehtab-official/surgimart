@@ -36,6 +36,7 @@ export class WholesaleService {
       })
       runtimeWholesaleStore.set(application.id, application)
     } catch (err) {
+      if ((err as { code?: string }).code === 'P2002') throw err // duplicate email: let the controller answer 409 instead of faking success
       console.error('[WholesaleService] Database write error, saving to memory store:', err)
       application = {
         id: `wholesale-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,

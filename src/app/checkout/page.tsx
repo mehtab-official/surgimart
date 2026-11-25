@@ -17,7 +17,7 @@ export default function CheckoutPage() {
 
   return (
     <section className='min-h-[70vh] flex items-center justify-center px-4 py-16 bg-slate-950 text-slate-100'>
-      <div className='max-w-lg w-full bg-slate-900 p-8 rounded-3xl border border-slate-800 shadow-2xl text-center'>
+      <div className='max-w-lg w-full bg-slate-900 p-8 rounded-[28px] border border-slate-800 shadow-2xl text-center'>
         <div className='w-16 h-16 bg-amber-500/15 border border-amber-500/30 text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-6'>
           <ShieldCheck size={32} />
         </div>

@@ -62,20 +62,20 @@ export default function AdminNewsletterPage() {
     <div className='space-y-6'>
       <div className='flex items-center justify-between'>
         <div>
-          <h2 className='text-2xl font-bold text-slate-800'>Newsletter Subscribers</h2>
+          <h2 className='font-[family-name:var(--font-fraunces)] text-2xl font-bold text-slate-800'>Newsletter Subscribers</h2>
           <p className='text-slate-500'>Manage your marketing mailing list.</p>
         </div>
         <button 
           onClick={exportToCSV}
           disabled={exporting || subscribers.length === 0}
-          className='bg-blue-600 text-white px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 hover:bg-blue-700 transition-colors disabled:opacity-50'
+          className='bg-blue-600 text-white px-6 py-2.5 rounded-2xl font-bold flex items-center gap-2 hover:bg-blue-700 transition-colors disabled:opacity-50'
         >
           {exporting ? <Loader2 size={20} className='animate-spin' /> : <Download size={20} />}
           Export CSV
         </button>
       </div>
 
-      <div className='bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden'>
+      <div className='bg-white rounded-[24px] border border-slate-200 shadow-sm overflow-hidden'>
         <div className='overflow-x-auto'>
           <table className='w-full text-left text-sm'>
             <thead className='bg-slate-50 text-slate-500 font-medium'>

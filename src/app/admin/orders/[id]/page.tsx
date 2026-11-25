@@ -40,7 +40,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
     <div className='space-y-8'>
       <div className='flex items-center justify-between'>
         <div>
-          <h2 className='text-2xl font-bold text-slate-800 italic'>Order {order.orderNumber}</h2>
+          <h2 className='font-[family-name:var(--font-fraunces)] text-2xl font-bold text-slate-800 italic'>Order {order.orderNumber}</h2>
           <div className='flex items-center gap-4 text-sm text-slate-500 mt-1'>
             <span className='flex items-center gap-1'><Calendar size={14}/> {new Date(order.createdAt).toLocaleString()}</span>
             <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
@@ -56,7 +56,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
       <div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
         {/* Items Table */}
         <div className='lg:col-span-2 space-y-6'>
-          <div className='bg-white rounded-2xl border border-slate-200 overflow-hidden'>
+          <div className='bg-white rounded-[24px] border border-slate-200 overflow-hidden'>
             <div className='p-6 border-b border-slate-100'>
               <h3 className='font-bold text-slate-800'>Order Items</h3>
             </div>
@@ -101,7 +101,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
 
         {/* Sidebar: Customer & Shipping */}
         <div className='space-y-6'>
-          <div className='bg-white p-6 rounded-2xl border border-slate-200 space-y-4'>
+          <div className='bg-white p-6 rounded-[24px] border border-slate-200 space-y-4'>
             <h3 className='font-bold text-slate-800 border-b border-slate-100 pb-3'>Customer Details</h3>
             <div className='space-y-3'>
               <p className='flex items-center gap-2 text-sm text-slate-600'>
@@ -119,7 +119,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
             </div>
           </div>
 
-          <div className='bg-white p-6 rounded-2xl border border-slate-200 space-y-4'>
+          <div className='bg-white p-6 rounded-[24px] border border-slate-200 space-y-4'>
             <h3 className='font-bold text-slate-800 border-b border-slate-100 pb-3'>Shipping Address</h3>
             <div className='space-y-3'>
               <p className='flex items-start gap-2 text-sm text-slate-600 leading-relaxed'>

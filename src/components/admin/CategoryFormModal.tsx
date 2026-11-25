@@ -64,7 +64,7 @@ export function CategoryFormModal({ category, isEdit }: { category?: Category, i
 
       {isOpen && (
         <div className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm'>
-          <div className='bg-[#0a1426] border border-slate-800/90 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden text-slate-200'>
+          <div className='bg-[#0b2239] border border-slate-800/90 rounded-[24px] shadow-2xl w-full max-w-md overflow-hidden text-slate-200'>
             <div className='p-6 border-b border-slate-800/80 flex items-center justify-between bg-slate-900/60'>
               <div>
                 <h3 className='font-bold text-white text-base'>{isEdit ? 'Edit Category' : 'New Product Category'}</h3>
@@ -72,7 +72,7 @@ export function CategoryFormModal({ category, isEdit }: { category?: Category, i
               </div>
               <button 
                 onClick={() => setIsOpen(false)} 
-                className='p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors'
+                className='p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors'
               >
                 <X size={18} />
               </button>
@@ -85,7 +85,7 @@ export function CategoryFormModal({ category, isEdit }: { category?: Category, i
                   value={name}
                   onChange={onNameChange}
                   placeholder='e.g. Dental Surgery, Micro Neuro'
-                  className='w-full bg-[#070e1e] border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 outline-none transition-all'
+                  className='w-full bg-[#06172a] border border-slate-700/80 rounded-2xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 outline-none transition-all'
                   required
                 />
               </div>
@@ -95,7 +95,7 @@ export function CategoryFormModal({ category, isEdit }: { category?: Category, i
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
                   placeholder='dental-surgery'
-                  className='w-full bg-[#070e1e]/60 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-mono text-slate-300 placeholder:text-slate-600 focus:border-slate-600 outline-none'
+                  className='w-full bg-[#06172a]/60 border border-slate-800 rounded-2xl px-3.5 py-2.5 text-xs font-mono text-slate-300 placeholder:text-slate-600 focus:border-slate-600 outline-none'
                   required
                 />
               </div>
@@ -103,14 +103,14 @@ export function CategoryFormModal({ category, isEdit }: { category?: Category, i
                 <button 
                   type='button'
                   onClick={() => setIsOpen(false)}
-                  className='flex-1 px-4 py-2.5 rounded-xl font-bold text-xs text-slate-300 bg-slate-800/80 hover:bg-slate-700 border border-slate-700 transition-colors'
+                  className='flex-1 px-4 py-2.5 rounded-2xl font-bold text-xs text-slate-300 bg-slate-800/80 hover:bg-slate-700 border border-slate-700 transition-colors'
                 >
                   Cancel
                 </button>
                 <button 
                   type='submit'
                   disabled={loading}
-                  className='flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50'
+                  className='flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50'
                 >
                   {loading ? <Loader2 size={16} className='animate-spin' /> : <Save size={16} />}
                   <span>Save Category</span>

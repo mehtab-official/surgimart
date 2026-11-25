@@ -84,6 +84,8 @@ export class OrderController {
 
       const order = await orderService.lookupOrder(orderNumber, email)
       if (!order) {
+        // M-6: fixed minimum delay on a miss so response timing can't be used to enumerate orders
+        await new Promise(r => setTimeout(r, 500))
         return NextResponse.json({ error: 'Order not found' }, { status: 404 })
       }
 

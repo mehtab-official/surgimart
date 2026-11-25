@@ -11,6 +11,8 @@ import {
   MapPin,
   Search, 
   ChevronDown, 
+  ChevronRight,
+  ArrowRight,
   Menu, 
   X, 
   FileText, 
@@ -29,13 +31,26 @@ import {
 } from 'lucide-react'
 import { useSession, signOut } from 'next-auth/react'
 import { SearchAutocomplete } from '@/components/search/SearchAutocomplete'
+import { useCartStore } from '@/store'
 import { useHasMounted } from '@/hooks/useHasMounted'
+
+const MEGA = [
+  { slug: 'general-surgery', name: 'General Surgery', items: ['Forceps', 'Clamps', 'Scissors', 'Retractors', 'Needle Holders', 'Suture Passers'], feature: { name: 'Scorpion Suture Passer', slug: 'scorpion-suture-passer', photo: '/uploads/products/scorpion-suture-passer.jpg' } },
+  { slug: 'orthopaedic', name: 'Orthopaedic', items: ['Bone Rongeurs', 'Spreaders', 'Curettes', 'Mallets', 'Wires', 'Retractors'], feature: { name: 'ACL/PCL Kit', slug: 'acl-pcl-reconstruction-set', photo: '/uploads/products/acl-pcl-kit-instruments.jpg' } },
+  { slug: 'ent', name: 'ENT Instruments', items: ['Ear Picks', 'Suction Tubes', 'Aural Forceps', 'Tonsil Forceps'], feature: { name: 'Endoscopic ENT Set', slug: 'endoscopic-ent-punch-forceps', photo: '/uploads/products/endoscopic-ent-set.jpg' } },
+  { slug: 'neuro-spinal', name: 'Neuro / Spinal', items: ['Micro Forceps', 'Elevators', 'Dissectors', 'Curettes'], feature: { name: 'Mayfield Head Holder', slug: 'mayfield-skull-clamp-head-holder', photo: '/uploads/products/mayfield-head-holder.jpg' } },
+  { slug: 'dental', name: 'Dental Surgery', items: ['Extraction Forceps', 'Root Elevators', 'Scalers'], feature: { name: 'Dental Extraction Forceps Set', slug: 'dental-extraction-forceps-set', photo: '/uploads/products/Dental.png' } },
+  { slug: 'veterinary', name: 'Veterinary', items: ['Bone Plates', 'Castrators', 'Surgical Kits'], feature: { name: 'Bone Holding Forceps', slug: 'veterinary-bone-holding-forceps', photo: '/uploads/products/Veterinary.png' } },
+  { slug: 'implants', name: 'Implants & Plates', items: ['Locking Radius Plates', 'DHS-DCS', 'Bone Screws'], feature: { name: 'Locking Distal Radius Plate', slug: 'locking-distal-radius-plate', photo: '/uploads/products/orthopedic.png' } },
+]
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [companyOpen, setCompanyOpen] = useState(false)
   const [productsOpen, setProductsOpen] = useState(false)
+  const [megaSlug, setMegaSlug] = useState(MEGA[0].slug)
+  const megaCat = MEGA.find(c => c.slug === megaSlug) ?? MEGA[0]
   const [insightsOpen, setInsightsOpen] = useState(false)
   const [searchModalOpen, setSearchModalOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
@@ -46,6 +61,8 @@ export function Navbar() {
   const userMenuRef = useRef<HTMLDivElement>(null)
 
   const hasMounted = useHasMounted()
+  const quoteCount = useCartStore(st => st.items.length)
+  const openCart = useCartStore(st => st.openCart)
   const { data: session, status } = useSession()
   const isLoading = status === 'loading'
 
@@ -94,11 +111,11 @@ export function Navbar() {
   }, [])
 
   return (
-    <header className={`site-header sticky top-0 z-50 transition-all duration-200 ${scrolled ? 'shadow-md' : ''}`}>
+    <header className='site-header sticky top-0 z-50 px-2 sm:px-4 pt-2'>
 
       {/* ── MAIN HEADER (Logo, Primary Nav, Search, RFQ Action) ── */}
-      <div className='site-header-bar bg-white border-b border-slate-200'>
-        <div className='site-header-inner max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3 lg:gap-4'>
+      <div className='site-header-bar'>
+        <div className={`site-header-inner relative max-w-[90rem] mx-auto pl-4 sm:pl-6 pr-2 py-2 flex items-center justify-between gap-3 lg:gap-4 rounded-full bg-white/95 backdrop-blur border border-slate-200 transition-shadow ${scrolled ? 'shadow-lg' : 'shadow-sm'}`}>
           
           {/* Logo */}
           <Link href='/' data-testid='nav-logo' className='site-header-logo shrink-0 flex items-center gap-2 group'>
@@ -111,19 +128,19 @@ export function Navbar() {
               <span className='block text-base sm:text-xl md:text-2xl font-black tracking-tight text-slate-900 leading-none whitespace-nowrap'>
                 SubMed<span className='text-blue-600'>Ortho</span>
               </span>
-              <span className='hidden 2xl:block text-[10px] font-bold tracking-wider text-slate-500 uppercase mt-0.5 whitespace-nowrap'>
+              <span className='hidden 2xl:block text-xs font-bold tracking-wider text-slate-500 uppercase mt-0.5 whitespace-nowrap'>
                 Surgical & Orthopedic Export
               </span>
             </div>
           </Link>
 
           {/* ── DESKTOP NAVIGATION ── */}
-          <nav className='hidden lg:flex items-center justify-center gap-0.5 xl:gap-1.5 flex-1 whitespace-nowrap'>
+          <nav className='hidden lg:flex items-center justify-center gap-0.5 xl:gap-1 flex-1 min-w-0 whitespace-nowrap'>
             
             {/* Home */}
             <Link 
               href='/' 
-              className={`text-[14px] xl:text-[15px] tracking-tight px-2.5 xl:px-4 py-2 rounded-xl transition-all relative ${
+              className={`text-[14px] 2xl:text-[15px] tracking-tight px-2.5 xl:px-3 2xl:px-4 py-2 rounded-xl transition-all relative ${
                 isHomeActive 
                   ? 'text-blue-700 bg-blue-50/90 font-extrabold shadow-sm border border-blue-200/80 ring-1 ring-blue-500/20' 
                   : 'text-slate-800 hover:text-blue-700 hover:bg-slate-100/80 font-bold'
@@ -131,6 +148,112 @@ export function Navbar() {
             >
               Home
               {isHomeActive && (
+                <span className='absolute bottom-1 left-3 right-3 h-0.5 bg-blue-600 rounded-full' />
+              )}
+            </Link>
+
+            {/* Products Mega Menu: specialty list | sub-categories | featured product */}
+            <div
+              ref={productsRef}
+              onMouseEnter={() => setProductsOpen(true)}
+              onMouseLeave={() => setProductsOpen(false)}
+            >
+              <button
+                onClick={() => setProductsOpen(v => !v)}
+                aria-expanded={productsOpen}
+                className={`flex items-center gap-1 text-[14px] 2xl:text-[15px] tracking-tight px-2.5 xl:px-3 2xl:px-4 py-2 rounded-full transition-all relative ${
+                  isProductsActive
+                    ? 'text-blue-700 bg-blue-50/90 font-extrabold'
+                    : 'text-slate-800 hover:text-blue-700 hover:bg-slate-100/80 font-bold'
+                }`}
+              >
+                <span>Products</span>
+                <ChevronDown size={14} className={`transition-transform duration-200 ${productsOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              <AnimatePresence>
+                {productsOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.15 }}
+                    className='absolute top-full left-0 right-0 pt-2 z-50'
+                  >
+                    <div className='grid grid-cols-[260px_1fr_280px] bg-white rounded-[28px] shadow-2xl border border-slate-200 overflow-hidden'>
+                      <div className='bg-mist p-3 space-y-1' role='tablist' aria-label='Specialities'>
+                        {MEGA.map(c => (
+                          <Link
+                            key={c.slug}
+                            href={`/shop?cat=${c.slug}`}
+                            role='tab'
+                            aria-selected={megaCat.slug === c.slug}
+                            onMouseEnter={() => setMegaSlug(c.slug)}
+                            onFocus={() => setMegaSlug(c.slug)}
+                            onClick={() => setProductsOpen(false)}
+                            className={`flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold transition-colors ${
+                              megaCat.slug === c.slug ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-800 hover:bg-white/70'
+                            }`}
+                          >
+                            {c.name}
+                            <ChevronRight size={15} />
+                          </Link>
+                        ))}
+                      </div>
+
+                      <div className='p-6'>
+                        <p className='text-xs font-bold uppercase tracking-wider text-slate-500 mb-3'>{megaCat.name}</p>
+                        <ul className='grid grid-cols-2 gap-x-6'>
+                          {megaCat.items.map(it => (
+                            <li key={it}>
+                              <Link
+                                href={`/shop?cat=${megaCat.slug}&q=${encodeURIComponent(it)}`}
+                                onClick={() => setProductsOpen(false)}
+                                className='block py-2.5 border-b border-slate-100 text-sm font-semibold text-slate-800 hover:text-blue-700'
+                              >
+                                {it}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                        <Link href={`/shop?cat=${megaCat.slug}`} onClick={() => setProductsOpen(false)} className='inline-flex items-center gap-1 mt-4 text-sm font-bold text-accent hover:text-accent-dark'>
+                          View all {megaCat.name} <ArrowRight size={14} />
+                        </Link>
+                      </div>
+
+                      <div className='p-4 bg-clinical-light/60 flex flex-col gap-3'>
+                        <Link href={`/product/${megaCat.feature.slug}`} onClick={() => setProductsOpen(false)} className='group block rounded-2xl bg-white p-3 border border-slate-200 hover:shadow-lg transition-shadow'>
+                          <div className='relative h-32 rounded-xl overflow-hidden bg-slate-100'>
+                            <Image src={megaCat.feature.photo} alt='' fill sizes='260px' className='object-cover group-hover:scale-105 transition-transform duration-500' />
+                          </div>
+                          <p className='text-[11px] font-bold uppercase tracking-wider text-accent mt-3'>Featured</p>
+                          <p className='text-sm font-bold text-slate-900'>{megaCat.feature.name}</p>
+                        </Link>
+                        <Link href='/quote' onClick={() => setProductsOpen(false)} className='flex items-center justify-center gap-2 rounded-full bg-accent hover:bg-accent-dark text-white text-sm font-bold py-2.5 transition-colors'>
+                          <Send size={14} /> Request a Quote
+                        </Link>
+                        <Link href='/catalogue' onClick={() => setProductsOpen(false)} className='flex items-center justify-between rounded-full bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 transition-colors'>
+                          <span>Download catalogues</span><Download size={14} />
+                        </Link>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+
+            {/* Supply Chain */}
+            <Link 
+              href='/supply-chain' 
+              className={`text-[14px] 2xl:text-[15px] tracking-tight px-2.5 xl:px-3 2xl:px-4 py-2 rounded-xl transition-all relative ${
+                isSupplyChainActive 
+                  ? 'text-blue-700 bg-blue-50/90 font-extrabold shadow-sm border border-blue-200/80 ring-1 ring-blue-500/20' 
+                  : 'text-slate-800 hover:text-blue-700 hover:bg-slate-100/80 font-bold'
+              }`}
+            >
+              Supply Chain
+              {isSupplyChainActive && (
                 <span className='absolute bottom-1 left-3 right-3 h-0.5 bg-blue-600 rounded-full' />
               )}
             </Link>
@@ -144,7 +267,7 @@ export function Navbar() {
             >
               <button
                 onClick={() => setCompanyOpen(v => !v)}
-                className={`flex items-center gap-1 text-[14px] xl:text-[15px] tracking-tight px-2.5 xl:px-4 py-2 rounded-xl transition-all relative ${
+                className={`flex items-center gap-1 text-[14px] 2xl:text-[15px] tracking-tight px-2.5 xl:px-3 2xl:px-4 py-2 rounded-xl transition-all relative ${
                   isCompanyActive 
                     ? 'text-blue-700 bg-blue-50/90 font-extrabold shadow-sm border border-blue-200/80 ring-1 ring-blue-500/20' 
                     : 'text-slate-800 hover:text-blue-700 hover:bg-slate-100/80 font-bold'
@@ -212,136 +335,6 @@ export function Navbar() {
               </AnimatePresence>
             </div>
 
-            {/* Products Mega Dropdown */}
-            <div 
-              ref={productsRef} 
-              className='relative'
-              onMouseEnter={() => setProductsOpen(true)}
-              onMouseLeave={() => setProductsOpen(false)}
-            >
-              <button
-                onClick={() => setProductsOpen(v => !v)}
-                className={`flex items-center gap-1 text-[14px] xl:text-[15px] tracking-tight px-2.5 xl:px-4 py-2 rounded-xl transition-all relative ${
-                  isProductsActive 
-                    ? 'text-blue-700 bg-blue-50/90 font-extrabold shadow-sm border border-blue-200/80 ring-1 ring-blue-500/20' 
-                    : 'text-slate-800 hover:text-blue-700 hover:bg-slate-100/80 font-bold'
-                }`}
-              >
-                <span>Products</span>
-                <ChevronDown size={14} className={`transition-transform duration-200 ${productsOpen ? 'rotate-180' : ''}`} />
-                {isProductsActive && (
-                  <span className='absolute bottom-1 left-3 right-3 h-0.5 bg-blue-600 rounded-full' />
-                )}
-              </button>
-
-              <AnimatePresence>
-                {productsOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 8 }}
-                    transition={{ duration: 0.15 }}
-                    className='absolute top-full -left-20 mt-1 w-[620px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-slate-100 p-5 z-50'
-                  >
-                    <div className='grid grid-cols-2 gap-4'>
-                      <div className='space-y-1.5'>
-                        <div className='text-xs font-bold uppercase tracking-wider text-blue-600 px-2.5 py-1'>
-                          Primary Specialities
-                        </div>
-                        <Link 
-                          href='/shop?cat=general-surgery'
-                          onClick={() => setProductsOpen(false)}
-                          className='block px-2.5 py-2 rounded-lg hover:bg-blue-50/60 transition-colors'
-                        >
-                          <div className='text-sm font-bold text-slate-800'>General Surgery</div>
-                          <div className='text-xs text-slate-500'>Forceps, Clamps, Scissors, Retractors, Holders</div>
-                        </Link>
-                        <Link 
-                          href='/shop?cat=orthopaedic'
-                          onClick={() => setProductsOpen(false)}
-                          className='block px-2.5 py-2 rounded-lg hover:bg-blue-50/60 transition-colors'
-                        >
-                          <div className='text-sm font-bold text-slate-800'>Orthopaedic</div>
-                          <div className='text-xs text-slate-500'>Bone Rongeurs, Spreaders, Curettes, Mallets, Wires</div>
-                        </Link>
-                        <Link 
-                          href='/shop?cat=ent'
-                          onClick={() => setProductsOpen(false)}
-                          className='block px-2.5 py-2 rounded-lg hover:bg-blue-50/60 transition-colors'
-                        >
-                          <div className='text-sm font-bold text-slate-800'>ENT Instruments</div>
-                          <div className='text-xs text-slate-500'>Ear Picks, Suction Tubes, Aural & Tonsil Forceps</div>
-                        </Link>
-                      </div>
-
-                      <div className='space-y-1.5 border-l border-slate-100 pl-4'>
-                        <div className='text-xs font-bold uppercase tracking-wider text-blue-600 px-2.5 py-1'>
-                          Specialized Systems
-                        </div>
-                        <Link 
-                          href='/shop?cat=neuro-spinal'
-                          onClick={() => setProductsOpen(false)}
-                          className='block px-2.5 py-2 rounded-lg hover:bg-blue-50/60 transition-colors'
-                        >
-                          <div className='text-sm font-bold text-slate-800'>Neuro / Spinal Surgery</div>
-                          <div className='text-xs text-slate-500'>Micro Forceps, Elevators, Dissectors, Curettes</div>
-                        </Link>
-                        <Link 
-                          href='/shop?cat=dental'
-                          onClick={() => setProductsOpen(false)}
-                          className='block px-2.5 py-2 rounded-lg hover:bg-blue-50/60 transition-colors'
-                        >
-                          <div className='text-sm font-bold text-slate-800'>Dental Surgery</div>
-                          <div className='text-xs text-slate-500'>Extraction Forceps, Root Elevators, Scalers</div>
-                        </Link>
-                        <Link 
-                          href='/shop?cat=veterinary'
-                          onClick={() => setProductsOpen(false)}
-                          className='block px-2.5 py-2 rounded-lg hover:bg-blue-50/60 transition-colors'
-                        >
-                          <div className='text-sm font-bold text-slate-800'>Veterinary Instruments</div>
-                          <div className='text-xs text-slate-500'>Bone Plates, Castrators, Surgical Kits</div>
-                        </Link>
-                        <Link 
-                          href='/shop?cat=implants'
-                          onClick={() => setProductsOpen(false)}
-                          className='block px-2.5 py-2 rounded-lg hover:bg-blue-50/60 transition-colors'
-                        >
-                          <div className='text-sm font-bold text-slate-800'>Implants & Plates</div>
-                          <div className='text-xs text-slate-500'>Locking Radius Plates, DHS-DCS, Bone Screws</div>
-                        </Link>
-                        <div className='pt-2'>
-                          <Link
-                            href='/catalogue'
-                            onClick={() => setProductsOpen(false)}
-                            className='flex items-center justify-between p-3 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-blue-700 transition-colors'
-                          >
-                            <span>Download Full PDF Catalogue</span>
-                            <Download size={14} />
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Supply Chain */}
-            <Link 
-              href='/supply-chain' 
-              className={`text-[14px] xl:text-[15px] tracking-tight px-2.5 xl:px-4 py-2 rounded-xl transition-all relative ${
-                isSupplyChainActive 
-                  ? 'text-blue-700 bg-blue-50/90 font-extrabold shadow-sm border border-blue-200/80 ring-1 ring-blue-500/20' 
-                  : 'text-slate-800 hover:text-blue-700 hover:bg-slate-100/80 font-bold'
-              }`}
-            >
-              Supply Chain
-              {isSupplyChainActive && (
-                <span className='absolute bottom-1 left-3 right-3 h-0.5 bg-blue-600 rounded-full' />
-              )}
-            </Link>
-
             {/* Insights Dropdown */}
             <div 
               ref={insightsRef} 
@@ -351,7 +344,7 @@ export function Navbar() {
             >
               <button
                 onClick={() => setInsightsOpen(v => !v)}
-                className={`flex items-center gap-1 text-[14px] xl:text-[15px] tracking-tight px-2.5 xl:px-4 py-2 rounded-xl transition-all relative ${
+                className={`flex items-center gap-1 text-[14px] 2xl:text-[15px] tracking-tight px-2.5 xl:px-3 2xl:px-4 py-2 rounded-xl transition-all relative ${
                   isInsightsActive 
                     ? 'text-blue-700 bg-blue-50/90 font-extrabold shadow-sm border border-blue-200/80 ring-1 ring-blue-500/20' 
                     : 'text-slate-800 hover:text-blue-700 hover:bg-slate-100/80 font-bold'
@@ -436,7 +429,7 @@ export function Navbar() {
             {/* Contact Us */}
             <Link 
               href='/contact' 
-              className={`text-[14px] xl:text-[15px] tracking-tight px-2.5 xl:px-4 py-2 rounded-xl transition-all relative ${
+              className={`text-[14px] 2xl:text-[15px] tracking-tight px-2.5 xl:px-3 2xl:px-4 py-2 rounded-xl transition-all relative ${
                 isContactActive 
                   ? 'text-blue-700 bg-blue-50/90 font-extrabold shadow-sm border border-blue-200/80 ring-1 ring-blue-500/20' 
                   : 'text-slate-800 hover:text-blue-700 hover:bg-slate-100/80 font-bold'
@@ -462,19 +455,19 @@ export function Navbar() {
             </button>
 
             {/* Direct RFQ Inquire Quick Link */}
-            <Link 
-              href='/quote'
-              className={`hidden min-[400px]:inline-flex sm:hidden p-2.5 rounded-full transition-colors ${
-                isQuoteActive 
-                  ? 'text-blue-600 bg-blue-50 ring-2 ring-blue-600/30' 
-                  : 'text-slate-600 hover:text-blue-600 hover:bg-slate-100'
-              }`} 
-              data-testid='nav-cart-icon' 
-              title='Request a Quotation (RFQ)'
-              aria-label='Request Quotation'
+            <button
+              type='button'
+              onClick={openCart}
+              className='relative inline-flex p-2.5 rounded-full text-slate-600 hover:text-blue-600 hover:bg-slate-100 transition-colors'
+              data-testid='nav-cart-icon'
+              title='My Quote List'
+              aria-label='Open quote list'
             >
               <FileText size={20} />
-            </Link>
+              {hasMounted && quoteCount > 0 && (
+                <span className='absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-white text-[10px] font-bold flex items-center justify-center'>{quoteCount}</span>
+              )}
+            </button>
 
             {/* Account / Admin / Sign In */}
             {hasMounted && !isLoading && (
@@ -499,10 +492,10 @@ export function Navbar() {
                         className='absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-2xl border border-slate-200/80 py-2 z-50 text-slate-800 text-xs divide-y divide-slate-100'
                       >
                         <div className='px-4 py-2 bg-slate-50/70'>
-                          <p className='text-[11px] text-slate-400 font-semibold uppercase tracking-wider'>Signed in as</p>
+                          <p className='text-xs text-slate-400 font-semibold uppercase tracking-wider'>Signed in as</p>
                           <p className='text-xs font-bold text-slate-900 truncate'>{session.user.name || session.user.email}</p>
                           {session.user.role === 'admin' && (
-                            <span className='inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700'>
+                            <span className='inline-block mt-1 px-1.5 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-700'>
                               Admin
                             </span>
                           )}
@@ -553,10 +546,10 @@ export function Navbar() {
             {/* Primary Request a Quote Button */}
             <Link 
               href='/quote'
-              className={`hidden sm:inline-flex items-center gap-2 text-xs font-bold px-3 xl:px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition-all ${
+              className={`hidden sm:inline-flex items-center gap-2 text-xs font-bold px-3 xl:px-5 py-3 rounded-full transition-all ${
                 isQuoteActive 
-                  ? 'bg-blue-700 text-white ring-2 ring-blue-400 ring-offset-2' 
-                  : 'bg-blue-600 hover:bg-blue-700 text-white'
+                  ? 'bg-accent-dark text-white ring-2 ring-accent-light ring-offset-2' 
+                  : 'bg-accent hover:bg-accent-dark text-white'
               }`}
             >
               <Send size={13} />
@@ -616,7 +609,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }} 
             animate={{ opacity: 1, height: 'auto' }} 
             exit={{ opacity: 0, height: 0 }}
-            className='lg:hidden bg-white border-b border-slate-200 shadow-xl overflow-hidden'
+            className='lg:hidden mt-2 bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden'
           >
             <div className='p-4 space-y-3 max-h-[80vh] overflow-y-auto'>
               
@@ -654,7 +647,7 @@ export function Navbar() {
                     <span>@submedortho</span>
                   </a>
                 </div>
-                <div className='flex items-center gap-2 text-slate-500 text-[11px] pt-1 border-t border-slate-200/60'>
+                <div className='flex items-center gap-2 text-slate-500 text-xs pt-1 border-t border-slate-200/60'>
                   <MapPin size={13} className='text-rose-500' />
                   <span>Sialkot, Pakistan (Surgical Export Hub)</span>
                 </div>
@@ -671,6 +664,32 @@ export function Navbar() {
                   Home
                 </Link>
                 
+                <div className='py-2 px-3 font-bold text-xs uppercase tracking-wider text-blue-600'>Products</div>
+                {MEGA.map(c => (
+                  <details key={c.slug} className='group rounded-2xl open:bg-mist'>
+                    <summary className='flex items-center justify-between px-4 py-2.5 text-sm font-bold text-slate-800 cursor-pointer list-none'>
+                      {c.name}
+                      <ChevronDown size={15} className='transition-transform group-open:rotate-180' />
+                    </summary>
+                    <div className='px-4 pb-3 flex flex-wrap gap-1.5'>
+                      {c.items.map(it => (
+                        <Link key={it} href={`/shop?cat=${c.slug}&q=${encodeURIComponent(it)}`} onClick={() => setMobileOpen(false)}
+                          className='text-xs font-semibold bg-white border border-slate-200 rounded-full px-3 py-1.5 text-slate-700'>{it}</Link>
+                      ))}
+                      <Link href={`/shop?cat=${c.slug}`} onClick={() => setMobileOpen(false)} className='text-xs font-bold text-accent px-2 py-1.5'>View all →</Link>
+                    </div>
+                  </details>
+                ))}
+                
+                <Link 
+                  href='/supply-chain' 
+                  onClick={() => setMobileOpen(false)} 
+                  className={`block py-2 px-3 rounded-lg transition-colors ${
+                    isSupplyChainActive ? 'bg-blue-50 text-blue-600 font-bold' : 'hover:bg-slate-50'
+                  }`}
+                >
+                  Supply Chain
+                </Link>
                 <div className='py-2 px-3 font-bold text-xs uppercase tracking-wider text-blue-600'>Company</div>
                 <Link 
                   href='/about' 
@@ -700,57 +719,6 @@ export function Navbar() {
                   Global Recognition
                 </Link>
 
-                <div className='py-2 px-3 font-bold text-xs uppercase tracking-wider text-blue-600'>Products</div>
-                <Link 
-                  href='/shop?cat=general-surgery' 
-                  onClick={() => setMobileOpen(false)} 
-                  className='block py-1.5 px-6 text-sm text-slate-600 hover:text-blue-600'
-                >
-                  General Surgery
-                </Link>
-                <Link 
-                  href='/shop?cat=orthopaedic' 
-                  onClick={() => setMobileOpen(false)} 
-                  className='block py-1.5 px-6 text-sm text-slate-600 hover:text-blue-600'
-                >
-                  Orthopaedic
-                </Link>
-                <Link 
-                  href='/shop?cat=ent' 
-                  onClick={() => setMobileOpen(false)} 
-                  className='block py-1.5 px-6 text-sm text-slate-600 hover:text-blue-600'
-                >
-                  ENT Instruments
-                </Link>
-                <Link 
-                  href='/shop?cat=neuro-spinal' 
-                  onClick={() => setMobileOpen(false)} 
-                  className='block py-1.5 px-6 text-sm text-slate-600 hover:text-blue-600'
-                >
-                  Neuro / Spinal
-                </Link>
-                <Link 
-                  href='/shop?cat=dental' 
-                  onClick={() => setMobileOpen(false)} 
-                  className='block py-1.5 px-6 text-sm text-slate-600 hover:text-blue-600'
-                >
-                  Dental Surgery
-                </Link>
-                <Link 
-                  href='/shop?cat=veterinary' 
-                  onClick={() => setMobileOpen(false)} 
-                  className='block py-1.5 px-6 text-sm text-slate-600 hover:text-blue-600'
-                >
-                  Veterinary Instruments
-                </Link>
-                <Link 
-                  href='/shop?cat=implants' 
-                  onClick={() => setMobileOpen(false)} 
-                  className='block py-1.5 px-6 text-sm text-slate-600 hover:text-blue-600'
-                >
-                  Implants & Plates
-                </Link>
-                
                 <div className='py-2 px-3 font-bold text-xs uppercase tracking-wider text-blue-600'>Insights</div>
                 <Link 
                   href='/catalogue' 
@@ -790,15 +758,6 @@ export function Navbar() {
                 </Link>
 
                 <Link 
-                  href='/supply-chain' 
-                  onClick={() => setMobileOpen(false)} 
-                  className={`block py-2 px-3 rounded-lg transition-colors ${
-                    isSupplyChainActive ? 'bg-blue-50 text-blue-600 font-bold' : 'hover:bg-slate-50'
-                  }`}
-                >
-                  Supply Chain
-                </Link>
-                <Link 
                   href='/contact' 
                   onClick={() => setMobileOpen(false)} 
                   className={`block py-2 px-3 rounded-lg transition-colors ${
@@ -821,11 +780,11 @@ export function Navbar() {
                           </div>
                           <div>
                             <p className='text-xs font-bold text-slate-900'>{session.user.name || 'User Account'}</p>
-                            <p className='text-[10px] text-slate-500 truncate max-w-[150px]'>{session.user.email}</p>
+                            <p className='text-xs text-slate-500 truncate max-w-[150px]'>{session.user.email}</p>
                           </div>
                         </div>
                         {session.user.role === 'admin' && (
-                          <span className='px-2 py-0.5 rounded text-[10px] font-bold bg-blue-600 text-white'>
+                          <span className='px-2 py-0.5 rounded text-xs font-bold bg-blue-600 text-white'>
                             Admin
                           </span>
                         )}

@@ -33,7 +33,7 @@ export default async function AccountPage() {
         </Link>
       </div>
 
-      <h1 className="text-3xl font-bold mb-8">My Account</h1>
+      <h1 className="font-[family-name:var(--font-fraunces)] text-3xl font-bold mb-8">My Account</h1>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="md:col-span-1">

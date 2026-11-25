@@ -45,7 +45,7 @@ export default function CareerPage() {
     <div className='min-h-screen bg-slate-50'>
       
       {/* ── HERO BANNER WITH BACKGROUND IMAGE ── */}
-      <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950'>
+      <section className='relative text-white py-16 sm:py-24 overflow-hidden bg-slate-950 rounded-[28px] mx-3 sm:mx-6 mt-3 max-w-[90rem] xl:mx-auto'>
         {/* Background Image & Adaptive Gradient Overlays */}
         <div className='absolute inset-0 z-0'>
           <Image fill sizes='100vw' priority 
@@ -61,7 +61,7 @@ export default function CareerPage() {
           <div className='mb-6'>
             <Link 
               href='/'
-              className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white text-xs font-semibold backdrop-blur-md border border-white/10 transition-colors'
+              className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white text-xs font-semibold backdrop-blur-md border border-white/10 transition-colors'
             >
               ← Back to Home
             </Link>
@@ -72,7 +72,7 @@ export default function CareerPage() {
               <Briefcase size={13} />
               <span>Life & Opportunities at SubMedOrtho</span>
             </div>
-            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6'>
+            <h1 className='font-[family-name:var(--font-fraunces)] text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-6'>
               Crafting Excellence in <span className='text-blue-400'>Surgical Manufacturing</span>
             </h1>
             <p className='text-lg sm:text-xl text-slate-300 font-medium leading-relaxed mb-8'>
@@ -110,7 +110,7 @@ export default function CareerPage() {
               </div>
 
               <div className='grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2'>
-                <div className='p-5 rounded-2xl bg-slate-50 border border-slate-200/80'>
+                <div className='p-5 rounded-[24px] bg-mist border border-slate-200/80'>
                   <Hammer size={22} className='text-blue-600 mb-2' />
                   <h3 className='font-bold text-slate-900 text-sm mb-1'>Craftsmanship</h3>
                   <p className='text-xs text-slate-600 leading-relaxed'>
@@ -118,7 +118,7 @@ export default function CareerPage() {
                   </p>
                 </div>
 
-                <div className='p-5 rounded-2xl bg-slate-50 border border-slate-200/80'>
+                <div className='p-5 rounded-[24px] bg-mist border border-slate-200/80'>
                   <TrendingUp size={22} className='text-blue-600 mb-2' />
                   <h3 className='font-bold text-slate-900 text-sm mb-1'>Growth Mindset</h3>
                   <p className='text-xs text-slate-600 leading-relaxed'>
@@ -126,7 +126,7 @@ export default function CareerPage() {
                   </p>
                 </div>
 
-                <div className='p-5 rounded-2xl bg-slate-50 border border-slate-200/80'>
+                <div className='p-5 rounded-[24px] bg-mist border border-slate-200/80'>
                   <HeartHandshake size={22} className='text-blue-600 mb-2' />
                   <h3 className='font-bold text-slate-900 text-sm mb-1'>Reliability</h3>
                   <p className='text-xs text-slate-600 leading-relaxed'>
@@ -137,7 +137,7 @@ export default function CareerPage() {
             </div>
 
             <div className='lg:col-span-5 space-y-6'>
-              <div className='rounded-3xl overflow-hidden border border-slate-200 shadow-md relative group'>
+              <div className='rounded-[28px] overflow-hidden border border-slate-200 shadow-md relative group'>
                 <Image width={1024} height={682} sizes='(min-width:1024px) 40vw, 100vw'
                   src='/images/custom-titanium-tools.jpg'
                   alt='SubMedOrtho Craftsmen Precision Titanium Surgical Instruments'
@@ -152,7 +152,7 @@ export default function CareerPage() {
                 </div>
               </div>
 
-              <div className='bg-gradient-to-br from-blue-900 to-slate-900 rounded-3xl p-8 text-white shadow-xl space-y-6'>
+              <div className='bg-gradient-to-br from-blue-900 to-slate-900 rounded-[28px] p-8 text-white shadow-xl space-y-6'>
                 <h3 className='text-2xl font-bold tracking-tight'>Why Work With Us?</h3>
                 <div className='space-y-4 text-xs sm:text-sm text-slate-200'>
                   <div className='flex items-start gap-3'>
@@ -196,7 +196,7 @@ export default function CareerPage() {
       <section className='py-16 bg-slate-50'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6'>
           
-          <div className='max-w-3xl mx-auto bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm text-center'>
+          <div className='max-w-3xl mx-auto bg-white rounded-[28px] p-8 sm:p-12 border border-slate-200 shadow-sm text-center'>
             <span className='text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-100'>
               Join Our Workforce
             </span>
@@ -218,7 +218,7 @@ export default function CareerPage() {
               <div className='pt-2'>
                 <a
                   href='mailto:sales@submedortho.com?subject=Job Application - SubMedOrtho Career'
-                  className='inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-5 py-3 rounded-xl transition-colors shadow-sm'
+                  className='inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white text-xs font-bold px-5 py-3 rounded-full transition-colors shadow-sm'
                 >
                   <Mail size={14} />
                   <span>Send Application to: sales@submedortho.com</span>
@@ -246,7 +246,7 @@ export default function CareerPage() {
 
           <div className='space-y-4'>
             {FAQS.map((faq, idx) => (
-              <div key={idx} className='p-6 rounded-2xl bg-slate-50 border border-slate-200/80'>
+              <div key={idx} className='p-6 rounded-[24px] bg-mist border border-slate-200/80'>
                 <h3 className='font-bold text-slate-900 text-sm mb-2'>{faq.q}</h3>
                 <p className='text-xs text-slate-600 leading-relaxed'>{faq.a}</p>
               </div>
