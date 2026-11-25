@@ -42,3 +42,9 @@ SubMed/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local tooling
+.serena/
+agent-log.md
+playwright-report/
+__pycache__/
