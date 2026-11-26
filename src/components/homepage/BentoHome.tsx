@@ -3,11 +3,12 @@ import Link from 'next/link'
 import { ArrowRight, Award, CheckCircle2, Download, Send } from 'lucide-react'
 
 const CATEGORIES = [
+  { name: 'Neurosurgery', slug: 'neurosurgery', image: '/catalogues/pages/neurosurgery/001.webp', count: '120+', tint: 'bg-indigo-50' },
   { name: 'General Surgery', slug: 'surgical', image: '/images/categories/general-surgery.png', count: '450+', tint: 'bg-clinical-light' },
-  { name: 'Orthopedic & Implants', slug: 'orthopedic', image: '/images/categories/orthopedic.png', count: '600+', tint: 'bg-teal-light' },
+  { name: 'Orthopedic Instruments', slug: 'orthopedic', image: '/images/categories/orthopedic.png', count: '600+', tint: 'bg-teal-light' },
   { name: 'ENT Specialty', slug: 'ent', image: '/images/categories/ent.png', count: '280+', tint: 'bg-amber-50' },
   { name: 'Dental Surgery', slug: 'dental', image: '/images/categories/dental.png', count: '320+', tint: 'bg-rose-50' },
-  { name: 'Surgical Implants', slug: 'implants', image: '/images/implants-joint-replacement.jpg', count: '480+', tint: 'bg-sky-50' },
+  { name: 'Surgical Implants', slug: 'implants', image: '/images/implants-trauma-plates.jpg', count: '480+', tint: 'bg-sky-50' },
   { name: 'Veterinary', slug: 'veterinary', image: '/images/categories/veterinary.png', count: '190+', tint: 'bg-emerald-50' },
 ]
 

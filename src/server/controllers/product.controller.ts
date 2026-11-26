@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 import { productService } from '@/server/services/product.service'
 import { requireAdmin, requireCsrf } from '@/server/middlewares'
@@ -93,6 +94,7 @@ export class ProductController {
       }
 
       const product = await productService.updateProduct(id, parsed.data)
+      revalidateProduct()
       return NextResponse.json(product)
     } catch (error) {
       console.error('[Admin Product PUT]', error)
@@ -125,3 +127,10 @@ export class ProductController {
 }
 
 export const productController = new ProductController()
+
+// Bust cached home/shop/product pages so admin edits show up immediately.
+function revalidateProduct() {
+  revalidatePath('/')
+  revalidatePath('/shop')
+  revalidatePath('/product/[slug]', 'page')
+}

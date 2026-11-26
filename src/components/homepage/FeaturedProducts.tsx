@@ -24,7 +24,7 @@ export function FeaturedProducts() {
   useEffect(() => {
     async function loadDynamicFeatured() {
       try {
-        const res = await fetch('/api/admin/featured-products')
+        const res = await fetch('/api/admin/featured-products', { cache: 'no-store' })
         const data = await res.json()
         if (data.items && Array.isArray(data.items) && data.items.length > 0) {
           setProducts(data.items)

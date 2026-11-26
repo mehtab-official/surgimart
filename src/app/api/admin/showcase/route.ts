@@ -1,43 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { DEFAULT_SHOWCASE_SLIDES, type ShowcaseItem } from '@/types'
 import { auth } from '@/lib/auth'
-import fs from 'fs/promises'
-import path from 'path'
+import { revalidatePath } from 'next/cache'
+import { getContent, setContent } from '@/lib/site-content'
 
-const DATA_DIR = path.join(process.cwd(), 'data')
-const SHOWCASE_FILE = path.join(DATA_DIR, 'showcase.json')
-
-const globalForShowcase = globalThis as unknown as {
-  runtimeShowcaseStore?: ShowcaseItem[]
-}
-
-async function getShowcaseItems(): Promise<ShowcaseItem[]> {
-  if (globalForShowcase.runtimeShowcaseStore && globalForShowcase.runtimeShowcaseStore.length > 0) {
-    return globalForShowcase.runtimeShowcaseStore
-  }
-
-  try {
-    const raw = await fs.readFile(SHOWCASE_FILE, 'utf-8')
-    const parsed = JSON.parse(raw)
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      globalForShowcase.runtimeShowcaseStore = parsed
-      return parsed
-    }
-  } catch {
-    // fallback to defaults if not created yet
-  }
-  return DEFAULT_SHOWCASE_SLIDES
-}
-
-async function saveShowcaseItems(items: ShowcaseItem[]): Promise<void> {
-  globalForShowcase.runtimeShowcaseStore = items
-  try {
-    await fs.mkdir(DATA_DIR, { recursive: true })
-    await fs.writeFile(SHOWCASE_FILE, JSON.stringify(items, null, 2), 'utf-8')
-  } catch (fsErr) {
-    console.warn('[Showcase] Filesystem write bypassed or failed (read-only environment):', fsErr)
-  }
-}
+// DB-backed (survives redeploys / read-only filesystems); previously in-memory + local file.
+const getShowcaseItems = () => getContent<ShowcaseItem[]>('showcase', DEFAULT_SHOWCASE_SLIDES)
 
 export async function GET() {
   try {
@@ -62,7 +30,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid payload, expected array of items' }, { status: 400 })
     }
 
-    await saveShowcaseItems(items as ShowcaseItem[])
+    await setContent('showcase', items)
+    revalidatePath('/')
     return NextResponse.json({ success: true, items })
   } catch (error) {
     console.error('[Showcase API Error]:', error)
