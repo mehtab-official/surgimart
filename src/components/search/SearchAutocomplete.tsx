@@ -72,7 +72,7 @@ export function SearchAutocomplete() {
                 <p className='text-sm font-medium truncate'>{hit.name}</p>
                 <span className='text-xs bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full'>{hit.category}</span>
               </div>
-              <span className='text-sm font-bold text-slate-900'>{currency} {convert(hit.price).toFixed(2)}</span>
+              <span className='text-sm font-bold text-slate-900'>{hit.price > 0 ? `${currency} ${convert(hit.price).toFixed(2)}` : 'Request quote'}</span>
             </button>
           ))}
           <button onClick={() => router.push(`/shop?q=${encodeURIComponent(query)}`)}

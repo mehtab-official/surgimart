@@ -34,7 +34,7 @@ export default function WishlistPage() {
               </Link>
               <div className='p-4 space-y-2'>
                 <h3 className='text-sm font-semibold truncate'>{item.name}</h3>
-                <p className='font-[family-name:var(--font-fraunces)] font-bold'>{currency} {convert(item.price).toFixed(2)}</p>
+                <p className='font-[family-name:var(--font-fraunces)] font-bold'>{item.price > 0 ? `${currency} ${convert(item.price).toFixed(2)}` : 'Request quote'}</p>
                 <div className='flex gap-2'>
                   <button onClick={() => { addToCart({ id: item.id, name: item.name, price: item.price, images: [{ url: item.image }], slug: item.slug, category: '', inStock: true, rating: 0, reviewCount: 0 } as unknown as Product, 1); toast.success('Added to cart') }}
                     className='flex-1 bg-blue-600 text-white text-xs font-bold py-2 rounded-lg flex items-center justify-center gap-1'>

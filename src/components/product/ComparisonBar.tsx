@@ -36,7 +36,7 @@ export function ComparisonBar() {
                   </div>
                   <div className='min-w-0'>
                     <p className='text-sm font-medium truncate'>{item.name}</p>
-                    <p className='text-sm font-bold text-blue-600'>{currency} {convert(item.price).toFixed(2)}</p>
+                    <p className='text-sm font-bold text-blue-600'>{item.price > 0 ? `${currency} ${convert(item.price).toFixed(2)}` : 'Request quote'}</p>
                   </div>
                 </div>
               ) : (
