@@ -1,5 +1,7 @@
 import { revalidatePath } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
+import { getContent, setContent } from '@/lib/site-content'
+import { DEFAULT_FEATURED_PRODUCTS, type FeaturedProductItem } from '@/types'
 import { productService } from '@/server/services/product.service'
 import { requireAdmin, requireCsrf } from '@/server/middlewares'
 import { productSchema } from '@/lib/validations'
@@ -94,6 +96,7 @@ export class ProductController {
       }
 
       const product = await productService.updateProduct(id, parsed.data)
+      await syncFeaturedImage(product.name, product.images?.[0])
       revalidateProduct()
       return NextResponse.json(product)
     } catch (error) {
@@ -133,4 +136,14 @@ function revalidateProduct() {
   revalidatePath('/')
   revalidatePath('/shop')
   revalidatePath('/product/[slug]', 'page')
+}
+
+// Featured home cards are a separate store keyed by title; keep their image in step with the product of the same name.
+async function syncFeaturedImage(name: string, image?: string) {
+  if (!image) return
+  const items = await getContent<FeaturedProductItem[]>('featured-products', DEFAULT_FEATURED_PRODUCTS)
+  const hit = items.filter(i => i.title.trim().toLowerCase() === name.trim().toLowerCase() && i.image !== image)
+  if (!hit.length) return
+  hit.forEach(i => { i.image = image })
+  await setContent('featured-products', items)
 }
