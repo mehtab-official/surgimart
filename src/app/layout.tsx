@@ -14,6 +14,7 @@ const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', dis
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: '/' },
+  verification: { google: '9VxzjQnqm8oyhL6eth5pQQ6xRX6cj6FZd8dhc1Pg5ek' },
   openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_US', images: ['/images/image3.jpeg'] },
   twitter: { card: 'summary_large_image' },
   title: { default: 'SubMedOrtho — Premium Surgical Instruments', template: '%s | SubMedOrtho' },
