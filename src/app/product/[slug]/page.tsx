@@ -8,11 +8,38 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const product = await getProductBySlug(slug)
   if (!product) return { title: 'Product Not Found' }
+
+  const categoryPart = product.category ? ` | ${product.category}` : ''
+  const skuPart = product.sku ? ` (${product.sku})` : ''
+  const title = `${product.name}${skuPart}${categoryPart} — SubMedOrtho Surgical`
+  const baseDesc = product.description?.replace(/<[^>]*>?/gm, '').trim() || `Buy ${product.name} wholesale and direct from SubMedOrtho.`
+  const description = `${baseDesc.slice(0, 140)}... ISO 13485 certified surgical manufacturer from Sialkot, Pakistan. Exporting worldwide.`
+
   return {
-    title: product.name,
-    description: product.description?.slice(0, 160) || `Buy ${product.name} from ${SITE_NAME}`,
+    title,
+    description,
+    keywords: [
+      product.name,
+      product.category || 'surgical instruments',
+      'Sialkot surgical manufacturer',
+      'ISO 13485 medical device',
+      'hospital surgical supply',
+      'wholesale surgical instruments',
+      ...(product.sku ? [product.sku] : []),
+    ],
     alternates: { canonical: `/product/${slug}` },
-    openGraph: { type: 'website', title: product.name, images: product.images?.[0] ? [product.images[0]] : undefined },
+    openGraph: {
+      type: 'website',
+      title,
+      description,
+      images: product.images?.[0] ? [{ url: product.images[0], alt: `${product.name} - SubMedOrtho` }] : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: product.images?.[0] ? [product.images[0]] : undefined,
+    },
   }
 }
 

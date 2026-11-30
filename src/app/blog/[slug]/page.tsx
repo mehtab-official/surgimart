@@ -96,11 +96,39 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </div>
           )}
 
-          {/* Content Paragraphs */}
+          {/* Content Paragraphs with Markdown Link Support */}
           <div className='space-y-6 text-sm sm:text-base text-slate-700 leading-relaxed font-normal'>
-            {post.content.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
+            {post.content.map((paragraph, idx) => {
+              // Parse markdown links [text](url)
+              const parts = []
+              const regex = /\[(.*?)\]\((.*?)\)/g
+              let lastIndex = 0
+              let match
+
+              while ((match = regex.exec(paragraph)) !== null) {
+                if (match.index > lastIndex) {
+                  parts.push(paragraph.substring(lastIndex, match.index))
+                }
+                const linkText = match[1]
+                const linkUrl = match[2]
+                parts.push(
+                  <Link
+                    key={`${idx}-${match.index}`}
+                    href={linkUrl}
+                    className='text-blue-600 font-semibold hover:text-blue-800 underline underline-offset-4'
+                  >
+                    {linkText}
+                  </Link>
+                )
+                lastIndex = regex.lastIndex
+              }
+
+              if (lastIndex < paragraph.length) {
+                parts.push(paragraph.substring(lastIndex))
+              }
+
+              return <p key={idx}>{parts.length > 0 ? parts : paragraph}</p>
+            })}
           </div>
 
           {/* Key Takeaway Box */}
