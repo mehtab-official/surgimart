@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -42,8 +42,11 @@ export function ProductForm({ initialData, productId }: Props) {
   const [images, setImages] = useState<string[]>(initialData?.images || [])
   const [imageUrlInput, setImageUrlInput] = useState('')
   const [isUploading, setIsUploading] = useState(false)
+  const restoredName = useRef<string | null>(null)
+  const draftWarningShown = useRef(false)
+  const draftKey = `surgimart-product-draft:${productId || 'new'}`
 
-  const { register, handleSubmit, formState: { errors }, watch, setValue } = useForm<ProductFormData>({
+  const { register, handleSubmit, formState: { errors }, watch, setValue, reset } = useForm<ProductFormData>({
     resolver: zodResolver(productSchema),
     defaultValues: {
       name: initialData?.name || '',
@@ -65,17 +68,43 @@ export function ProductForm({ initialData, productId }: Props) {
   // Watch name to auto-generate slug
   const name = watch('name')
   useEffect(() => {
+    if (restoredName.current === name) {
+      restoredName.current = null
+      return
+    }
     if (name && !productId) {
       const slug = name.toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '')
       setValue('slug', slug)
     }
   }, [name, setValue, productId])
 
-
-
   useEffect(() => {
-    setValue('images', images)
-  }, [images, setValue])
+    try {
+      const saved = sessionStorage.getItem(draftKey)
+      if (saved) {
+        const draft = JSON.parse(saved) as ProductFormData
+        if (draft && typeof draft === 'object' && Array.isArray(draft.images)) {
+          restoredName.current = draft.name || null
+          reset(draft)
+          setImages(draft.images)
+        }
+      }
+    } catch {
+      toast.error('Could not restore the product draft in this browser tab')
+    }
+
+    const subscription = watch((values) => {
+      try {
+        sessionStorage.setItem(draftKey, JSON.stringify(values))
+      } catch {
+        if (!draftWarningShown.current) {
+          draftWarningShown.current = true
+          toast.error('Could not save the product draft in this browser tab')
+        }
+      }
+    })
+    return () => subscription.unsubscribe()
+  }, [draftKey, reset, watch])
 
   const onImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -163,6 +192,11 @@ export function ProductForm({ initialData, productId }: Props) {
         throw new Error(details ? `${message} — ${details}` : message)
       }
 
+      try {
+        sessionStorage.removeItem(draftKey)
+      } catch {
+        console.warn('[ProductForm] Could not clear the saved draft')
+      }
       toast.success(productId ? 'Product updated successfully' : 'Product created successfully')
       router.push('/admin/products')
       router.refresh()
