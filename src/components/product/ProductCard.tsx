@@ -23,8 +23,7 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
   const inWishlist = isInWishlist(product.id)
 
   return (
-    <div data-testid='product-card' className='group relative bg-white border border-slate-200 rounded-[28px] overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between'>
-      
+      <div data-testid='product-card' className='group relative bg-white border border-slate-200 rounded-[28px] overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between'>     
       {/* Top Badges */}
       <div>
         {product.badge && (
