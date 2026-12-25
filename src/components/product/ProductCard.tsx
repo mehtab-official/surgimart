@@ -59,7 +59,10 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
                 src={product.images?.[0] || '/uploads/products/Forceps.png'} 
                 alt={product.name} 
                 fill 
-                className='object-contain p-5 group-hover:scale-105 transition-transform duration-300' 
+                sizes='(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw'
+          className='object-contain p-5 group-hover:scale-105 transition-transform duration-300' 
+              
+              
               />
             )}
           </div>
