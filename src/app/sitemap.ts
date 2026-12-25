@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/site'
 import { getAllProducts } from '@/lib/products'
-import { BLOG_POSTS_DATA } from '@shared/data/blogs'
+import { BLOG_POSTS_DATA } from '@/shared/data/blogs'
 
 const PAGES = ['', '/shop', '/catalogue', '/about', '/certificates', '/supply-chain', '/events', '/blog', '/faq']
 
@@ -31,9 +31,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }))
   return [
-    ...PAGES.map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: 'weekly' as const, priority: p === '' ? 1 : 0.7 })),
+    ...PAGES.map(p => ({ url: `${SITE_URL}${p}`, changeFrequency: 'weekly' as const, priority: p === '' ? 1 : 0.7 })),
     ...productUrls,
-    ...BLOG_POSTS_DATA.map((b) => ({
+    ...BLOG_POSTS_DATA.map(b => ({
       url: `${SITE_URL}/blog/${b.slug}`,
       lastModified: toIsoDate(b.publishedAt),
       priority: 0.5,
