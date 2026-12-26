@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import { getProductBySlug, getRelatedProducts } from '@/lib/products'
 import { ProductDetailClient } from './client'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -7,7 +8,7 @@ import { SITE_URL, SITE_NAME } from '@/lib/site'
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const product = await getProductBySlug(slug)
-  if (!product) return { title: 'Product Not Found' }
+  if (!product) return { title: 'Product Not Found' , robots: { index: false, follow: false }}
 
   const categoryPart = product.category ? ` | ${product.category}` : ''
   const skuPart = product.sku ? ` (${product.sku})` : ''
@@ -50,15 +51,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     getRelatedProducts(slug),
   ])
 
-  if (!product) {
-    return (
-      <div className='max-w-7xl mx-auto px-4 py-20 text-center'>
-        <h1 className='text-2xl font-bold'>Product Not Found</h1>
-        <p className='text-slate-500 mt-2'>This product may have been removed or the URL is incorrect.</p>
-      </div>
-    )
-  }
-
+  // True 404 (not a soft-404 page) so dead/legacy product URLs drop out of the index.
+  if (!product) notFound()
+  
   const url = `${SITE_URL}/product/${slug}`
   return (
     <>

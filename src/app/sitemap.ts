@@ -11,17 +11,28 @@ function toIsoDate(dateVal: string | Date | undefined): string | undefined {
   return isNaN(d.getTime()) ? undefined : d.toISOString()
 }
 
+// Refresh hourly so newly published products reach the sitemap without a redeploy.
+export const revalidate = 3600
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // ponytail: first 1000 products; paginate if the catalogue outgrows this
-  const { products } = await getAllProducts({ limit: 1000 }).catch(() => ({ products: [] }))
-  return [
-    ...PAGES.map(p => ({ url: `${SITE_URL}${p}`, changeFrequency: 'weekly' as const, priority: p === '' ? 1 : 0.7 })),
-    ...products.map(p => ({
-      url: `${SITE_URL}/product/${p.slug}`,
+  // ponytail: catalogue is ~1,356 products; 5,000 matches the shop limit
+  const { products } = await getAllProducts({ limit: 5000 }).catch(() => ({ products: [] }))
+  const seenSlugs = new Set<string>()
+  const productUrls = products
+    .filter((p) => {
+      if (!p.slug || seenSlugs.has(p.slug)) return false
+      seenSlugs.add(p.slug)
+      return true
+    })
+    .map((p) => ({
+      url: `${SITE_URL}/product/${encodeURIComponent(p.slug)}`,
       lastModified: toIsoDate(p.updatedAt),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
-    })),
+    }))
+  return [
+    ...PAGES.map(p => ({ url: `${SITE_URL}${p}`, changeFrequency: 'weekly' as const, priority: p === '' ? 1 : 0.7 })),
+    ...productUrls,
     ...BLOG_POSTS_DATA.map(b => ({
       url: `${SITE_URL}/blog/${b.slug}`,
       lastModified: toIsoDate(b.publishedAt),
