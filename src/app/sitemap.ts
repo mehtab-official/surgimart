@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/site'
 import { getAllProducts } from '@/lib/products'
 import { BLOG_POSTS_DATA } from '@/shared/data/blogs'
 
-const PAGES = ['', '/shop', '/catalogue', '/about', '/certificates', '/supply-chain', '/events', '/blog', '/faq']
+const PAGES = ['', '/shop', '/catalogue', '/about', '/certificates', '/supply-chain', '/events', '/blog', '/faq', '/contact', '/quote', '/wholesale', '/career']
 
 function toIsoDate(dateVal: string | Date | undefined): string | undefined {
   if (!dateVal) return undefined
